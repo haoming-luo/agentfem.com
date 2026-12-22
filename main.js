@@ -139,31 +139,34 @@ function explorer(stats,show,pairIndex){
 import {viewer} from './fields.js?v=30b71d9179fe';
 const $=id=>document.getElementById(id);
 const all=s=>document.querySelectorAll(s);
-const englishTitle=document.title;
-let zh=new URL(location.href).searchParams.get('lang')==='zh';
-const nodes=Array.from(all('[data-cn]'),n=>[n,n.textContent]);
-const anchors=Array.from(all('[data-zhref]'),n=>[n,n.href]);
-const labels=Array.from(all('[data-label]'),n=>[n,n.getAttribute('aria-label')]);
-const alternatives=Array.from(all('[data-alt]'),n=>[n,n.alt]);
+let zh=document.documentElement.lang.startsWith('zh');
+const nodes=Array.from(all('[data-cn]'),n=>[n,n.dataset.en??n.textContent]);
+const anchors=Array.from(all('[data-zhref]'),n=>[n,n.dataset.enhref??n.getAttribute('href')]);
+const labels=Array.from(all('[data-label]'),n=>[n,n.dataset.enlabel??n.getAttribute('aria-label')]);
+const alternatives=Array.from(all('[data-alt]'),n=>[n,n.dataset.enalt??n.alt]);
+const metadata=Array.from(all('meta[data-content]'),n=>[n,n.dataset.encontent??n.content]);
 let onLanguage=()=>{},updatePlot=()=>{};
 function translate(){
- document.documentElement.lang=zh?'zh-CN':'en';
- document.title=zh?'AgentFEM — AI 原生开源有限元仿真软件':englishTitle;
+ document.documentElement.lang=zh?'zh-Hans':'en';
+ $('lang').lang=$('lang').hreflang=zh?'en':'zh-Hans';
+ for(const [n,en] of metadata)n.content=zh?n.dataset.content:en;
  for(const [n,en] of nodes)n.textContent=zh?n.dataset.cn:en;
  for(const [n,en] of anchors)n.href=zh?n.dataset.zhref:en;
  for(const [n,en] of labels)n.setAttribute('aria-label',zh?n.dataset.label:en);
  for(const [n,en] of alternatives)n.alt=zh?n.dataset.alt:en;
  onLanguage();updatePlot();
 }
-translate();
 function syncLocale(){
  if(location.protocol==='file:')return;
  const url=new URL(location.href);
- if((url.searchParams.get('lang')==='zh')===zh)return;
- url.searchParams.set('lang',zh?'zh':'en');
+ const path=zh?'/zh/':'/';
+ if(url.pathname===path)return;
+ url.pathname=path;
  history.replaceState(history.state,'',url);
 }
-$('lang').onclick=()=>{
+$('lang').onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0)return;
+ e.preventDefault();
  // Hold the same section under the header when the preceding copy reflows.
  const edge=document.querySelector('header').offsetHeight;
  const regions=Array.from(all('main>section,footer'));
@@ -184,7 +187,7 @@ function menu(open){
  if(open===links.classList.contains('open'))return;
  links.classList.toggle('open',open);
  hamburger.setAttribute('aria-expanded',open);
- hamburger.firstChild.src=open?'icons/X.svg':'icons/Menu.svg';
+ hamburger.firstChild.src=open?'/icons/X.svg':'/icons/Menu.svg';
  if(open)links.scrollTop=0;
 }
 function navLayout(){
@@ -233,7 +236,7 @@ import {wave} from './wave.js?v=30b71d9179fe';
 wave(get).catch(err=>console.error(err));
 
 async function get(url){
- const res=await fetch(url+'?v=30b71d9179fe');
+ const res=await fetch(new URL(url+'?v=30b71d9179fe',import.meta.url));
  if(!res.ok)throw Error('Could not load '+url);
  return res;
 }

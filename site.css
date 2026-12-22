@@ -11,7 +11,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{ou
 [hidden]{display:none!important}
 h1,h2,p,figure{margin:0}
 img{display:block}
-img[src^="icons"]{width:20px;height:20px;filter:invert(1)}
+img[src^="/icons/"]{width:20px;height:20px;filter:invert(1)}
 .wide{width:min(87%,1500px);margin:auto}
 .skip{position:fixed;z-index:20;top:-100px;left:1rem;padding:14px;background:#fff;color:#000}
 .skip:focus{top:10px}
@@ -20,7 +20,7 @@ header{position:fixed;inset:0 0 auto;z-index:5;background:rgba(4,7,12,.78);backd
 .brand{font:650 26px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-1.35px;color:white}
 nav{display:flex;align-items:center;gap:clamp(24px,3vw,56px);color:#d4dae4}
 nav a,.tools>*{min-height:44px;font-size:15px;font-weight:500}
-nav a:hover,.tools button:hover,.actions button:hover,.down:hover,footer a:hover{color:var(--sky)}
+nav a:hover,.tools button:hover,#lang:hover,.actions button:hover,.down:hover,footer a:hover{color:var(--sky)}
 .tools{gap:24px}
 @media(min-width:851px) and (max-width:960px){.bar nav{gap:14px}.bar nav a{font-size:14px}}
 .git{padding:0 18px;border:1px solid #ffffff4d;border-radius:40px}
@@ -169,7 +169,7 @@ h1{font-size:clamp(52px,min(15vw,8.9svh),88px);line-height:1;letter-spacing:-.03
 .brand{font-size:23px}
 .tools{gap:12px}
 .git{font-size:14px;padding:0 12px;gap:5px}
-.tools button{font-size:14px;gap:6px}
+.tools button,#lang{font-size:14px;gap:6px}
 .story>p:not(.topic){margin-top:18px;font-size:17px}
 .topic{font-size:16px;margin-bottom:14px}
 h2{font-size:clamp(39px,9.8vw,55px)}
