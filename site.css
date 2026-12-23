@@ -65,9 +65,15 @@ body:has(dialog[open]){overflow:hidden}
 :is(#close,#closeStudies){flex:none;background:#ffffff0b}
 :is(#close,#closeStudies):hover{background:#ffffff1c}
 :is(#close,#closeStudies):focus-visible{outline-offset:-2px}
-video{width:100%;aspect-ratio:16/9;display:block;background:#000}
-#filmError{padding:18px 20px 28px;color:var(--pale)}
-#filmError a{color:var(--accent);min-height:44px}
+#film{width:min(1440px,94vw,calc((100svh - 84px)*20/9))}
+#filmPlayer{display:block;width:100%;aspect-ratio:20/9;border:0;background:#000}
+#filmDirect{margin-left:auto;min-height:44px;padding-inline:8px;color:var(--sky);font-size:.875rem;white-space:nowrap}
+#filmDirect:hover{color:var(--ice)}
+@media(max-width:480px){
+ #film .filmBar{padding-inline:10px 4px;gap:4px}
+ #filmPlayer{aspect-ratio:16/9}
+ #filmDirect{padding-inline:4px}
+}
 @media(prefers-reduced-motion:no-preference){
  dialog[open]{animation:film-in .25s cubic-bezier(.2,.8,.2,1)}
  @keyframes film-in{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}

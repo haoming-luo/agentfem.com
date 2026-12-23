@@ -214,19 +214,18 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&links.classList.contains('open')){menu(false);hamburger.focus({preventScroll:true})}
 });
 document.addEventListener('focusin',e=>{if(!links.contains(e.target)&&e.target!==hamburger)menu(false)});
-const video=document.querySelector('#film video');
-video.addEventListener('error',()=>{
- video.hidden=true;
- $('filmError').hidden=false;
-});
+const filmPlayer=$('filmPlayer');
 $('aboutStudies').onclick=()=>$('studies').showModal();
 $('closeStudies').onclick=()=>$('studies').close();
 $('watch').onclick=()=>{
  $('film').showModal();
- if(!video.hidden)video.play().catch(()=>{/* Native controls remain available if autoplay is blocked. */});
+ filmPlayer.title='AgentFEM · '+$('filmTitle').textContent;
+ filmPlayer.src=filmPlayer.dataset.src;
 };
 $('close').onclick=()=>$('film').close();
-$('film').onclose=()=>video.pause();
+$('film').onclose=()=>{
+ if(!$('film').open)filmPlayer.removeAttribute('src');
+};
 $('film').onclick=e=>{
  if(e.target!==$('film')||!e.detail)return;
  const r=$('film').getBoundingClientRect();
