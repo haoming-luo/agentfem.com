@@ -341,7 +341,7 @@ button[data-paused=true] img:first-child,button[data-paused=false] img:last-chil
 .spread{padding-block:54px;gap:24px}
 }
 @media(max-width:720px){
-.stage{justify-content:flex-start;min-height:max(695px,100svh);padding-top:calc(var(--head) + 5svh)}
+.stage{justify-content:flex-start;min-height:max(695px,100svh);padding-top:calc(var(--head) + 5svh + var(--title-drop,0px))}
 #pulse{--portrait:1;top:42%;height:49%;mask-image:linear-gradient(transparent,#000 26%,#000 78%,transparent)}
 .waveControls{font-size:12px;bottom:2%;gap:0}
 .waveControls a,.waveControls>div{gap:6px}
@@ -362,8 +362,12 @@ footer::before{top:-390px;background-size:130% 100%;background-position:center}
 figcaption{margin-top:10px}
 }
 @media(max-width:370px),(max-height:720px) and (max-width:720px){
-.stage{padding-top:calc(var(--head) + 26px)}
+.stage{padding-top:calc(var(--head) + 26px + var(--title-drop,0px))}
 #pulse{height:42%;top:45%}
+}
+/* Keep the phone's field and transport fixed; use the space above the crests. */
+@media(max-width:559px) and (orientation:portrait){
+ .hero .stage{--title-drop:clamp(0px,calc(20svh - 115px),32px)}
 }
 /* Keep the measured parent still; only its children move. Resting state
    has no transforms, masks or translucent layers over text and controls. */

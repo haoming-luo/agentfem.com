@@ -20,7 +20,7 @@ if(location.protocol!=='file:'){
 <link rel="alternate" hreflang="zh-Hans" href="https://agentfem.com/zh/">
 <link rel="alternate" hreflang="x-default" href="https://agentfem.com/">
 <meta name="theme-color" content="#06090e">
-<link rel="stylesheet" href="/site.css?v=lang-1">
+<link rel="stylesheet" href="/site.css?v=origin-1">
 <link rel="modulepreload" href="/fields.js?v=30b71d9179fe">
 <link rel="modulepreload" href="/wave.js?v=30b71d9179fe">
 <link rel="modulepreload" href="/neural.js?v=30b71d9179fe">
@@ -76,19 +76,20 @@ if(location.protocol!=='file:'){
 <div><span data-cn="弹性波散射" data-en="Elastic wave scattering">弹性波散射</span><span class="frequency">42.00 GHz</span><span id="waveStill" hidden data-cn="静态图" data-en="Still">静态图</span><button hidden id="runWave"><img src="/icons/Pause.svg" alt="暂停波场" data-enalt="Pause wave" data-alt="暂停波场"><img src="/icons/Play.svg" alt="播放波场" data-enalt="Play wave" data-alt="播放波场"></button></div>
 </div>
 </div></section>
-<dialog id="film" aria-label="结构设计短片" data-enlabel="Structural design film" data-label="结构设计短片">
+<dialog id="film" aria-labelledby="filmTitle">
 <div class="filmBar">
-<p data-cn="支架设计 · 10 kN 载荷（英文）" data-en="Bracket design under a 10 kN load">支架设计 · 10 kN 载荷（英文）</p>
+<p id="filmTitle" data-cn="一生万象 · 48 秒" data-en="From One, Many · 48 s">一生万象 · 48 秒</p>
 <button id="close" aria-label="关闭" data-enlabel="Close" data-label="关闭"><img src="/icons/X.svg" alt=""></button>
 </div>
-<video controls preload="none" playsinline poster="/poster.jpg" src="/agentfem-physical-ai.mp4"></video>
-<p id="filmError" hidden role="status"><span data-cn="短片暂时无法播放。" data-en="The film is unavailable.">短片暂时无法播放。</span> <a href="https://lab.haoming-luo.com/structural-design/" target="_blank" rel="noopener" data-cn="进入结构设计实验室 ↗" data-en="Open the design lab ↗">进入结构设计实验室 ↗</a></p>
+<video controls preload="none" playsinline poster="/origin-cover.webp" src="/origin.mp4" aria-labelledby="filmTitle"></video>
+<p id="filmError" hidden role="status"><span data-cn="短片暂时无法播放。" data-en="The film is unavailable.">短片暂时无法播放。</span> <a href="/origin.mp4" target="_blank" rel="noopener" data-cn="直接打开影片 ↗" data-en="Open the video directly ↗">直接打开影片 ↗</a></p>
 </dialog>
 <dialog id="studies" class="sources" aria-labelledby="notesTitle">
 <div class="filmBar">
 <h3 id="notesTitle" data-cn="演示说明与参考资料" data-en="Demo Notes and References">演示说明与参考资料</h3>
 <button id="closeStudies" aria-label="关闭" data-enlabel="Close" data-label="关闭"><img src="/icons/X.svg" alt=""></button>
 </div>
+<p data-cn="《一生万象》中的冲压与弹性波画面来自 AgentFEM 仿真数据。汽轮机为 PhysicsTwin 的 Godot 演示；桥梁、神经网络与人机互动为艺术示意。" data-en="From One, Many features AgentFEM forming and wave data and a turbine rendered in Godot by PhysicsTwin. The bridge, neural network and human–machine encounter are artistic interpretations.">《一生万象》中的冲压与弹性波画面来自 AgentFEM 仿真数据。汽轮机为 PhysicsTwin 的 Godot 演示；桥梁、神经网络与人机互动为艺术示意。</p>
 <p data-cn="首页波场取自 40.78 GHz 的弹性波仿真。动画将一个周期映射为 23.81 ps，对应演示频率 42.00 GHz，再慢放展示。" data-en="The opening wave comes from a 40.78 GHz simulation. We rescale one cycle to 23.81 ps (42.00 GHz) and play it in slow motion.">首页波场取自 40.78 GHz 的弹性波仿真。动画将一个周期映射为 23.81 ps，对应演示频率 42.00 GHz，再慢放展示。</p>
 <p data-cn="建筑、返回舱与屈曲动画为原理示意，并非实物仿真结果，也不代表相关机构的合作或认可。重檐展馆为原创设计。踏板为预设断裂路径的模型回放。" data-en="The structures, reentry capsule and buckling animations are illustrative. The Double-Eaved Pavilion is an original design. They do not show simulation results for the actual structures or imply endorsement. The brake pedal simulation follows a predefined crack path.">建筑、返回舱与屈曲动画为原理示意，并非实物仿真结果，也不代表相关机构的合作或认可。重檐展馆为原创设计。踏板为预设断裂路径的模型回放。</p>
 <p><a href="https://doi.org/10.1038/s43246-020-00107-w" target="_blank" rel="noopener">Large characteristic lengths in 3D chiral elastic metamaterials</a> · T. Frenzel et al., Communications Materials (2021) · <span data-cn="压扭晶格为结构原理示意，并非论文计算结果。" data-en="The lattice illustrates how compression can cause twisting. It does not reproduce the authors’ results.">压扭晶格为结构原理示意，并非论文计算结果。</span></p>
@@ -233,7 +234,7 @@ if(location.protocol!=='file:'){
 <div>
 <h2 data-cn="现在，轮到你了" data-en="Now It’s Your Turn">现在，轮到你了</h2>
 <p data-cn="免费开源，支持 macOS、Windows 和 Linux。" data-en="Free and open source for macOS, Windows, and Linux.">免费开源，支持 macOS、Windows 和 Linux。</p>
-<div class="actions"><a class="cta" href="https://haoming-luo.github.io/agentfem/getting_started/" target="_blank" rel="noopener" data-cn="获取 AgentFEM" data-en="Get AgentFEM">获取 AgentFEM</a><button id="watch"><img src="/icons/CirclePlay.svg" alt=""><span data-cn="结构设计短片" data-en="Watch the film">结构设计短片</span></button></div></div></div></section></main>
+<div class="actions"><a class="cta" href="https://haoming-luo.github.io/agentfem/getting_started/" target="_blank" rel="noopener" data-cn="获取 AgentFEM" data-en="Get AgentFEM">获取 AgentFEM</a><button id="watch" aria-haspopup="dialog" aria-controls="film"><img src="/icons/CirclePlay.svg" alt=""><span data-cn="观看影片" data-en="Watch the film">观看影片</span></button></div></div></div></section></main>
 <footer><div class="wide"><a href="#home" class="brand">AgentFEM</a><nav>
 <a href="https://lab.haoming-luo.com/material-memory/" target="_blank" rel="noopener" data-cn="材料实验室" data-en="Materials Lab">材料实验室</a>
 <a href="https://lab.haoming-luo.com/gallery/" data-enhref="https://lab.haoming-luo.com/gallery/en.html" target="_blank" rel="noopener" data-zhref="https://lab.haoming-luo.com/gallery/" data-cn="浏览案例库" data-en="Examples">浏览案例库</a>
