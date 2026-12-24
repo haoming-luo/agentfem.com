@@ -220,7 +220,7 @@ $('closeStudies').onclick=()=>$('studies').close();
 $('watch').onclick=()=>{
  $('film').showModal();
  filmPlayer.title='AgentFEM · '+$('filmTitle').textContent;
- filmPlayer.src=filmPlayer.dataset.src;
+ filmPlayer.src=zh?filmPlayer.dataset.zhSrc:filmPlayer.dataset.enSrc;
 };
 $('close').onclick=()=>$('film').close();
 $('film').onclose=()=>{
