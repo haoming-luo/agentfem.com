@@ -214,22 +214,45 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&links.classList.contains('open')){menu(false);hamburger.focus({preventScroll:true})}
 });
 document.addEventListener('focusin',e=>{if(!links.contains(e.target)&&e.target!==hamburger)menu(false)});
-const filmPlayer=$('filmPlayer');
 $('aboutStudies').onclick=()=>$('studies').showModal();
 $('closeStudies').onclick=()=>$('studies').close();
-$('watch').onclick=()=>{
- $('film').showModal();
+const cinema=$('film'),filmPlayer=$('filmPlayer');
+let filmTrigger;
+function openFilm(event){
+ if(cinema.open)return;
+ filmTrigger=event.currentTarget;
  filmPlayer.title='AgentFEM · '+$('filmTitle').textContent;
+ cinema.showModal();
+ // Commit the folded state before revealing it, even on the first click.
+ cinema.getBoundingClientRect();
+ cinema.classList.add('showing');
  filmPlayer.src=zh?filmPlayer.dataset.zhSrc:filmPlayer.dataset.enSrc;
+}
+async function closeFilm(){
+ if(!cinema.classList.contains('showing'))return;
+ cinema.classList.remove('showing');
+ // Keep the same video frame throughout the reverse transition. No
+ // animations to await with reduced motion or an immediate second tap.
+ const transitions=cinema.getAnimations().filter(a=>a.transitionProperty);
+ if(transitions.length)await Promise.allSettled(transitions.map(a=>a.finished));
+ if(!cinema.open||cinema.classList.contains('showing'))return;
+ cinema.close();
+ filmPlayer.removeAttribute('src');
+ filmTrigger.focus({preventScroll:true});
+}
+for(const trigger of all('button[aria-controls="film"]'))trigger.onclick=openFilm;
+$('close').onclick=closeFilm;
+cinema.oncancel=e=>{e.preventDefault();closeFilm()};
+cinema.onclose=()=>{
+ if(!cinema.open){
+  cinema.classList.remove('showing');
+  filmPlayer.removeAttribute('src');
+ }
 };
-$('close').onclick=()=>$('film').close();
-$('film').onclose=()=>{
- if(!$('film').open)filmPlayer.removeAttribute('src');
-};
-$('film').onclick=e=>{
- if(e.target!==$('film')||!e.detail)return;
- const r=$('film').getBoundingClientRect();
- if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('film').close();
+cinema.onclick=e=>{
+ if(e.target!==cinema||!e.detail)return;
+ const r=cinema.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeFilm();
 };
 import {wave} from './wave.js?v=30b71d9179fe';
 wave(get).catch(err=>console.error(err));

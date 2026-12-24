@@ -5,7 +5,7 @@ button,input{font:inherit;color:inherit}
 button,a{cursor:pointer;touch-action:manipulation}
 button{border:0;background:none;padding:0}
 a{color:inherit;text-decoration:none}
-button,a,.hint,.actions,.controls,.switch,.scale,.tools,.scrub{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+button,a,.hint,.controls,.switch,.scale,.tools,.scrub{display:inline-flex;align-items:center;justify-content:center;gap:9px}
 a,button{transition:color .18s,background-color .18s}
 button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #3baefd;outline-offset:3px}
 [hidden]{display:none!important}
@@ -20,7 +20,7 @@ header{position:fixed;inset:0 0 auto;z-index:5;background:rgba(4,7,12,.78);backd
 .brand{font:650 26px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-1.35px;color:white}
 nav{display:flex;align-items:center;gap:clamp(24px,3vw,56px);color:#d4dae4}
 nav a,.tools>*{min-height:44px;font-size:15px;font-weight:500}
-nav a:hover,.tools button:hover,#lang:hover,.actions button:hover,.down:hover,footer a:hover{color:var(--sky)}
+nav a:hover,.tools button:hover,#lang:hover,.down:hover,footer a:hover{color:var(--sky)}
 .tools{gap:24px}
 @media(min-width:851px) and (max-width:960px){.bar nav{gap:14px}.bar nav a{font-size:14px}}
 .git{padding:0 18px;border:1px solid #ffffff4d;border-radius:40px}
@@ -52,11 +52,20 @@ h1{font-size:clamp(72px,min(7.85vw,14.6vh),138px);margin-left:-.044em;line-heigh
 #lang,footer nav a{min-width:44px}
 footer .brand,.bar .brand{min-height:44px}
 .heroText p{font-size:clamp(19px,1.56vw,26px);line-height:1.44;max-width:21.5em;width:36vw;color:#c2cddc;letter-spacing:-.018em;margin-top:24px;text-wrap:balance}
-.actions{margin-top:36px;gap:30px;font-size:17px;font-weight:550}
-.cta{color:#070c12;background:white;min-height:52px;padding:0 26px;border-radius:36px}
+.cta{display:flex;width:fit-content;margin:36px auto 0;font-size:17px;font-weight:550;color:#070c12;background:white;min-height:52px;padding:0 26px;border-radius:36px}
 .cta:hover{background:#c9efff}
-#watch{min-height:48px}
-#watch img{width:24px;height:24px}
+#watchHero{display:flex;width:fit-content;min-height:48px;gap:.56em;margin:clamp(16px,2.5svh,32px) 0 0 -.1em;font-size:clamp(15px,1.08vw,16px);font-weight:500;line-height:1.25;letter-spacing:-.01em}
+#watchHero:lang(zh){letter-spacing:.03em}
+#watchHero img{width:1.42em;height:1.42em}
+@media(hover:hover){
+ button[aria-controls="film"]:hover{color:var(--sky)}
+ button[aria-controls="film"]:hover img{filter:invert(1) drop-shadow(0 0 6px #61daff88)}
+}
+@media(prefers-reduced-motion:no-preference){
+ button[aria-controls="film"] img{transition:transform .3s cubic-bezier(.2,.75,.25,1),filter .3s}
+ @media(hover:hover){button[aria-controls="film"]:hover img{transform:scale(1.1)}}
+ button[aria-controls="film"]:active img{transform:scale(.95)}
+}
 dialog{border:1px solid #ffffff26;background:#080e14;color:white;border-radius:18px;padding:0;width:min(1080px,94vw,calc((100svh - 84px)*16/9));max-width:94vw;max-height:calc(100svh - 16px);overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:#000d;backdrop-filter:blur(10px)}
 body:has(dialog[open]){overflow:hidden}
@@ -65,21 +74,41 @@ body:has(dialog[open]){overflow:hidden}
 :is(#close,#closeStudies){flex:none;background:#ffffff0b}
 :is(#close,#closeStudies):hover{background:#ffffff1c}
 :is(#close,#closeStudies):focus-visible{outline-offset:-2px}
-#film{width:min(1680px,96vw,calc((100svh - 98px)*20/9));max-width:96vw;container-type:inline-size}
-#filmPlayer{display:block;width:100%;aspect-ratio:20/9;border:0;background:#000}
+#film{width:min(1680px,96vw,calc((100svh - 98px)*20/9));max-width:96vw;container-type:inline-size;background:#060c14;border-color:#a8c9f529;box-shadow:0 20px 90px #0008}
+#film::backdrop{background:#01040aeb;backdrop-filter:none}
+/* Match the film's title frame while the remote player starts. */
+.filmScreen{position:relative;background:radial-gradient(ellipse 83% 110% at 50% 110%,#0f2546,transparent),#03070f}
+.filmSlate{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;pointer-events:none;color:#ecf3fe}
+.filmSlate b{font:600 9.2cqw/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.078em;padding-right:.078em}
+.filmSlate span:lang(zh){font:600 2.95cqw/1.45 "Songti SC",serif;letter-spacing:.32em;padding-left:.32em;margin:.9cqw 0 .4cqw}
+.filmSlate span:lang(en){font:400 1.9cqw/1.25 "Helvetica Neue",Arial,sans-serif;color:#c0d0e8;letter-spacing:.03em}
+#filmPlayer{position:relative;display:block;width:100%;aspect-ratio:20/9;border:0;background:transparent}
 #filmDirect{margin-left:auto;min-height:44px;padding-inline:8px;color:var(--sky);font-size:.875rem;white-space:nowrap}
 #filmDirect:hover{color:var(--ice)}
 @container (max-width:760px){
  #film .filmBar{flex-wrap:wrap;gap:0 4px;padding:4px 6px 9px 14px}
 }
 @media(max-width:480px){
- #film .filmBar{padding-inline:10px 4px}
+ #film{border-radius:12px}
+ #film .filmBar{padding:3px 4px 3px 12px}
  #filmPlayer{aspect-ratio:16/9}
  #filmDirect{padding-inline:4px}
+ #filmTitle,#filmDirect{font-size:clamp(12px,3.55vw,14px)}
 }
 @media(prefers-reduced-motion:no-preference){
- dialog[open]{animation:film-in .25s cubic-bezier(.2,.8,.2,1)}
+ #studies[open]{animation:film-in .25s cubic-bezier(.2,.8,.2,1)}
  @keyframes film-in{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+ /* Reveal the cinema without resizing the video or its controls. */
+ #film[open]{
+  opacity:0;transform:scale(.955);clip-path:inset(38% 5% round 16px);
+  transition:clip-path .34s cubic-bezier(.55,0,.35,1),transform .34s ease,opacity .26s .06s ease;
+ }
+ #film[open]::backdrop{opacity:0;transition:opacity .36s ease}
+ #film[open].showing{
+  opacity:1;transform:none;clip-path:inset(0 round 0);
+  transition:clip-path .58s cubic-bezier(.22,.72,.15,1),transform .6s cubic-bezier(.2,.7,.2,1),opacity .31s ease;
+ }
+ #film[open].showing::backdrop{opacity:1;transition:opacity .44s ease}
 }
 .spread{display:grid;grid-template-columns:39fr 54fr;gap:7%;align-items:center;padding-block:clamp(85px,10vw,175px)}
 .reverse{grid-template-columns:54fr 39fr}
@@ -163,8 +192,7 @@ h2{max-width:15ch}
 .heroText p{width:42vw}
 h1{font-size:9vw}
 :lang(zh) h1{font-size:8vw}
-.actions{font-size:16px;gap:18px}
-.cta{padding:0 20px}
+.cta{font-size:16px;padding:0 20px}
 .scale i{width:15vw}
 footer nav{gap:6px 22px}
 }
@@ -173,8 +201,8 @@ footer nav{gap:6px 22px}
 h1{font-size:clamp(52px,min(15vw,8.9svh),88px);line-height:1;letter-spacing:-.032em}
 :lang(zh) h1{font-size:clamp(45px,min(12.7vw,7.9svh),80px)}
 .heroText p{margin:14px auto 0;width:100%;font-size:clamp(17px,4.4vw,20px);max-width:22em;text-wrap:pretty}
-.actions{margin-top:22px;gap:20px}
-.cta{min-height:48px}
+#watchHero{min-height:46px;margin:clamp(10px,1.8svh,20px) auto 0;font-size:14px}
+.cta{margin-top:22px;min-height:48px}
 .brand{font-size:23px}
 .tools{gap:12px}
 .git{font-size:14px;padding:0 12px;gap:5px}
@@ -189,8 +217,6 @@ h2{font-size:clamp(39px,9.8vw,55px)}
 .scale{gap:6px}
 .scale i{width:13vw}
 .switch button,#pair{font-size:15px;padding-inline:13px}
-.end .actions{flex-direction:column}
-.end a{min-height:44px}
 .end p{font-size:17px}
 figcaption{font-size:14px}
 }
@@ -206,14 +232,12 @@ figcaption{font-size:14px}
 .scale i{width:48%}
 .scrub{gap:8px}
 #pair{font-size:14px;padding-inline:10px}
-.actions{font-size:15px;gap:14px}
-.cta{padding-inline:17px}
+.cta{font-size:15px;padding-inline:17px}
 }
 @media(max-width:360px){
 .tools{gap:4px}
 .git img{display:none}
 .git{padding-inline:10px}
-.actions{gap:12px}
 .cta{padding-inline:13px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -344,7 +368,6 @@ figcaption{font-size:14px}
 #runWave,.restore,#play,:is(#close,#closeStudies){width:44px;height:44px;border-radius:50%}
 button[data-paused=true] img:first-child,button[data-paused=false] img:last-child{display:none}
 .frequency{font-variant-numeric:tabular-nums;color:#98aabe;white-space:nowrap}
-.actions .cta img{filter:none}
 #pulse canvas{display:block;width:100%;height:100%}
 @media(max-width:850px){
 .spread{padding-block:54px;gap:24px}
@@ -361,7 +384,6 @@ button[data-paused=true] img:first-child,button[data-paused=false] img:last-chil
  .waveControls>div>:is(#runWave,#waveStill){grid-row:1/3;grid-column:2}
 }
 footer::before{top:-390px;background-size:130% 100%;background-position:center}
-.end .actions{gap:8px}
 #examples .spread{padding-block:32px;gap:10px}
 #examples .topic{margin-bottom:10px}
 #examples .story>p:not(.topic){font-size:16px;margin-top:14px;line-height:1.44}
@@ -425,6 +447,7 @@ figcaption{margin-top:10px}
  #pulse{--portrait:0;top:0;height:100%;mask-image:linear-gradient(100deg,transparent 21%,#0001 39%,#000 61%),linear-gradient(transparent 3%,#000 26%,#000 82%,transparent)}
  h1,:lang(zh) h1{font-size:clamp(38px,min(7.7vw,14.3svh),94px)}
  .heroText p{margin:clamp(10px,2.5svh,18px) 0 0;width:43vw;max-width:23em;font-size:clamp(15px,1.95vw,19px);line-height:1.36}
+ #watchHero{font-size:14px;min-height:44px;margin:clamp(2px,1.5svh,12px) 0 0 -.1em}
  .waveControls{bottom:1svh;font-size:13px}
 
  .brand{font-size:22px}
@@ -479,12 +502,12 @@ figcaption{margin-top:10px}
  #cloud .browse{font-size:14px}
  #cloud a.link{font-size:13px}
 }
-/* Keep both closing actions above the footer when a phone turns sideways. */
+/* Keep the closing action above the footer when a phone turns sideways. */
 @media(min-width:560px) and (max-height:460px) and (orientation:landscape){
  .end{display:grid;align-content:center;min-height:calc(100svh - var(--head) - 63px);padding:30px 0 clamp(24px,9svh,42px)}
  .end h2,:lang(zh) .end h2{font-size:clamp(30px,min(6.25vw,10svh),46px);max-width:none}
  .end p{font-size:16px;margin-top:12px}
- .end .actions{flex-direction:row;gap:24px;margin-top:16px}
+ .end .cta{margin-top:16px}
  footer .wide{min-height:0;padding-block:9px;gap:6px}
  footer nav{gap:0 14px}
  footer nav a{font-size:14px}
@@ -501,6 +524,7 @@ figcaption{margin-top:10px}
 /* Short portrait screens: frame the wave and its action together. Allow
    content to grow instead of shrinking the text or clipping a control. */
 @media(max-width:559px) and (max-height:720px){
+ #watchHero{margin-top:5px;min-height:44px}
  .stage{min-height:max(540px,100svh);padding-bottom:calc(38svh + 52px)}
  #pulse{top:auto;bottom:9%;height:43%}
  .waveControls{bottom:1.3svh}
