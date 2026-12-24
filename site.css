@@ -68,6 +68,8 @@ body:has(dialog[open]){overflow:hidden}
 #film{width:min(1680px,96vw,calc((100svh - 98px)*20/9));max-width:96vw;container-type:inline-size}
 #filmPlayer{display:block;width:100%;aspect-ratio:20/9;border:0;background:#000}
 #filmHint{margin-left:auto;color:var(--pale);font-size:.875rem;text-wrap:balance}
+html:lang(en) #filmHint{display:none}
+html:lang(en) #filmDirect{margin-left:auto}
 #filmDirect{min-height:44px;padding-inline:8px;color:var(--sky);font-size:.875rem;white-space:nowrap}
 #filmDirect:hover{color:var(--ice)}
 @container (max-width:760px){
