@@ -82,7 +82,8 @@ body:has(dialog[open]){overflow:hidden}
 .filmSlate b{font:600 9.2cqw/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.078em;padding-right:.078em}
 .filmSlate span:lang(zh){font:600 2.95cqw/1.45 "Songti SC",serif;letter-spacing:.32em;padding-left:.32em;margin:.9cqw 0 .4cqw}
 .filmSlate span:lang(en){font:400 1.9cqw/1.25 "Helvetica Neue",Arial,sans-serif;color:#c0d0e8;letter-spacing:.03em}
-#filmPlayer{position:relative;display:block;width:100%;aspect-ratio:20/9;border:0;background:transparent}
+#filmPlayer,#filmNative{position:relative;display:block;width:100%;aspect-ratio:20/9;border:0;background:transparent}
+#filmNative:fullscreen{height:100%;object-fit:contain;background:black}
 #filmDirect{margin-left:auto;min-height:44px;padding-inline:8px;color:var(--sky);font-size:.875rem;white-space:nowrap}
 #filmDirect:hover{color:var(--ice)}
 @container (max-width:760px){

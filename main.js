@@ -216,8 +216,49 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('focusin',e=>{if(!links.contains(e.target)&&e.target!==hamburger)menu(false)});
 $('aboutStudies').onclick=()=>$('studies').showModal();
 $('closeStudies').onclick=()=>$('studies').close();
-const cinema=$('film'),filmPlayer=$('filmPlayer');
+const cinema=$('film'),filmPlayer=$('filmPlayer'),filmNative=$('filmNative');
 let filmTrigger;
+function stopFilm(){
+ filmNative.onerror=null;
+ if(filmNative.hasAttribute('src')){
+  if(document.fullscreenElement===filmNative)document.exitFullscreen().catch(()=>{});
+  filmNative.pause();
+  filmNative.removeAttribute('src');
+  filmNative.removeAttribute('poster');
+  filmNative.load();
+ }
+ filmNative.hidden=true;
+ filmPlayer.hidden=false;
+ filmPlayer.removeAttribute('src');
+}
+function startFilm(){
+ const embed=new URL(zh?filmPlayer.dataset.zhSrc:filmPlayer.dataset.enSrc,document.baseURI);
+ if(!matchMedia('(pointer:coarse)').matches||!filmNative.canPlayType('application/vnd.apple.mpegurl')||embed.origin!=='https://player.mux.com'){
+  filmPlayer.src=embed.href;
+  return;
+ }
+ // Keep play() in the tap handler. Loading an iframe first loses the gesture on iOS.
+ const id=embed.pathname.slice(1);
+ const stream=new URL('https://stream.mux.com/'+id+'.m3u8');
+ stream.searchParams.set('min_resolution',embed.searchParams.get('min-resolution'));
+ stream.searchParams.set('redundant_streams','true');
+ filmPlayer.hidden=true;
+ filmNative.hidden=false;
+ filmNative.poster='https://image.mux.com/'+id+'/thumbnail.jpg?time='+embed.searchParams.get('poster-time');
+ filmNative.onerror=()=>{
+  if(!filmNative.error||!cinema.classList.contains('showing'))return;
+  stopFilm();
+  filmPlayer.src=embed.href;
+ };
+ filmNative.src=stream.href;
+ // If device policy still requires a second tap, leave the native controls available.
+ filmNative.play().catch(err=>{
+  if(err.name!=='AbortError'&&err.name!=='NotAllowedError')console.warn('Film playback:',err.name);
+ });
+ // iPhone uses its system player without playsinline. Other mobile browsers
+ // can use the Fullscreen API; a rejected request must not interrupt playback.
+ if(document.fullscreenEnabled)filmNative.requestFullscreen?.().catch(()=>{});
+}
 function openFilm(event){
  if(cinema.open)return;
  filmTrigger=event.currentTarget;
@@ -226,7 +267,7 @@ function openFilm(event){
  // Commit the folded state before revealing it, even on the first click.
  cinema.getBoundingClientRect();
  cinema.classList.add('showing');
- filmPlayer.src=zh?filmPlayer.dataset.zhSrc:filmPlayer.dataset.enSrc;
+ startFilm();
 }
 async function closeFilm(){
  if(!cinema.classList.contains('showing'))return;
@@ -237,7 +278,7 @@ async function closeFilm(){
  if(transitions.length)await Promise.allSettled(transitions.map(a=>a.finished));
  if(!cinema.open||cinema.classList.contains('showing'))return;
  cinema.close();
- filmPlayer.removeAttribute('src');
+ stopFilm();
  filmTrigger.focus({preventScroll:true});
 }
 for(const trigger of all('button[aria-controls="film"]'))trigger.onclick=openFilm;
@@ -246,7 +287,7 @@ cinema.oncancel=e=>{e.preventDefault();closeFilm()};
 cinema.onclose=()=>{
  if(!cinema.open){
   cinema.classList.remove('showing');
-  filmPlayer.removeAttribute('src');
+  stopFilm();
  }
 };
 cinema.onclick=e=>{
