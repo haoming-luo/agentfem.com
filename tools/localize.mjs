@@ -25,6 +25,10 @@ for(const [attr,key,backup] of attrs){
  });
 }
 const sitemap=read('sitemap.xml');
+const player=read('main.js');
+assert(!/min[_-]resolution/.test(player+en),'Allow adaptive film playback');
+assert(player.includes("addEventListener('playing'")&&player.includes('filmNative.play()'));
+assert(statSync(new URL(player.match(/import\('(\.\/vendor\/hls-[^']+)'\)/)[1],root)).size>0);
 for(const [html,path,other,locale] of [[en,'/','/zh/','en'],[zh,'/zh/','/','zh-Hans']]){
  const url='https://agentfem.com'+path;
  assert(html.includes('<html lang="'+locale+'">'));
@@ -36,6 +40,12 @@ for(const [html,path,other,locale] of [[en,'/','/zh/','en'],[zh,'/zh/','/','zh-H
  assert(html.includes('property="og:image" content="https://agentfem.com/'+cover+'"'));
  assert(statSync(new URL(cover,root)).size>0);
  assert(html.includes('id="lang" href="'+other+'"'));
+ const film=html.match(/<video id="filmNative"[^>]*>/)[0];
+ assert(!film.includes(' src=')&&film.includes('preload="none"'));
+ assert(film.includes('data-en-id="KiW8yl1ZhrI4pa01POneulqNKTVgXM6gNxt5WuKyAjFY"'));
+ assert(film.includes('data-zh-id="YQlN5yMpQfDTukqgTdT02y01Hby01etKB59EfR7LKoMOg4"'));
+ const backup=locale==='en'?'https://youtu.be/9WUUBJEE_mE':'https://www.bilibili.com/video/BV1ADUXzfEdh/';
+ assert(html.includes('id="filmDirect" href="'+backup+'"'));
  assert(sitemap.includes('<loc>'+url+'</loc>'));
  for(const [lang,suffix] of [['en','/'],['zh-Hans','/zh/'],['x-default','/']]){
   assert(html.includes('rel="alternate" hreflang="'+lang+'" href="https://agentfem.com'+suffix+'"'));

@@ -216,53 +216,108 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('focusin',e=>{if(!links.contains(e.target)&&e.target!==hamburger)menu(false)});
 $('aboutStudies').onclick=()=>$('studies').showModal();
 $('closeStudies').onclick=()=>$('studies').close();
-const cinema=$('film'),filmPlayer=$('filmPlayer'),filmNative=$('filmNative');
-let filmTrigger;
-function stopFilm(){
- filmNative.onerror=null;
- if(filmNative.hasAttribute('src')){
-  if(document.fullscreenElement===filmNative)document.exitFullscreen().catch(()=>{});
-  filmNative.pause();
-  filmNative.removeAttribute('src');
-  filmNative.removeAttribute('poster');
-  filmNative.load();
- }
- filmNative.hidden=true;
- filmPlayer.hidden=false;
- filmPlayer.removeAttribute('src');
+const cinema=$('film'),filmNative=$('filmNative'),filmFrame=$('filmFrame');
+const filmStatus=$('filmStatus'),filmRetry=$('filmRetry');
+let filmTrigger,filmSession;
+function filmMessage(message='',action=''){
+ $('filmTitle').hidden=!!message;
+ filmStatus.hidden=!message;
+ filmStatus.textContent=message;
+ filmRetry.hidden=!action;
+ filmRetry.textContent=action;
+}
+function stopFilm(restarting=false){
+ if(!filmSession)return;
+ filmSession.abort();
+ filmSession=null;
+ if(!restarting&&filmFrame.contains(document.fullscreenElement))document.exitFullscreen().catch(()=>{});
+ filmNative.pause();
+ filmNative.removeAttribute('src');
+ filmNative.load();
+ cinema.classList.remove('started');
+ filmMessage();
 }
 function startFilm(){
- const embed=new URL(zh?filmPlayer.dataset.zhSrc:filmPlayer.dataset.enSrc,document.baseURI);
- if(!matchMedia('(pointer:coarse)').matches||!filmNative.canPlayType('application/vnd.apple.mpegurl')||embed.origin!=='https://player.mux.com'){
-  filmPlayer.src=embed.href;
-  return;
+ const id=zh?filmNative.dataset.zhId:filmNative.dataset.enId;
+ const src='https://stream.mux.com/'+id+'.m3u8?redundant_streams=true';
+ const session=filmSession=new AbortController();
+ const {signal}=session;
+ let timer,hls,failed=false;
+ function clearWait(){
+  clearTimeout(timer);
+  timer=null;
  }
- // Keep play() in the tap handler. Loading an iframe first loses the gesture on iOS.
- const id=embed.pathname.slice(1);
- const stream=new URL('https://stream.mux.com/'+id+'.m3u8');
- stream.searchParams.set('min_resolution',embed.searchParams.get('min-resolution'));
- stream.searchParams.set('redundant_streams','true');
- filmPlayer.hidden=true;
- filmNative.hidden=false;
- filmNative.poster='https://image.mux.com/'+id+'/thumbnail.jpg?time='+embed.searchParams.get('poster-time');
- filmNative.onerror=()=>{
-  if(!filmNative.error||!cinema.classList.contains('showing'))return;
-  stopFilm();
-  filmPlayer.src=embed.href;
- };
- filmNative.src=stream.href;
- // If device policy still requires a second tap, leave the native controls available.
- filmNative.play().catch(err=>{
-  if(err.name!=='AbortError'&&err.name!=='NotAllowedError')console.warn('Film playback:',err.name);
+ function waiting(){
+  if(timer||failed||!filmRetry.hidden)return;
+  timer=setTimeout(()=>filmMessage(zh?'加载较慢，可切换到 →':'Slow connection →'),5000);
+ }
+ function failure(){
+  if(signal.aborted||failed)return;
+  failed=true;
+  clearWait();
+  hls?.stopLoad();
+  filmMessage(zh?'暂时无法播放':'Playback unavailable',zh?'重试':'Retry');
+ }
+ function play(){
+  if(!filmRetry.hidden)filmMessage();
+  waiting();
+  filmNative.play().catch(err=>{
+   if(signal.aborted||failed||err.name==='AbortError')return;
+   if(err.name!=='NotAllowedError')return failure();
+   clearWait();
+   filmMessage('',zh?'播放':'Play');
+  });
+ }
+ signal.addEventListener('abort',()=>{
+  clearWait();
+  hls?.destroy();
  });
- // iPhone uses its system player without playsinline. Other mobile browsers
- // can use the Fullscreen API; a rejected request must not interrupt playback.
- if(document.fullscreenEnabled)filmNative.requestFullscreen?.().catch(()=>{});
+ filmRetry.addEventListener('click',()=>{
+  if(!failed)return play();
+  stopFilm(true);
+  startFilm();
+ },{signal});
+ filmNative.addEventListener('error',()=>{if(filmNative.error)failure()},{signal});
+ filmNative.addEventListener('playing',()=>{
+  clearWait();
+  cinema.classList.add('started');
+  filmMessage();
+ },{signal});
+ filmNative.addEventListener('waiting',()=>{if(!filmNative.paused)waiting()},{signal});
+ filmNative.addEventListener('pause',()=>{
+  if(!failed&&cinema.classList.contains('started')){
+   clearWait();
+   filmMessage();
+  }
+ },{signal});
+ waiting();
+ // Preserve the tap for native HLS on iPhone. Other touch devices can
+ // fullscreen the frame so a slow stream never hides the alternate link.
+ const touch=matchMedia('(pointer:coarse)').matches;
+ const expand=touch&&document.fullscreenEnabled&&filmFrame.requestFullscreen;
+ filmNative.playsInline=!touch||!!expand;
+ if(filmNative.canPlayType('application/vnd.apple.mpegurl')){
+  filmNative.src=src;
+  play();
+ }else{
+  // Load only on demand. This stream has a separate audio rendition.
+  import('./vendor/hls-1.6.13/hls.min.js').then(()=>{
+   if(signal.aborted)return;
+   const Hls=window.Hls;
+   if(!Hls.isSupported())return failure();
+   // Play the first segment instead of discarding it as a bandwidth probe.
+   hls=new Hls({startLevel:-1,testBandwidth:false,abrEwmaDefaultEstimate:800000});
+   hls.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal)failure()});
+   hls.attachMedia(filmNative);
+   hls.loadSource(src);
+   play();
+  }).catch(failure);
+ }
+ if(expand&&!document.fullscreenElement)filmFrame.requestFullscreen().catch(()=>{});
 }
 function openFilm(event){
  if(cinema.open)return;
  filmTrigger=event.currentTarget;
- filmPlayer.title='AgentFEM · '+$('filmTitle').textContent;
  cinema.showModal();
  // Commit the folded state before revealing it, even on the first click.
  cinema.getBoundingClientRect();
@@ -272,6 +327,8 @@ function openFilm(event){
 async function closeFilm(){
  if(!cinema.classList.contains('showing'))return;
  cinema.classList.remove('showing');
+ filmSession?.abort();
+ filmNative.pause();
  // Keep the same video frame throughout the reverse transition. No
  // animations to await with reduced motion or an immediate second tap.
  const transitions=cinema.getAnimations().filter(a=>a.transitionProperty);
