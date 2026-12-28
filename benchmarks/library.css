@@ -43,11 +43,26 @@ button{border:0;font:inherit;color:inherit;cursor:pointer}
 .top button{position:static;width:44px;height:44px;background:#223850;font:300 26px/1 Arial}
 #case-title{font-size:clamp(23px,2.6vw,36px);max-width:calc(100% - 100px);text-wrap:balance}
 .spread{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px 32px;margin-top:22px;clear:both}
-.spread button{display:block;background:none;width:100%;padding:0;margin-top:18px}
+.spread button{display:block;background:none;width:100%;padding:0;margin:0}
 .spread button span{display:inline-flex;align-items:center;min-height:44px;color:#9edfff;font-size:14px}
 .spread dl,.spread dt:first-child{margin-top:0}
 .spread dt{font-size:14px;margin-top:12px}
-.spread .quantity{color:#93e3ff;font-size:17px;font-weight:550;margin-bottom:10px}
+.story h3{font-size:16px;font-weight:600;line-height:1.45;margin:0 0 7px}
+.story p{color:#c3d1e1;line-height:1.65;text-wrap:pretty}
+.story p+h3{margin-top:15px}
+.proof{margin-top:19px;padding-top:16px;border-top:1px solid #abc6de26}
+.proof h3{color:#aaeed7}
+.proof p{color:white}
+.credit{color:#91a7bd;font-size:14px;overflow-wrap:anywhere}
+.story .credit a{font-size:14px;margin-right:12px}
+.evidence>summary{display:flex;align-items:center;padding:0;background:none;box-shadow:none;border-radius:0;font-size:14px;color:#acd4ed;height:auto;transform:none}
+.evidence>summary:after{content:'＋';margin-left:6px}
+.evidence[open]>summary:after{content:'−'}
+.evidence dl{font-size:14px}
+.caption small span,.proof span{font-size:.88em}
+.caption small{color:#a4c6ce}
+.spread .story{min-width:0}
+.story a{max-width:100%}
 .spread dd{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .spread a{margin-right:18px;font-size:15px}
 :focus-visible{outline:2px solid #61daff;outline-offset:4px}

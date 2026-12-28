@@ -60,7 +60,7 @@ function restore(){
  else if(modal.open)close()
 }
 if(modal.showModal){
- for(const d of document.querySelectorAll('details')){
+ for(const d of document.querySelectorAll('.gallery > details')){
   const trigger=d.querySelector('summary')
   trigger.setAttribute('aria-haspopup','dialog')
   trigger.onclick=e=>{e.preventDefault();show(d)}

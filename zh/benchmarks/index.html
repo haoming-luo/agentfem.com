@@ -5,124 +5,154 @@
 <link rel="alternate" hreflang="en" href="https://agentfem.com/benchmarks/">
 <link rel="alternate" hreflang="zh-Hans" href="https://agentfem.com/zh/benchmarks/">
 <link rel="alternate" hreflang="x-default" href="https://agentfem.com/benchmarks/">
-<title>仿真验证案例 — AgentFEM</title><link rel="stylesheet" href="/benchmarks/library.css"></head>
+<title>仿真验证案例 — AgentFEM</title><link rel="stylesheet" href="/benchmarks/library.css?v=2"></head>
 <body><header><a class="brand" href="/zh/">AgentFEM</a><a id="swap" href="/benchmarks/">EN</a></header>
 <main><section><div><h1>仿真验证案例</h1>
-<p>把 AgentFEM 的计算结果与 Cast3M 2026 存档实算结果或解析解逐项对照，查看每个结论成立的条件。</p></div>
+<p>看每个模型如何求解，再用 Cast3M 实算记录、题面参考值或解析解核对关键结果。</p></div>
 <img src="/benchmarks/mesh.svg" alt=""></section>
 <div class="gallery"><details id="plas8"><summary><img loading="lazy" src="/benchmarks/assets/plas8/plas8.png" alt="">
- <div class="caption"><h2>薄壳弯曲时，哪里先屈服？</h2><p>末步反力</p><small>Cast3M 2026 存档实算</small></div></summary>
- <div class="spread"><div><p>抬起理想塑性薄条的自由端，支座附近最先屈服。</p>
- <button type="button" data-gif="/benchmarks/assets/plas8/plas8.gif"><img src="/benchmarks/assets/plas8/plas8.png" loading="lazy" alt="薄壳弯曲时，哪里先屈服？"><span>播放动图</span></button></div>
- <div><p class="quantity">末步反力</p><dl>
- <dt>AgentFEM</dt><dd>2695584.6 N</dd><dt>Cast3M 2026 存档实算</dt><dd>2694907.43 N</dd>
- <dt>计算规模</dt><dd>20 × 2 网格，7 层，50 个增量</dd>
+ <div class="caption"><h2>悬臂板的弹塑性弯曲</h2><small><span aria-hidden="true">✅</span> 已核对 · Cast3M 2026 计算记录</small></div></summary>
+ <div class="spread"><div>
+ <button type="button" data-gif="/benchmarks/assets/plas8/plas8.gif"><img src="/benchmarks/assets/plas8/plas8.png" loading="lazy" alt="悬臂板的弹塑性弯曲"><span>播放动图</span></button></div>
+ <div class="story"><h3>题目</h3><p>约束长板的一端，将另一端逐步抬高 10 厘米。此时需要多大的力？</p><h3>仿真流程</h3><p>用壳单元模拟板的弯曲，分层计算塑性应变，求出加载端的总反力。</p>
+ <div class="proof"><h3><span aria-hidden="true">✅</span> 已核对 · Cast3M 2026 计算记录</h3><p>加载端反力与基准值的相对偏差约为 0.025%。</p></div>
+ <div class="credit">来源 · <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/plas8.dgibi">Cast3M / plas8 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Pyrucast/pyrucast/blob/fc0372b3aacc1e3c6377f8b55f67d971361bc3e1/validation/03_plasticity/plas8/castem2026.json">Pyrucast 存档 ↗</a></div>
+ <details class="evidence"><summary>详细数据与适用范围</summary>
+ <dl><dt>对照量</dt><dd>加载端反力</dd>
+ <dt>AgentFEM</dt><dd>2695584.6 N</dd><dt>Cast3M 2026 计算记录</dt><dd>2694907.43 N</dd>
+<dt>计算规模</dt><dd>20 × 2 网格，7 层，50 个增量</dd>
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
- <dt>适用范围与显示方式</dt><dd>位移放大 38 倍。颜色表示沿厚度方向最大的等效塑性应变。脚本内另校核全塑性极限力。</dd></dl>
- <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/plas8.dgibi">题面 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Pyrucast/pyrucast/blob/fc0372b3aacc1e3c6377f8b55f67d971361bc3e1/validation/03_plasticity/plas8/castem2026.json">存档依据 ↗</a>
- <br><a download href="/benchmarks/assets/plas8/case.py">case.py ↓</a><a download href="/benchmarks/assets/plas8/agentfem.toml">agentfem.toml ↓</a></div></div></details>
+ <dt>适用范围与显示方式</dt><dd>位移放大 38 倍。颜色表示沿厚度方向最大的等效塑性应变。脚本内另校核全塑性极限力。</dd></dl></details>
+ <a download href="/benchmarks/assets/plas8/case.py">case.py ↓</a><a download href="/benchmarks/assets/plas8/agentfem.toml">agentfem.toml ↓</a></div></div></details>
 <details id="dyna7"><summary><img loading="lazy" src="/benchmarks/assets/dyna7/dyna7.png" alt="">
- <div class="caption"><h2>环形窄槽中的液面晃动</h2><p>一阶频率</p><small>Cast3M 2026 存档实算</small></div></summary>
- <div class="spread"><div><p>比较一对和三对波峰、波谷在各自周期同一相位的形态。</p>
- <button type="button" data-gif="/benchmarks/assets/dyna7/dyna7.gif"><img src="/benchmarks/assets/dyna7/dyna7.png" loading="lazy" alt="环形窄槽中的液面晃动"><span>播放动图</span></button></div>
- <div><p class="quantity">一阶频率</p><dl>
- <dt>AgentFEM</dt><dd>0.489469745 Hz</dd><dt>Cast3M 2026 存档实算</dt><dd>0.489469367 Hz</dd><dt>G1 · AgentFEM / 存档</dt><dd>0.863806655 / 0.863806899 Hz</dd>
- <dt>计算规模</dt><dd>未提供</dd>
+ <div class="caption"><h2>环形槽内液体的晃动频率</h2><small><span aria-hidden="true">✅</span> 已核对 · Cast3M 2026 计算记录</small></div></summary>
+ <div class="spread"><div>
+ <button type="button" data-gif="/benchmarks/assets/dyna7/dyna7.gif"><img src="/benchmarks/assets/dyna7/dyna7.png" loading="lazy" alt="环形槽内液体的晃动频率"><span>播放动图</span></button></div>
+ <div class="story"><h3>题目</h3><p>环形槽内的液面起伏时，沿圆周可以出现一对或三对波峰和波谷。求这两种晃动的固有频率。</p><h3>仿真流程</h3><p>计算液面的振型及对应频率。动画按相同相位播放，便于比较液面形状。</p>
+ <div class="proof"><h3><span aria-hidden="true">✅</span> 已核对 · Cast3M 2026 计算记录</h3><p>两种振型的频率相对差均小于 0.001%。</p></div>
+ <div class="credit">来源 · <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/dyna7.dgibi">Cast3M / dyna7 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Pyrucast/pyrucast/blob/fc0372b3aacc1e3c6377f8b55f67d971361bc3e1/validation/12_dynamics/dyna7/castem2026.json">Pyrucast 存档 ↗</a></div>
+ <details class="evidence"><summary>详细数据与适用范围</summary>
+ <dl><dt>对照量</dt><dd>两种振型的频率</dd>
+ <dt>AgentFEM</dt><dd>0.489469745 Hz</dd><dt>Cast3M 2026 计算记录</dt><dd>0.489469367 Hz</dd><dt>G1 · AgentFEM / 存档</dt><dd>0.863806655 / 0.863806899 Hz</dd>
+
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
- <dt>适用范围与显示方式</dt><dd>归一化振型重建，时间轴独立，不是真实时间历程。槽宽与振幅均放大。</dd></dl>
- <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/dyna7.dgibi">题面 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Pyrucast/pyrucast/blob/fc0372b3aacc1e3c6377f8b55f67d971361bc3e1/validation/12_dynamics/dyna7/castem2026.json">存档依据 ↗</a>
+ <dt>适用范围与显示方式</dt><dd>归一化振型重建，时间轴独立，不是真实时间历程。槽宽与振幅均放大。</dd></dl></details>
  </div></div></details>
 <details id="dyna9"><summary><img loading="lazy" src="/benchmarks/assets/dyna9/dyna9.png" alt="">
- <div class="caption"><h2>悬臂板的四种振型</h2><p>基频</p><small>题面参考值</small></div></summary>
- <div class="spread"><div><p>一边固定的薄板沿横向振动，橙色标出固定边。</p>
- <button type="button" data-gif="/benchmarks/assets/dyna9/dyna9.gif"><img src="/benchmarks/assets/dyna9/dyna9.png" loading="lazy" alt="悬臂板的四种振型"><span>播放动图</span></button></div>
- <div><p class="quantity">基频</p><dl>
+ <div class="caption"><h2>悬臂薄板的模态分析</h2><small><span aria-hidden="true">✅</span> 已核对 · Cast3M 题面参考值</small></div></summary>
+ <div class="spread"><div>
+ <button type="button" data-gif="/benchmarks/assets/dyna9/dyna9.gif"><img src="/benchmarks/assets/dyna9/dyna9.png" loading="lazy" alt="悬臂薄板的模态分析"><span>播放动图</span></button></div>
+ <div class="story"><h3>题目</h3><p>薄板一边固定，其余三边自由。求薄板垂直于板面振动时的固有频率和振型。</p><h3>仿真流程</h3><p>用壳单元建立薄板模型，计算前四阶振型，核对最低固有频率。</p>
+ <div class="proof"><h3><span aria-hidden="true">✅</span> 已核对 · Cast3M 题面参考值</h3><p>基频与基准值的相对偏差约为 0.81%。</p></div>
+ <div class="credit">来源 · <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/dyna9.dgibi">Cast3M / dyna9 ↗</a></div>
+ <details class="evidence"><summary>详细数据与适用范围</summary>
+ <dl><dt>对照量</dt><dd>基频</dd>
  <dt>AgentFEM</dt><dd>83.9182 Hz</dd><dt>题面参考值</dt><dd>84.6 Hz</dd>
- <dt>计算规模</dt><dd>16 × 8 个 MITC4 壳单元</dd>
+<dt>计算规模</dt><dd>16 × 8 个 MITC4 壳单元</dd>
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · 6bbc54bc</dd>
- <dt>适用范围与显示方式</dt><dd>各振型振幅独立缩放，按相同相位播放。蓝、红表示横向位移的正负。</dd></dl>
- <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/dyna9.dgibi">题面 ↗</a>
+ <dt>适用范围与显示方式</dt><dd>各振型振幅独立缩放，按相同相位播放。蓝、红表示横向位移的正负。</dd></dl></details>
  </div></div></details>
 <details id="vibr13"><summary><img loading="lazy" src="/benchmarks/assets/vibr13/vibr13.png" alt="">
- <div class="caption"><h2>轴向拉力下的弯曲振型</h2><p>基频</p><small>题面参考值</small></div></summary>
- <div class="spread"><div><p>给悬臂管施加 150 N 预拉力，提高横向抗弯能力。</p>
- <button type="button" data-gif="/benchmarks/assets/vibr13/vibr13.gif"><img src="/benchmarks/assets/vibr13/vibr13.png" loading="lazy" alt="轴向拉力下的弯曲振型"><span>播放动图</span></button></div>
- <div><p class="quantity">基频</p><dl>
+ <div class="caption"><h2>轴向拉力下悬臂管的弯曲振动</h2><small><span aria-hidden="true">✅</span> 已核对 · Cast3M 题面参考值</small></div></summary>
+ <div class="spread"><div>
+ <button type="button" data-gif="/benchmarks/assets/vibr13/vibr13.gif"><img src="/benchmarks/assets/vibr13/vibr13.png" loading="lazy" alt="轴向拉力下悬臂管的弯曲振动"><span>播放动图</span></button></div>
+ <div class="story"><h3>题目</h3><p>将管子一端固定，在另一端沿轴向施加 150 N 的拉力，求管子横向振动的固有频率。</p><h3>仿真流程</h3><p>先计算管子受拉后的应力，再求前三阶弯曲振型和相应的频率。</p>
+ <div class="proof"><h3><span aria-hidden="true">✅</span> 已核对 · Cast3M 题面参考值</h3><p>一阶弯曲频率与基准值的相对偏差约为 0.028%。</p></div>
+ <div class="credit">来源 · <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/vibr13.dgibi">Cast3M / vibr13 ↗</a></div>
+ <details class="evidence"><summary>详细数据与适用范围</summary>
+ <dl><dt>对照量</dt><dd>一阶弯曲频率</dd>
  <dt>AgentFEM</dt><dd>37.2297 Hz</dd><dt>题面参考值</dt><dd>37.24 Hz</dd>
- <dt>计算规模</dt><dd>50 个铁木辛柯梁单元</dd>
+<dt>计算规模</dt><dd>50 个铁木辛柯梁单元</dd>
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · 6bbc54bc</dd>
- <dt>适用范围与显示方式</dt><dd>前三阶振型分别归一化。共享相位，不按真实时间播放。</dd></dl>
- <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/vibr13.dgibi">题面 ↗</a>
+ <dt>适用范围与显示方式</dt><dd>前三阶振型分别归一化。共享相位，不按真实时间播放。</dd></dl></details>
  </div></div></details>
 <details id="tran8"><summary><img loading="lazy" src="/benchmarks/assets/tran8/tran8.png" alt="">
- <div class="caption"><h2>热脉冲穿过细杆</h2><p>32 秒时 C 点温度</p><small>NAFEMS T3</small></div></summary>
- <div class="spread"><div><p>右端温度按半个正弦周期变化，杆内测点的响应更晚。</p>
- <button type="button" data-gif="/benchmarks/assets/tran8/tran8.gif"><img src="/benchmarks/assets/tran8/tran8.png" loading="lazy" alt="热脉冲穿过细杆"><span>播放动图</span></button></div>
- <div><p class="quantity">32 秒时 C 点温度</p><dl>
+ <div class="caption"><h2>细杆的瞬态热传导</h2><small><span aria-hidden="true">✅</span> 已核对 · NAFEMS T3</small></div></summary>
+ <div class="spread"><div>
+ <button type="button" data-gif="/benchmarks/assets/tran8/tran8.gif"><img src="/benchmarks/assets/tran8/tran8.png" loading="lazy" alt="细杆的瞬态热传导"><span>播放动图</span></button></div>
+ <div class="story"><h3>题目</h3><p>细杆右端的温度先升后降，变化曲线为半个正弦波。求第 32 秒时杆内 C 点的温度。</p><h3>仿真流程</h3><p>逐步计算沿杆长的温度分布，记录 C 点的温度变化。</p>
+ <div class="proof"><h3><span aria-hidden="true">✅</span> 已核对 · NAFEMS T3</h3><p>C 点温度比参考值高 0.29 °C。</p></div>
+ <div class="credit">来源 · <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/tran8.dgibi">Cast3M / tran8 ↗</a></div>
+ <details class="evidence"><summary>详细数据与适用范围</summary>
+ <dl><dt>对照量</dt><dd>C 点温度</dd>
  <dt>AgentFEM</dt><dd>36.8931448 °C</dd><dt>NAFEMS T3</dt><dd>36.6 °C</dd>
- <dt>计算规模</dt><dd>未提供</dd>
+
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · 5a82f680</dd>
- <dt>适用范围与显示方式</dt><dd>箭头表示右端热流，端部降温时热量流出。仅比较指定测点与时刻。</dd></dl>
- <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/tran8.dgibi">题面 ↗</a>
+ <dt>适用范围与显示方式</dt><dd>箭头表示右端热流，端部降温时热量流出。仅比较指定测点与时刻。</dd></dl></details>
  </div></div></details>
 <details id="test_sif_2d"><summary><img loading="lazy" src="/benchmarks/assets/test_sif_2d/test_sif_2d.png" alt="">
- <div class="caption"><h2>受拉板的中央裂纹</h2><p>Ⅰ 型应力强度因子</p><small>题面参考值</small></div></summary>
- <div class="spread"><div><p>对称拉伸使裂纹张开，观察裂尖附近的应力强度。</p>
- <button type="button" data-gif="/benchmarks/assets/test_sif_2d/test_sif_2d.gif"><img src="/benchmarks/assets/test_sif_2d/test_sif_2d.png" loading="lazy" alt="受拉板的中央裂纹"><span>播放动图</span></button></div>
- <div><p class="quantity">Ⅰ 型应力强度因子</p><dl>
+ <div class="caption"><h2>中心裂纹板受拉时的应力强度因子</h2><small><span aria-hidden="true">✅</span> 已核对 · Cast3M 题面参考值</small></div></summary>
+ <div class="spread"><div>
+ <button type="button" data-gif="/benchmarks/assets/test_sif_2d/test_sif_2d.gif"><img src="/benchmarks/assets/test_sif_2d/test_sif_2d.png" loading="lazy" alt="中心裂纹板受拉时的应力强度因子"><span>播放动图</span></button></div>
+ <div class="story"><h3>题目</h3><p>平板中央有一道裂纹。沿垂直于裂纹的方向拉伸平板，求裂纹尖端的Ⅰ型应力强度因子。</p><h3>仿真流程</h3><p>在裂纹尖端附近加密网格，计算裂纹张开时尖端周围的应力分布。</p>
+ <div class="proof"><h3><span aria-hidden="true">✅</span> 已核对 · Cast3M 题面参考值</h3><p>Ⅰ型应力强度因子与基准值的相对偏差约为 0.15%。</p></div>
+ <div class="credit">来源 · <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/test_sif_2d.dgibi">Cast3M / test_sif_2d ↗</a></div>
+ <details class="evidence"><summary>详细数据与适用范围</summary>
+ <dl><dt>对照量</dt><dd>Ⅰ型应力强度因子</dd>
  <dt>AgentFEM</dt><dd>74.5584 题面单位</dd><dt>题面参考值</dt><dd>74.4432 题面单位</dd>
- <dt>计算规模</dt><dd>未提供</dd>
+
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · 6bbc54bc</dd>
- <dt>适用范围与显示方式</dt><dd>上表面镜像显示，开口放大，裂尖固定。采用加密网格；原间距下结果偏离目标 4.69%。</dd></dl>
- <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/test_sif_2d.dgibi">题面 ↗</a>
+ <dt>适用范围与显示方式</dt><dd>上表面镜像显示，开口放大，裂尖固定。采用加密网格；原间距下结果偏离目标 4.69%。</dd></dl></details>
  </div></div></details>
 <details id="elas17"><summary><img loading="lazy" src="/benchmarks/assets/elas17/elas17.png" alt="">
- <div class="caption"><h2>六杆桁架中的局部升温</h2><p>P1 竖向位移</p><small>题面参考值</small></div></summary>
- <div class="spread"><div><p>左侧节点固定，P1 点受向上的力，L3 杆升温 100 个温度单位。</p>
- <button type="button" data-gif="/benchmarks/assets/elas17/elas17.gif"><img src="/benchmarks/assets/elas17/elas17.png" loading="lazy" alt="六杆桁架中的局部升温"><span>播放动图</span></button></div>
- <div><p class="quantity">P1 竖向位移</p><dl>
+ <div class="caption"><h2>局部加热与外力作用下的桁架变形</h2><small><span aria-hidden="true">✅</span> 已核对 · Cast3M 题面参考值</small></div></summary>
+ <div class="spread"><div>
+ <button type="button" data-gif="/benchmarks/assets/elas17/elas17.gif"><img src="/benchmarks/assets/elas17/elas17.png" loading="lazy" alt="局部加热与外力作用下的桁架变形"><span>播放动图</span></button></div>
+ <div class="story"><h3>题目</h3><p>固定桁架左端，在节点 P1 施加向上的力，同时加热杆件 L3。求 P1 的竖向位移。</p><h3>仿真流程</h3><p>用六根杆件建立桁架模型，同时考虑杆件热膨胀和外力引起的变形。</p>
+ <div class="proof"><h3><span aria-hidden="true">✅</span> 已核对 · Cast3M 题面参考值</h3><p>P1 点的竖向位移与参考值一致。</p></div>
+ <div class="credit">来源 · <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/elas17.dgibi">Cast3M / elas17 ↗</a></div>
+ <details class="evidence"><summary>详细数据与适用范围</summary>
+ <dl><dt>对照量</dt><dd>P1 点的竖向位移</dd>
  <dt>AgentFEM</dt><dd>0.00636364 题面长度单位</dd><dt>题面参考值</dt><dd>0.00636364 题面长度单位</dd>
- <dt>计算规模</dt><dd>6 根杆件</dd>
+<dt>计算规模</dt><dd>6 根杆件</dd>
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · 6bbc54bc</dd>
- <dt>适用范围与显示方式</dt><dd>组合载荷按比例增加，位移放大 900 倍。斜杆交叉处没有节点。</dd></dl>
- <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/elas17.dgibi">题面 ↗</a>
+ <dt>适用范围与显示方式</dt><dd>组合载荷按比例增加，位移放大 900 倍。斜杆交叉处没有节点。</dd></dl></details>
  </div></div></details>
 <details id="Contact3Djeu"><summary><img loading="lazy" src="/benchmarks/assets/Contact3Djeu/Contact3Djeu.png" alt="">
- <div class="caption"><h2>立方体与刚性平面接触</h2><p>末步反力</p><small>均匀压缩参考</small></div></summary>
- <div class="spread"><div><p>无摩擦压缩使初始间隙逐渐闭合。</p>
- <button type="button" data-gif="/benchmarks/assets/Contact3Djeu/Contact3Djeu.gif"><img src="/benchmarks/assets/Contact3Djeu/Contact3Djeu.png" loading="lazy" alt="立方体与刚性平面接触"><span>播放动图</span></button></div>
- <div><p class="quantity">末步反力</p><dl>
+ <div class="caption"><h2>立方体与刚性平面的无摩擦接触</h2><small><span aria-hidden="true">✅</span> 已核对 · 均匀压缩解</small></div></summary>
+ <div class="spread"><div>
+ <button type="button" data-gif="/benchmarks/assets/Contact3Djeu/Contact3Djeu.gif"><img src="/benchmarks/assets/Contact3Djeu/Contact3Djeu.png" loading="lazy" alt="立方体与刚性平面的无摩擦接触"><span>播放动图</span></button></div>
+ <div class="story"><h3>题目</h3><p>立方体与刚性平面之间留有间隙。将立方体向下压，求压紧时的接触力。</p><h3>仿真流程</h3><p>逐步下压，直到立方体接触平面。继续压缩，用罚法计算接触力。</p>
+ <div class="proof"><h3><span aria-hidden="true">✅</span> 已核对 · 均匀压缩解</h3><p>最终接触力与基准值的相对偏差约为 0.001%。</p></div>
+ <div class="credit">来源 · <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/Contact3Djeu.dgibi">Cast3M / Contact3Djeu ↗</a></div>
+ <details class="evidence"><summary>详细数据与适用范围</summary>
+ <dl><dt>对照量</dt><dd>最终接触力</dd>
  <dt>AgentFEM</dt><dd>9.9999 一致单位制力单位</dd><dt>均匀压缩参考</dt><dd>10 一致单位制力单位</dd>
- <dt>计算规模</dt><dd>7 × 7 × 7 个六面体单元</dd>
+<dt>计算规模</dt><dd>7 × 7 × 7 个六面体单元</dd>
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · 6bbc54bc</dd>
- <dt>适用范围与显示方式</dt><dd>刚性面罚法等效模型，并非两个可变形体。间隙与应变分别放大，颜色显示闭合后的压缩。</dd></dl>
- <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/Contact3Djeu.dgibi">题面 ↗</a>
+ <dt>适用范围与显示方式</dt><dd>刚性面罚法等效模型，并非两个可变形体。间隙与应变分别放大，颜色显示闭合后的压缩。</dd></dl></details>
  </div></div></details>
 <details id="dyna_nl3_cea"><summary><img loading="lazy" src="/benchmarks/assets/dyna_nl3_cea/dyna_nl3_cea.png" alt="">
- <div class="caption"><h2>释放后的悬臂梁与随动压力</h2><p>梁端 Y 向位移绝对值峰值</p><small>CEA 完整计算目标值</small></div></summary>
- <div class="spread"><div><p>梁端释放后，压力随受压面的方向和面积变化。</p>
- <button type="button" data-gif="/benchmarks/assets/dyna_nl3_cea/dyna_nl3_cea.gif"><img src="/benchmarks/assets/dyna_nl3_cea/dyna_nl3_cea.png" loading="lazy" alt="释放后的悬臂梁与随动压力"><span>播放动图</span></button></div>
- <div><p class="quantity">梁端 Y 向位移绝对值峰值</p><dl>
- <dt>AgentFEM</dt><dd>5.78150822 输入长度单位</dd><dt>CEA 完整计算目标值</dt><dd>5.8565 输入长度单位</dd><dt>Cast3M 2026 存档实算</dt><dd>5.85754442 输入长度单位</dd>
- <dt>计算规模</dt><dd>5 个静力增量，150 个动力增量</dd>
+ <div class="caption"><h2>随动压力下悬臂梁的振动</h2><small><span aria-hidden="true">✅</span> 已核对 · Cast3M 2026 计算记录</small></div></summary>
+ <div class="spread"><div>
+ <button type="button" data-gif="/benchmarks/assets/dyna_nl3_cea/dyna_nl3_cea.gif"><img src="/benchmarks/assets/dyna_nl3_cea/dyna_nl3_cea.png" loading="lazy" alt="随动压力下悬臂梁的振动"><span>播放动图</span></button></div>
+ <div class="story"><h3>题目</h3><p>梁端受到的压力始终垂直于端面。解除梁端约束后，求梁端竖向位移的最大绝对值。</p><h3>仿真流程</h3><p>用等效受压面模拟梁端。随梁端转动更新压力方向和受压面积，计算竖向位移随时间的变化。</p>
+ <div class="proof"><h3><span aria-hidden="true">✅</span> 已核对 · Cast3M 2026 计算记录</h3><p>梁端竖向位移的最大绝对值与基准值的相对偏差约为 1.3%。</p></div>
+ <div class="credit">来源 · <a target="_blank" rel="noopener noreferrer" href="https://www-cast3m.cea.fr/index.php?exemple=dyna_nl3&amp;page=exemples">Cast3M / dyna_nl3_cea ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Pyrucast/pyrucast/blob/fc0372b3aacc1e3c6377f8b55f67d971361bc3e1/validation/13_nonlinear_dynamics/dyna_nl3/castem2026.json">Pyrucast 存档 ↗</a></div>
+ <details class="evidence"><summary>详细数据与适用范围</summary>
+ <dl><dt>对照量</dt><dd>梁端竖向位移的最大绝对值</dd>
+ <dt>AgentFEM</dt><dd>5.78150822 输入长度单位</dd><dt>CEA 完整计算目标值</dt><dd>5.8565 输入长度单位</dd><dt>Cast3M 2026 计算记录</dt><dd>5.85754442 输入长度单位</dd>
+<dt>计算规模</dt><dd>5 个静力增量，150 个动力增量</dd>
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · 5a82f680</dd>
- <dt>适用范围与显示方式</dt><dd>当前 CEA 完整载荷历程，区别于旧版。受压面采用凝聚等效模型，仅对照所列量。位移原比例，局部受压面放大，前 10 微秒慢放。</dd></dl>
- <a target="_blank" rel="noopener noreferrer" href="https://www-cast3m.cea.fr/index.php?exemple=dyna_nl3&amp;page=exemples">题面 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Pyrucast/pyrucast/blob/fc0372b3aacc1e3c6377f8b55f67d971361bc3e1/validation/13_nonlinear_dynamics/dyna_nl3/castem2026.json">存档依据 ↗</a>
+ <dt>适用范围与显示方式</dt><dd>当前 CEA 完整载荷历程，区别于旧版。受压面采用凝聚等效模型，仅对照所列量。位移原比例，局部受压面放大，前 10 微秒慢放。</dd></dl></details>
  </div></div></details>
 <details id="reprise_1"><summary><img loading="lazy" src="/benchmarks/assets/reprise_1/reprise_1.png" alt="">
- <div class="caption"><h2>热膨胀计算的重启动</h2><p>最终伸长量</p><small>解析参考</small></div></summary>
- <div class="spread"><div><p>比较两段温度历程下的端点位置，虚线表示初始位置。</p>
- <button type="button" data-gif="/benchmarks/assets/reprise_1/reprise_1.gif"><img src="/benchmarks/assets/reprise_1/reprise_1.png" loading="lazy" alt="热膨胀计算的重启动"><span>播放动图</span></button></div>
- <div><p class="quantity">最终伸长量</p><dl>
+ <div class="caption"><h2>杆件热膨胀与续算验证</h2><small><span aria-hidden="true">✅</span> 已核对 · 解析参考</small></div></summary>
+ <div class="spread"><div>
+ <button type="button" data-gif="/benchmarks/assets/reprise_1/reprise_1.gif"><img src="/benchmarks/assets/reprise_1/reprise_1.png" loading="lazy" alt="杆件热膨胀与续算验证"><span>播放动图</span></button></div>
+ <div class="story"><h3>题目</h3><p>同一根杆经历相同的温度变化，中途暂停再继续计算，最终的伸长量会变吗？</p><h3>仿真流程</h3><p>一次连续算完，另一次从第 5 步保存的状态接着算。比较两次结果，再用热膨胀公式核对。</p>
+ <div class="proof"><h3><span aria-hidden="true">✅</span> 已核对 · 解析参考</h3><p>最终伸长量与参考值一致。</p></div>
+ <div class="credit">来源 · <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/reprise_1.dgibi">Cast3M / reprise_1 ↗</a></div>
+ <details class="evidence"><summary>详细数据与适用范围</summary>
+ <dl><dt>对照量</dt><dd>最终伸长量</dd>
  <dt>AgentFEM</dt><dd>130 mm</dd><dt>解析参考</dt><dd>130 mm</dd>
- <dt>计算规模</dt><dd>未提供</dd>
+
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · 6bbc54bc</dd>
- <dt>适用范围与显示方式</dt><dd>仅限线性热膨胀重启动。位移原比例，颜色表示温度高低。</dd></dl>
- <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/reprise_1.dgibi">题面 ↗</a>
+ <dt>适用范围与显示方式</dt><dd>仅限线性热膨胀重启动。位移原比例，颜色表示温度高低。</dd></dl></details>
  </div></div></details></div>
 <aside>如何读懂对照结果</aside>
-<div class="guide"><article><h2>存档实算</h2><p>参考值来自 Cast3M 2026 的实际计算记录。先核对载荷、约束和单位，再比较数值。</p></article><article><h2>解析参考</h2><p>参考值由题目给出的方程或公式算出，不代表另一款软件的计算结果。</p></article><article><h2>适用范围</h2><p>等效建模和开发版本会单独标明。某个物理量吻合，不等于整个模型通过工业认证。</p></article></div></main>
+<div class="guide"><article><h2>计算记录</h2><p>参考值来自 Cast3M 2026 的实际计算结果。先核对载荷、约束和单位，再比较数值。</p></article><article><h2>解析参考</h2><p>参考值由题目给出的方程或公式算出，不代表另一款软件的计算结果。</p></article><article><h2>适用范围</h2><p>等效建模和开发版本会单独标明。某个物理量吻合，不等于整个模型通过工业认证。</p></article></div></main>
 <dialog aria-labelledby="case-title"><div class="panel">
 <div class="top"><a href="/benchmarks/">EN</a><button type="button" aria-label="关闭" autofocus>×</button></div>
 <h2 id="case-title"></h2><div class="content"></div></div></dialog>
-<script type="module" src="/benchmarks/library.js"></script></body></html>
+<script type="module" src="/benchmarks/library.js?v=2"></script></body></html>
