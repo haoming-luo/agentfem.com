@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://agentfem.com/benchmarks/">
+<link rel="alternate" hreflang="en" href="https://agentfem.com/benchmarks/">
+<link rel="alternate" hreflang="zh-Hans" href="https://agentfem.com/zh/benchmarks/">
+<link rel="alternate" hreflang="x-default" href="https://agentfem.com/benchmarks/">
+<title>Simulation Benchmarks — AgentFEM</title><link rel="stylesheet" href="/benchmarks/library.css"></head>
+<body><header><a class="brand" href="/">AgentFEM</a><a id="swap" href="/zh/benchmarks/">中文</a></header>
+<main><section><div><h1>Simulation Benchmarks</h1>
+<p>Compare AgentFEM with archived Cast3M 2026 results or analytical solutions. Check the assumptions behind each comparison.</p></div>
+<img src="/benchmarks/mesh.svg" alt=""></section>
+<div class="gallery"><details id="plas8"><summary><img loading="lazy" src="/benchmarks/assets/plas8/plas8.png" alt="">
+ <div class="caption"><h2>Elastoplastic bending of a shell</h2><p>Final reaction force</p><small>Cast3M 2026 archive</small></div></summary>
+ <div class="spread"><div><p>A prescribed tip lift bends an ideal-plastic strip. Yielding starts at the support.</p>
+ <button type="button" data-gif="/benchmarks/assets/plas8/plas8.gif"><img src="/benchmarks/assets/plas8/plas8.png" loading="lazy" alt="Elastoplastic bending of a shell"><span>Play animation</span></button></div>
+ <div><p class="quantity">Final reaction force</p><dl>
+ <dt>AgentFEM</dt><dd>2695584.6 N</dd><dt>Cast3M 2026 archive</dt><dd>2694907.43 N</dd>
+ <dt>Model size</dt><dd>20 × 2 cells · 7 layers · 50 increments</dd>
+ <dt>Build</dt><dd>0.6.3.dev0 · development · b8c04b5a</dd>
+ <dt>Scope and display</dt><dd>Displacement ×38. Color shows the largest equivalent plastic strain through the thickness.</dd></dl>
+ <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/plas8.dgibi">Problem ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Pyrucast/pyrucast/blob/fc0372b3aacc1e3c6377f8b55f67d971361bc3e1/validation/03_plasticity/plas8/castem2026.json">Archive ↗</a>
+ <br><a download href="/benchmarks/assets/plas8/case.py">case.py ↓</a><a download href="/benchmarks/assets/plas8/agentfem.toml">agentfem.toml ↓</a></div></div></details>
+<details id="dyna7"><summary><img loading="lazy" src="/benchmarks/assets/dyna7/dyna7.png" alt="">
+ <div class="caption"><h2>Sloshing in a narrow annulus</h2><p>Frequency · order 1</p><small>Cast3M 2026 archive</small></div></summary>
+ <div class="spread"><div><p>Compare one and three crest–trough pairs at the same fraction of each period.</p>
+ <button type="button" data-gif="/benchmarks/assets/dyna7/dyna7.gif"><img src="/benchmarks/assets/dyna7/dyna7.png" loading="lazy" alt="Sloshing in a narrow annulus"><span>Play animation</span></button></div>
+ <div><p class="quantity">Frequency · order 1</p><dl>
+ <dt>AgentFEM</dt><dd>0.489469745 Hz</dd><dt>Cast3M 2026 archive</dt><dd>0.489469367 Hz</dd><dt>G1 · AgentFEM / archive</dt><dd>0.863806655 / 0.863806899 Hz</dd>
+ <dt>Model size</dt><dd>Not supplied</dd>
+ <dt>Build</dt><dd>0.6.3.dev0 · development · b8c04b5a</dd>
+ <dt>Scope and display</dt><dd>Normalized mode reconstruction; no independent physical time history. The two clocks are independent. Ring width and surface amplitude are exaggerated.</dd></dl>
+ <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/dyna7.dgibi">Problem ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Pyrucast/pyrucast/blob/fc0372b3aacc1e3c6377f8b55f67d971361bc3e1/validation/12_dynamics/dyna7/castem2026.json">Archive ↗</a>
+ </div></div></details>
+<details id="dyna9"><summary><img loading="lazy" src="/benchmarks/assets/dyna9/dyna9.png" alt="">
+ <div class="caption"><h2>How a cantilever plate vibrates</h2><p>Fundamental frequency</p><small>Deck reference</small></div></summary>
+ <div class="spread"><div><p>Four transverse modes   /   16 × 8 MITC4 shell mesh   /   Fixed edge in amber</p>
+ <button type="button" data-gif="/benchmarks/assets/dyna9/dyna9.gif"><img src="/benchmarks/assets/dyna9/dyna9.png" loading="lazy" alt="How a cantilever plate vibrates"><span>Play animation</span></button></div>
+ <div><p class="quantity">Fundamental frequency</p><dl>
+ <dt>AgentFEM</dt><dd>83.9182 Hz</dd><dt>Deck reference</dt><dd>84.6 Hz</dd>
+ <dt>Model size</dt><dd>16 × 8 MITC4 shells</dd>
+ <dt>Build</dt><dd>0.6.3.dev0 · development · 6bbc54bc</dd>
+ <dt>Scope and display</dt><dd>Independent amplitude scales and common phase. Blue / red: signed transverse motion.</dd></dl>
+ <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/dyna9.dgibi">Problem ↗</a>
+ </div></div></details>
+<details id="vibr13"><summary><img loading="lazy" src="/benchmarks/assets/vibr13/vibr13.png" alt="">
+ <div class="caption"><h2>Bending modes under axial tension</h2><p>Fundamental frequency</p><small>Deck reference</small></div></summary>
+ <div class="spread"><div><p>A 150 N preload stiffens the cantilever tube   /   Timoshenko beam, 50 elements</p>
+ <button type="button" data-gif="/benchmarks/assets/vibr13/vibr13.gif"><img src="/benchmarks/assets/vibr13/vibr13.png" loading="lazy" alt="Bending modes under axial tension"><span>Play animation</span></button></div>
+ <div><p class="quantity">Fundamental frequency</p><dl>
+ <dt>AgentFEM</dt><dd>37.2297 Hz</dd><dt>Deck reference</dt><dd>37.24 Hz</dd>
+ <dt>Model size</dt><dd>50 Timoshenko beam elements</dd>
+ <dt>Build</dt><dd>0.6.3.dev0 · development · 6bbc54bc</dd>
+ <dt>Scope and display</dt><dd>First three bending shapes, each normalized. Shared phase, not real time.</dd></dl>
+ <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/vibr13.dgibi">Problem ↗</a>
+ </div></div></details>
+<details id="tran8"><summary><img loading="lazy" src="/benchmarks/assets/tran8/tran8.png" alt="">
+ <div class="caption"><h2>A thermal pulse in a bar</h2><p>Probe C at 32 s</p><small>NAFEMS T3</small></div></summary>
+ <div class="spread"><div><p>The right end follows a half-sine temperature pulse. The interior responds later.</p>
+ <button type="button" data-gif="/benchmarks/assets/tran8/tran8.gif"><img src="/benchmarks/assets/tran8/tran8.png" loading="lazy" alt="A thermal pulse in a bar"><span>Play animation</span></button></div>
+ <div><p class="quantity">Probe C at 32 s</p><dl>
+ <dt>AgentFEM</dt><dd>36.8931448 °C</dd><dt>NAFEMS T3</dt><dd>36.6 °C</dd>
+ <dt>Model size</dt><dd>Not supplied</dd>
+ <dt>Build</dt><dd>0.6.3.dev0 · development · 5a82f680</dd>
+ <dt>Scope and display</dt><dd>Comparison limited to the indicated observables. Arrows show heat flow at the right end. Heat exits as the prescribed end cools.</dd></dl>
+ <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/tran8.dgibi">Problem ↗</a>
+ </div></div></details>
+<details id="test_sif_2d"><summary><img loading="lazy" src="/benchmarks/assets/test_sif_2d/test_sif_2d.png" alt="">
+ <div class="caption"><h2>Opening a central crack</h2><p>Stress intensity K I</p><small>Deck reference</small></div></summary>
+ <div class="spread"><div><p>Mode I tension   /   Symmetric plate   /   Close-up of the crack faces</p>
+ <button type="button" data-gif="/benchmarks/assets/test_sif_2d/test_sif_2d.gif"><img src="/benchmarks/assets/test_sif_2d/test_sif_2d.png" loading="lazy" alt="Opening a central crack"><span>Play animation</span></button></div>
+ <div><p class="quantity">Stress intensity K I</p><dl>
+ <dt>AgentFEM</dt><dd>74.5584 Deck units</dd><dt>Deck reference</dt><dd>74.4432 Deck units</dd>
+ <dt>Model size</dt><dd>Not supplied</dd>
+ <dt>Build</dt><dd>0.6.3.dev0 · development · 6bbc54bc</dd>
+ <dt>Scope and display</dt><dd>Refined crack mesh. Original spacing missed the target by 4.69%. Mirrored upper face. Opening exaggerated; tips fixed. Refined mesh, not the original pitch.</dd></dl>
+ <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/test_sif_2d.dgibi">Problem ↗</a>
+ </div></div></details>
+<details id="elas17"><summary><img loading="lazy" src="/benchmarks/assets/elas17/elas17.png" alt="">
+ <div class="caption"><h2>One heated member in a six-bar truss</h2><p>Vertical motion at P1</p><small>Deck reference</small></div></summary>
+ <div class="spread"><div><p>Upward force at P1   /   Temperature rise of 100 on L3   /   Left nodes fixed</p>
+ <button type="button" data-gif="/benchmarks/assets/elas17/elas17.gif"><img src="/benchmarks/assets/elas17/elas17.png" loading="lazy" alt="One heated member in a six-bar truss"><span>Play animation</span></button></div>
+ <div><p class="quantity">Vertical motion at P1</p><dl>
+ <dt>AgentFEM</dt><dd>0.00636364 Deck length units</dd><dt>Deck reference</dt><dd>0.00636364 Deck length units</dd>
+ <dt>Model size</dt><dd>6 bars</dd>
+ <dt>Build</dt><dd>0.6.3.dev0 · development · 6bbc54bc</dd>
+ <dt>Scope and display</dt><dd>Linear scaling of combined load. Displacements ×900; diagonals cross without a joint.</dd></dl>
+ <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/elas17.dgibi">Problem ↗</a>
+ </div></div></details>
+<details id="Contact3Djeu"><summary><img loading="lazy" src="/benchmarks/assets/Contact3Djeu/Contact3Djeu.png" alt="">
+ <div class="caption"><h2>Cube against a rigid plane</h2><p>Final reaction</p><small>Uniform compression</small></div></summary>
+ <div class="spread"><div><p>Prescribed clearance   /   7 × 7 × 7 bricks   /   Frictionless compression</p>
+ <button type="button" data-gif="/benchmarks/assets/Contact3Djeu/Contact3Djeu.gif"><img src="/benchmarks/assets/Contact3Djeu/Contact3Djeu.png" loading="lazy" alt="Cube against a rigid plane"><span>Play animation</span></button></div>
+ <div><p class="quantity">Final reaction</p><dl>
+ <dt>AgentFEM</dt><dd>9.9999 Consistent load units</dd><dt>Uniform compression</dt><dd>10 Consistent load units</dd>
+ <dt>Model size</dt><dd>7 × 7 × 7 bricks</dd>
+ <dt>Build</dt><dd>0.6.3.dev0 · development · 6bbc54bc</dd>
+ <dt>Scope and display</dt><dd>Rigid-plane penalty equivalent, not two deformable bodies. Gap and strain enlarged separately. Color tracks compression after closure.</dd></dl>
+ <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/Contact3Djeu.dgibi">Problem ↗</a>
+ </div></div></details>
+<details id="dyna_nl3_cea"><summary><img loading="lazy" src="/benchmarks/assets/dyna_nl3_cea/dyna_nl3_cea.png" alt="">
+ <div class="caption"><h2>Follower pressure on a released cantilever</h2><p>Peak tip motion |Y|</p><small>CEA full-run target</small></div></summary>
+ <div class="spread"><div><p>CEA input: after release, pressure follows the changing orientation and area of the end patch.</p>
+ <button type="button" data-gif="/benchmarks/assets/dyna_nl3_cea/dyna_nl3_cea.gif"><img src="/benchmarks/assets/dyna_nl3_cea/dyna_nl3_cea.png" loading="lazy" alt="Follower pressure on a released cantilever"><span>Play animation</span></button></div>
+ <div><p class="quantity">Peak tip motion |Y|</p><dl>
+ <dt>AgentFEM</dt><dd>5.78150822 input length units</dd><dt>CEA full-run target</dt><dd>5.8565 input length units</dd><dt>Cast3M 2026 archive</dt><dd>5.85754442 input length units</dd>
+ <dt>Model size</dt><dd>5 static + 150 dynamic increments</dd>
+ <dt>Build</dt><dd>0.6.3.dev0 · development · 5a82f680</dd>
+ <dt>Scope and display</dt><dd>Current CEA load history, equivalent model; separate from legacy input. Condensed pressure patch, 5 static and 150 dynamic increments. Comparison limited to the indicated observables. True scale · patch enlarged · first 10 µs slowed down</dd></dl>
+ <a target="_blank" rel="noopener noreferrer" href="https://www-cast3m.cea.fr/index.php?exemple=dyna_nl3&amp;page=exemples">Problem ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Pyrucast/pyrucast/blob/fc0372b3aacc1e3c6377f8b55f67d971361bc3e1/validation/13_nonlinear_dynamics/dyna_nl3/castem2026.json">Archive ↗</a>
+ </div></div></details>
+<details id="reprise_1"><summary><img loading="lazy" src="/benchmarks/assets/reprise_1/reprise_1.png" alt="">
+ <div class="caption"><h2>Restarting thermal expansion</h2><p>Final extension</p><small>Analytical reference</small></div></summary>
+ <div class="spread"><div><p>Two temperature histories   /   Dashed line: initial end position</p>
+ <button type="button" data-gif="/benchmarks/assets/reprise_1/reprise_1.gif"><img src="/benchmarks/assets/reprise_1/reprise_1.png" loading="lazy" alt="Restarting thermal expansion"><span>Play animation</span></button></div>
+ <div><p class="quantity">Final extension</p><dl>
+ <dt>AgentFEM</dt><dd>130 mm</dd><dt>Analytical reference</dt><dd>130 mm</dd>
+ <dt>Model size</dt><dd>Not supplied</dd>
+ <dt>Build</dt><dd>0.6.3.dev0 · development · 6bbc54bc</dd>
+ <dt>Scope and display</dt><dd>Linear thermal restart only. Endpoint motion at true scale. Color tracks temperature from cold to hot.</dd></dl>
+ <a target="_blank" rel="noopener noreferrer" href="https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/reprise_1.dgibi">Problem ↗</a>
+ </div></div></details></div>
+<aside>How to read a comparison</aside>
+<div class="guide"><article><h2>Archived runs</h2><p>The reference is a recorded Cast3M 2026 result. Check the loads, constraints and units before comparing values.</p></article><article><h2>Analytical solutions</h2><p>The reference comes from the equations in the problem statement, not a second solver run.</p></article><article><h2>Scope</h2><p>Equivalent models and development builds are marked. Agreement on one quantity is not industrial certification.</p></article></div></main>
+<dialog aria-labelledby="case-title"><div class="panel">
+<div class="top"><a href="/zh/benchmarks/">中文</a><button type="button" aria-label="Close" autofocus>×</button></div>
+<h2 id="case-title"></h2><div class="content"></div></div></dialog>
+<script type="module" src="/benchmarks/library.js"></script></body></html>

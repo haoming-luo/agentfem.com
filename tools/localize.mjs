@@ -53,7 +53,8 @@ for(const [html,path,other,locale] of [[en,'/','/zh/','en'],[zh,'/zh/','/','zh-H
  for(const [,asset] of html.matchAll(/ (?:src|poster|data-still|href)="([^"]+)"/g)){
   if(asset.startsWith('https://')||asset.startsWith('#')||asset===other)continue;
   assert(asset.startsWith('/'),'Use a root-relative asset URL: '+asset);
-  assert(statSync(new URL(asset.slice(1).split('?')[0],root)).isFile(),asset);
+  const path=asset.slice(1).split(/[?#]/)[0];
+  assert(statSync(new URL(path.endsWith('/')?path+'index.html':path,root)).isFile(),asset);
  }
  JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
 }

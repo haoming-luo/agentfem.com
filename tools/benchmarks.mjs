@@ -1,0 +1,78 @@
+import {readFileSync, writeFileSync, mkdirSync, lstatSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const root=new URL('../', import.meta.url);
+const rows=JSON.parse(readFileSync(new URL('benchmarks.json',import.meta.url)));
+const esc=s=>{assert(typeof s==='string' && s.trim() && !/file:|\/(Users|private|home|tmp)\//i.test(s));return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')};
+const kinds={'Cast3M 2026 archive':'Cast3M 2026 存档实算','Deck reference':'题面参考值','Analytical reference':'解析参考','Uniform compression':'均匀压缩参考','NAFEMS T3':'NAFEMS T3','CEA full-run target':'CEA 完整计算目标值'};
+const ids=new Set();
+for(const r of rows){
+ assert(/^[\w]+$/.test(r.id)&&!ids.has(r.id));ids.add(r.id);
+ assert(Object.hasOwn(kinds,r.comparison.comparison));
+ const check=(path,sha)=>{
+  assert(path.startsWith('assets/'+r.id+'/')&&!path.includes('..'));
+  const url=new URL('benchmarks/'+path,root);
+  assert(lstatSync(url).isFile());
+  assert.equal(createHash('sha256').update(readFileSync(url)).digest('hex'),sha);
+ };
+ check(r.poster,r.png_sha256);check(r.animation,r.gif_sha256);
+ if(r.code||r.manifest){
+  assert.equal(r.id,'plas8');
+  check(r.code,'5280b46e39f19c9088f13d9eaf534a916f6b13050034660451ae3c2e8c1bd247');
+  check(r.manifest,'e7b9b13cd352052d1bdbb428472b16544aeba15929be631f89e2438f02a0009f');
+ }
+}
+for(const zh of [false,true]){
+ const tr=(en,cn)=>zh?cn:en;
+ const dir=tr('benchmarks/','zh/benchmarks/');
+ const other=tr('/zh/benchmarks/','/benchmarks/');
+ const title=tr('Simulation Benchmarks','仿真验证案例');
+ const cards=rows.map(r=>{
+ const [title,problem,qty,note,enSize,cnSize]=r.zh;
+ const c=r.comparison,k=c.comparison;
+ const name=esc(tr(r.title,title)),label=esc(tr(k,kinds[k]));
+ const unit=esc(tr(c.unit,({'Consistent load units':'一致单位制力单位','Deck units':'题面单位','Deck length units':'题面长度单位','input length units':'输入长度单位'})[c.unit]||c.unit));
+ const fmt=n=>String(+Number(n).toPrecision(9));
+ const entry=(a,b)=>'<dt>'+a+'</dt><dd>'+esc(b)+'</dd>';
+ const link=(url,text)=>{assert(/^https:\/\//.test(url));return '<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+text+' ↗</a>'};
+ const extra=r.archive.filter(a=>a.observable==='G1'||a.Cast3M_2026).map(a=>entry(a.observable==='G1'?tr('G1 · AgentFEM / archive','G1 · AgentFEM / 存档'):'Cast3M 2026 '+tr('archive','存档实算'),(a.observable==='G1'?fmt(a.AgentFEM)+' / ':'')+fmt(a.Cast3M_2026_archive??a.Cast3M_2026)+' '+unit)).join('');
+ const archive=r.archive[0]?.source;
+ return `<details id="${r.id}"><summary><img loading="lazy" src="/benchmarks/${r.poster}" alt="">
+ <div class="caption"><h2>${name}</h2><p>${esc(tr(c.quantity,qty))}</p><small>${label}</small></div></summary>
+ <div class="spread"><div><p>${esc(tr(r.subtitle,problem))}</p>
+ <button type="button" data-gif="/benchmarks/${r.animation}"><img src="/benchmarks/${r.poster}" loading="lazy" alt="${name}"><span>${tr('Play animation','播放动图')}</span></button></div>
+ <div><p class="quantity">${esc(tr(c.quantity,qty))}</p><dl>
+ ${entry('AgentFEM',fmt(c.measured)+' '+unit)}${entry(label,fmt(c.reference)+' '+unit)}${extra}
+ ${entry(tr('Model size','计算规模'),tr(enSize,cnSize)||tr('Not supplied','未提供'))}
+ ${entry(tr('Build','计算版本'),r.version+' · '+tr('development','开发版')+' · '+r.commit.slice(0,8))}
+ ${entry(tr('Scope and display','适用范围与显示方式'),tr([r.scope,r.note].filter(Boolean).join(' '),note))}</dl>
+ ${link(r.deck_url,tr('Problem','题面'))}${archive?link(archive,tr('Archive','存档依据')):''}
+ ${r.code?'<br><a download href="/benchmarks/'+r.code+'">case.py ↓</a><a download href="/benchmarks/'+r.manifest+'">agentfem.toml ↓</a>':''}</div></div></details>`
+ }).join('\n');
+ const html=`<!doctype html>
+<html lang="${tr('en','zh-Hans')}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://agentfem.com/${dir}">
+<link rel="alternate" hreflang="en" href="https://agentfem.com/benchmarks/">
+<link rel="alternate" hreflang="zh-Hans" href="https://agentfem.com/zh/benchmarks/">
+<link rel="alternate" hreflang="x-default" href="https://agentfem.com/benchmarks/">
+<title>${title} — AgentFEM</title><link rel="stylesheet" href="/benchmarks/library.css"></head>
+<body><header><a class="brand" href="${tr('/','/zh/')}">AgentFEM</a><a id="swap" href="${other}">${tr('中文','EN')}</a></header>
+<main><section><div><h1>${title}</h1>
+<p>${tr('Compare AgentFEM with archived Cast3M 2026 results or analytical solutions. Check the assumptions behind each comparison.','把 AgentFEM 的计算结果与 Cast3M 2026 存档实算结果或解析解逐项对照，查看每个结论成立的条件。')}</p></div>
+<img src="/benchmarks/mesh.svg" alt=""></section>
+<div class="gallery">${cards||'<p class="pending">'+tr('The first cases are under review.','首批案例正在审核中。')+'</p>'}</div>
+<aside>${tr('How to read a comparison','如何读懂对照结果')}</aside>
+<div class="guide">${[
+ [tr('Archived runs','存档实算'),tr('The reference is a recorded Cast3M 2026 result. Check the loads, constraints and units before comparing values.','参考值来自 Cast3M 2026 的实际计算记录。先核对载荷、约束和单位，再比较数值。')],
+ [tr('Analytical solutions','解析参考'),tr('The reference comes from the equations in the problem statement, not a second solver run.','参考值由题目给出的方程或公式算出，不代表另一款软件的计算结果。')],
+ [tr('Scope','适用范围'),tr('Equivalent models and development builds are marked. Agreement on one quantity is not industrial certification.','等效建模和开发版本会单独标明。某个物理量吻合，不等于整个模型通过工业认证。')]
+ ].map(([h,p])=>'<article><h2>'+h+'</h2><p>'+p+'</p></article>').join('')}</div></main>
+<dialog aria-labelledby="case-title"><div class="panel">
+<div class="top"><a href="${other}">${tr('中文','EN')}</a><button type="button" aria-label="${tr('Close','关闭')}" autofocus>×</button></div>
+<h2 id="case-title"></h2><div class="content"></div></div></dialog>
+<script type="module" src="/benchmarks/library.js"></script></body></html>\n`;
+ const file=new URL(dir+'index.html',root);
+ if(process.argv.includes('--check'))assert.equal(readFileSync(file,'utf8'),html);
+ else{mkdirSync(new URL(dir,root),{recursive:true});writeFileSync(file,html)}
+}
