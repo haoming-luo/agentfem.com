@@ -5,10 +5,19 @@ const root=new URL('../', import.meta.url);
 import {copy} from './benchmark-copy.mjs';
 const rows=JSON.parse(readFileSync(new URL('benchmarks.json',import.meta.url)));
 const esc=s=>{assert(typeof s==='string' && s.trim() && !/file:|\/(Users|private|home|tmp)\//i.test(s));return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')};
-const kinds={'Cast3M 2026 archive':'Cast3M 2026 计算记录','Deck reference':'题面参考值','Analytical reference':'解析参考','Uniform compression':'均匀压缩参考','NAFEMS T3':'NAFEMS T3','CEA full-run target':'CEA 完整计算目标值'};
+const topics = new Map(readFileSync(new URL('benchmark-topics.txt',import.meta.url),'utf8').trim().split('\n').map(line=>{
+ const [id,tags,...words]=line.split('|')
+ return [id,{tags:tags.split(' '),words}]
+}))
+const kinds={'Cast3M 2026 archive':'Cast3M 2026 计算记录','Deck reference':'Cast3M 题面参考值','Analytical reference':'解析解','Uniform compression':'均匀压缩解','NAFEMS T3':'NAFEMS T3','CEA full-run target':'CEA 完整计算目标值','Acceptance limit':'题设误差上限','Analytical solution':'解析解','Strict upper limit':'误差上限','ONERA reference':'ONERA 存档参考值','Input reference':'题面参考值','Legacy input':'旧版输入参考值','Cell field result':'单元压力计算结果','NAFEMS T4 reference':'NAFEMS T4','NAFEMS T3 reference':'NAFEMS T3','Pass limit for this schedule':'指定步长的误差上限'}
+const groups={S:['Solid Mechanics','固体力学'],L:['Fluid Mechanics','流体力学'],H:['Heat Transfer','传热'],X:['Multiphysics','多物理场']}
+const hidden={G:['Geometry','几何'],damper:['Contact damping','接触阻尼'],pore:['Poromechanics','多孔介质 孔隙水压力']}
+const facets={E:['Elasticity','弹性'],P:['Plasticity','塑性','塑形'],C:['Contact & interfaces','接触与界面'],F:['Fracture & damage','断裂与损伤'],D:['Dynamics','动力学','振动'],v:['Viscous materials','黏性材料','viscosity viscous 粘性 黏性'],p:['Viscoplasticity','黏塑性','粘塑性 viscoplastic'],c:['Creep','蠕变'],u:['Hyperelasticity','超弹性'],t:['Transient','瞬态'],m:['Modal','模态'],b:['Buckling','屈曲'],d2:['2D','二维','2d'],d3:['3D','三维','3d'],a:['Axisymmetric','轴对称'],code:['Downloadable','可下载源码']}
+const variants={Contact2D:'Initial Separation',Contact2Djeu:'Prescribed Clearance',Contact2Djeufaible:'Edge-Averaged Gap',Contact3D:'Initial Separation',Contact3Djeu:'Prescribed Clearance',tran10:'Q4',tran12:'T3',tran13:'Q8',tran14:'T6',tran9:'Two-Step Scheme',tran11:'Implicit Scheme',dyna_nl3:'Legacy Load',ther4:'Regular Mesh Only'}
 const ids=new Set();
+assert.equal(rows.length,topics.size)
 for(const r of rows){
- assert(/^[\w]+$/.test(r.id)&&!ids.has(r.id));ids.add(r.id);
+ assert(/^[\w-]+$/.test(r.id)&&!ids.has(r.id));ids.add(r.id);
  assert(Object.hasOwn(kinds,r.comparison.comparison));
  const check=(path,sha)=>{
   assert(path.startsWith('assets/'+r.id+'/')&&!path.includes('..'));
@@ -18,9 +27,9 @@ for(const r of rows){
  };
  check(r.poster,r.png_sha256);check(r.animation,r.gif_sha256);
  if(r.code||r.manifest){
-  assert.equal(r.id,'plas8');
-  check(r.code,'5280b46e39f19c9088f13d9eaf534a916f6b13050034660451ae3c2e8c1bd247');
-  check(r.manifest,'e7b9b13cd352052d1bdbb428472b16544aeba15929be631f89e2438f02a0009f');
+  assert(r.code)
+  check(r.code,r.code_sha256)
+  if(r.manifest)check(r.manifest,r.manifest_sha256)
  }
 }
 for(const zh of [false,true]){
@@ -29,32 +38,42 @@ for(const zh of [false,true]){
  const other=tr('/zh/benchmarks/','/benchmarks/');
  const title=tr('Simulation Benchmarks','仿真验证案例');
  const cards=rows.map(r=>{
- const [,,,note,enSize,cnSize]=r.zh;
+ const [,,,,enSize,cnSize]=r.zh||[];
+ const {tags:[group,...features],words}=topics.get(r.id)
+ const tags=[...group,...features.map(f=>/^[23]$/.test(f)?'d'+f:f)]
+ if(r.code)tags.push('code')
+ const dict={...hidden,...groups,...facets}
+ const aliases=tags.flatMap(t=>{assert(dict[t],t);return dict[t]}).join(' ')
  const c=r.comparison,k=c.comparison;
- const [name,model,solve,qty]=copy[r.id][tr('en','zh')].map(esc);
+ const text=copy[r.id]?.[tr('en','zh')]||tr([r.title,r.subtitle,words[5],c.quantity],words.slice(0,4))
+ if(!zh&&variants[r.id])text[0]+=' · '+variants[r.id]
+ const [name,model,solve,qty]=text.map(esc)
+ const note=r.zh?.[3]||words[4]
  const label=esc(tr(k,kinds[k]));
- const unit=esc(tr(c.unit,({'Consistent load units':'一致单位制力单位','Deck units':'题面单位','Deck length units':'题面长度单位','input length units':'输入长度单位'})[c.unit]||c.unit));
- const fmt=n=>String(+Number(n).toPrecision(9));
+ const unit=esc(tr(c.unit,({'Consistent load units':'力单位','Deck units':'题面单位','Deck length units':'题面长度单位','input length units':'题面长度单位','model length units':'模型长度单位','dimensionless':'无量纲','Ratio to axial peak':'相对轴向峰值','% of peak exact stress':'%（相对理论峰值）','Station mean  /  %':'%（测点平均）','% · short cycle':'%（短周期）','mm · explicit':'mm（显式）','mm · explicit circle':'mm（圆环显式计算）'})[c.unit]||c.unit));
+ const num=n=>Number(String(n).replace('−','-').replace('%',''))
+ const fmt=n=>String(+num(n).toPrecision(9));
  const entry=(a,b)=>'<dt>'+a+'</dt><dd>'+esc(b)+'</dd>';
  const link=(url,text)=>{assert(/^https:\/\//.test(url));return '<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+text+' ↗</a>'};
- const extra=r.archive.filter(a=>a.observable==='G1'||a.Cast3M_2026).map(a=>entry(a.observable==='G1'?tr('G1 · AgentFEM / archive','G1 · AgentFEM / 存档'):'Cast3M 2026 '+tr('archive','计算记录'),(a.observable==='G1'?fmt(a.AgentFEM)+' / ':'')+fmt(a.Cast3M_2026_archive??a.Cast3M_2026)+' '+unit)).join('');
  const archive=r.archive[0]?.source;
- const basis=archive?tr('Cast3M 2026 · Archived run','Cast3M 2026 计算记录'):
-  k==='Deck reference'?tr('Cast3M · Problem reference','Cast3M 题面参考值'):
-  k==='Uniform compression'?tr('Uniform compression solution','均匀压缩解'):label;
- const checks=archive?r.archive.map(a=>{
-  assert.equal(a.case,r.id);
-  return [Number(a.AgentFEM),Number(a.Cast3M_2026_archive??a.Cast3M_2026)];
- }):[[Number(c.measured),Number(c.reference)]];
- assert(checks.every(([x,y])=>Number.isFinite(x)&&Number.isFinite(y)&&y!==0));
- const err=Math.max(...checks.map(([x,y])=>100*Math.abs((x-y)/y)));
- const diff=Number(err.toPrecision(9))<0.001?tr('less than 0.001%','小于 0.001%'):tr('about ','约为 ')+Number(err.toPrecision(2))+'%';
- const badge='<span aria-hidden="true">✅</span> '+tr('Checked against ','已核对 · ')+basis;
- const result=err===0?tr(qty+' matches the reported value.',qty+'与参考值一致。'):
-  r.id==='tran8'?tr('The temperature at C is 0.29 °C above the reference.','C 点温度比参考值高 0.29 °C。'):
-  r.id==='dyna7'?tr('Both frequencies differ by less than 0.001%.','两种振型的频率相对差均小于 0.001%。'):
+ const extra=r.archive.filter(a=>a.observable!==c.key||!c.key).map(a=>entry(esc(a.observable||a.quantity)+' · AgentFEM / Cast3M',fmt(a.AgentFEM)+' / '+fmt(a.Cast3M_2026_archive??a.Cast3M_2026)+' '+a.unit)).join('')
+ const archived=k==='Cast3M 2026 archive'||r.id==='dyna_nl3_cea'
+ const basis=archived?tr('Cast3M 2026 · Archived run','Cast3M 2026 计算记录'):label
+ const x=num(c.measured),y=num(r.id==='dyna_nl3_cea'?r.archive[0].Cast3M_2026:c.reference)
+ assert(Number.isFinite(x)&&Number.isFinite(y)&&y!==0,r.id)
+ const limit=/limit/.test(k)
+ if(limit)assert(x<y,r.id)
+ const err=100*Math.abs((x-y)/y)
+ const diff=Number(err.toPrecision(9))<0.001?tr('less than 0.001%','小于 0.001%'):tr('about ','约为 ')+Number(err.toPrecision(2))+'%'
+ const badge='<span aria-hidden="true">✅</span> '+tr('Checked against ','已核对 · ')+basis
+ const result=limit?tr(qty+' is below the specified limit.',qty+'低于规定上限。'):
+  err===0?tr(qty+' matches the reference.',qty+'与参考值一致。'):
+  unit==='°C'||unit==='K'?tr(qty+' is '+Number(Math.abs(x-y).toPrecision(2))+' '+unit+(x>y?' above':' below')+' the reference.',qty+'比参考值'+(x>y?'高':'低')+' '+Number(Math.abs(x-y).toPrecision(2))+' '+unit+'。'):
+  /error|discrepancy/i.test(c.quantity)?tr(qty+': '+fmt(x)+' vs '+fmt(y)+' '+unit+'.',qty+'：本次计算 '+fmt(x)+'，参考值 '+fmt(y)+'（'+unit+'）。'):
+  r.id==='dyna7'?tr('Both frequencies differ by less than 0.001%.','两种振型的频率相对偏差均小于 0.001%。'):
   tr(qty+' differs by '+diff+'.',qty+'与基准值的相对偏差'+diff+'。');
- return `<details id="${r.id}"><summary><img loading="lazy" src="/benchmarks/${r.poster}" alt="">
+ const keywords=esc([r.id,r.deck,r.category,r.title,r.subtitle,name,aliases,...words.slice(0,3),...(copy[r.id]?.zh||[]),model,solve].join(' '))
+ return `<details id="${r.id}" data-tags="${tags.join(" ")}" data-terms="${keywords}"><summary><img loading="lazy" src="/benchmarks/${r.poster}" alt="">
  <div class="caption"><h2>${name}</h2><small>${badge}</small></div></summary>
  <div class="spread"><div>
  <button type="button" data-gif="/benchmarks/${r.animation}"><img src="/benchmarks/${r.poster}" loading="lazy" alt="${name}"><span>${tr('Play animation','播放动图')}</span></button></div>
@@ -67,7 +86,7 @@ for(const zh of [false,true]){
 ${enSize?entry(tr('Model size','计算规模'),tr(enSize,cnSize)):''}
  ${entry(tr('Build','计算版本'),r.version+' · '+tr('development','开发版')+' · '+r.commit.slice(0,8))}
  ${entry(tr('Scope and display','适用范围与显示方式'),tr([r.scope,r.note].filter(Boolean).join(' '),note))}</dl></details>
- ${r.code?'<a download href="/benchmarks/'+r.code+'">case.py ↓</a><a download href="/benchmarks/'+r.manifest+'">agentfem.toml ↓</a>':''}</div></div></details>`
+ ${r.code?'<a download href="/benchmarks/'+r.code+'">case.py ↓</a>'+(r.manifest?'<a download href="/benchmarks/'+r.manifest+'">agentfem.toml ↓</a>':''):''}</div></div></details>`
  }).join('\n');
  const html=`<!doctype html>
 <html lang="${tr('en','zh-Hans')}"><head><meta charset="utf-8">
@@ -76,11 +95,16 @@ ${enSize?entry(tr('Model size','计算规模'),tr(enSize,cnSize)):''}
 <link rel="alternate" hreflang="en" href="https://agentfem.com/benchmarks/">
 <link rel="alternate" hreflang="zh-Hans" href="https://agentfem.com/zh/benchmarks/">
 <link rel="alternate" hreflang="x-default" href="https://agentfem.com/benchmarks/">
-<title>${title} — AgentFEM</title><link rel="stylesheet" href="/benchmarks/library.css?v=2"></head>
+<title>${title} — AgentFEM</title><link rel="stylesheet" href="/benchmarks/library.css?v=5"></head>
 <body><header><a class="brand" href="${tr('/','/zh/')}">AgentFEM</a><a id="swap" href="${other}">${tr('中文','EN')}</a></header>
 <main><section><div><h1>${title}</h1>
-<p>${tr('See how each model is built and which results are checked against Cast3M runs, published targets or analytical solutions.','看每个模型如何求解，再用 Cast3M 实算记录、题面参考值或解析解核对关键结果。')}</p></div>
+<p>${tr('Explore finite element models and compare results with archived runs, analytical solutions and published benchmarks.','从建模到求解，对照 Cast3M 计算记录、解析解与题面基准。')}</p></div>
 <img src="/benchmarks/mesh.svg" alt=""></section>
+<div id="filters" hidden>
+<div class="topics">${Object.entries({all:['All','全部'],...groups}).map(([id,t])=>'<button data-group="'+id+'">'+tr(t[0],t[1])+'</button>').join('')}</div>
+<div class="tools"><input type="search" autocomplete="off" aria-label="${tr('Search cases','搜索案例')}" placeholder="${tr('Search by topic or case ID','搜索问题、材料或题号')}"><button id="more" aria-expanded="false" aria-controls="tags">${tr('Filters','筛选')} <span>＋</span></button><output aria-live="polite"></output></div>
+<div id="tags" hidden>${Object.entries(facets).map(([id,t])=>'<button data-tag="'+id+'">'+tr(t[0],t[1])+'</button>').join('')}</div>
+<button id="clear" hidden>${tr('Clear filters','清空筛选')} ×</button><div id="empty" hidden>${tr('No matching cases.','没有符合条件的案例。')}</div></div>
 <div class="gallery">${cards||'<p class="pending">'+tr('The first cases are under review.','首批案例正在审核中。')+'</p>'}</div>
 <aside>${tr('How to read a comparison','如何读懂对照结果')}</aside>
 <div class="guide">${[
@@ -91,7 +115,7 @@ ${enSize?entry(tr('Model size','计算规模'),tr(enSize,cnSize)):''}
 <dialog aria-labelledby="case-title"><div class="panel">
 <div class="top"><a href="${other}">${tr('中文','EN')}</a><button type="button" aria-label="${tr('Close','关闭')}" autofocus>×</button></div>
 <h2 id="case-title"></h2><div class="content"></div></div></dialog>
-<script type="module" src="/benchmarks/library.js?v=2"></script></body></html>\n`;
+<script type="module" src="/benchmarks/library.js?v=5"></script></body></html>\n`;
  const file=new URL(dir+'index.html',root);
  if(process.argv.includes('--check'))assert.equal(readFileSync(file,'utf8'),html);
  else{mkdirSync(new URL(dir,root),{recursive:true});writeFileSync(file,html)}

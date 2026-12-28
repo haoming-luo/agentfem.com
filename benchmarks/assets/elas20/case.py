@@ -1,0 +1,70 @@
+"""Pressurized straight pipe - elbow - straight pipe; SI; piecewise tangent."""
+import os
+import numpy as np
+from agentfem import fields, mesh, models, operators, project, studies, verification, units, results
+
+run = project.current_run()
+refine = int(os.environ.get("PIPE_REFINE", "1"))
+if refine < 1:
+    raise ValueError("PIPE_REFINE must be a positive integer.")
+
+E,nu,p = 2.1e11,.3,15.e6  # executable MATE, not the introductory comment
+ro,h,R,L = .2032,.026187,.61,3.048
+ri = ro-h
+v = np.linspace(0.,L,5*refine+1)
+a = np.linspace(0.,np.pi/2,10*refine+1)
+straight_in = np.column_stack((np.zeros_like(v),v))
+bend = np.column_stack((R*(1-np.cos(a)), L+R*np.sin(a)))
+straight_out = np.column_stack((R+v,np.full_like(v,L+R)))
+xy = np.vstack((straight_in[:-1],bend[:-1],straight_out))
+
+# Each station carries two translations and one counterclockwise section rotation.
+i = np.arange(len(xy)-1)
+domain = mesh.from_arrays(cells=np.column_stack((i, i+1)), coordinates=xy, cell_type="interval")
+model = models.create(study=studies.static_solid(dimension=2, assumption="plane_stress"),
+                      mesh=domain, units=units.consistent(length="m", time="s", force="N"))
+q = model.field(fields.vector_unknown(domain, dim=3, name="Ux_Uy_Rz"))
+A = mesh.face(domain, axis="y", value=0., tag=1)
+model.fix(q, on=A, name="clamp")
+
+# Radius correction is restricted to the arc. The straight cells remain unmodified.
+elbow = mesh.cell_region(domain, tag=1, name="elbow",
+                         marker=lambda x: (x[0] >= 0.) & (x[0] <= R) & (x[1] >= L))
+pipe = operators.PlanarPipe(young=E, poisson=nu, outer_radius=ro, thickness=h,
+                            pressure=p, shear_factor=.5, bends=((elbow, R),))
+correct = int(os.environ.get("PIPE_LOAD_CORRECTION", "1"))
+if correct not in (0, 1):
+    raise ValueError("PIPE_LOAD_CORRECTION must be 0 or 1.")
+load = pipe.pressure_load(q.test, chord_correction=bool(correct))
+
+step = model.step(target=q, K=pipe.stiffness(q.trial, q.test), F=load)
+answer = step.solve_result(moment_reference=xy[0], output=run.artifact("section.xdmf"),
+                           strict_output=True)
+stations = results.sample_points(q, xy)
+np.savetxt(run.artifact("section.csv"), np.column_stack((xy, stations)), delimiter=",",
+           header="x_m,y_m,ux_m,uy_m,rz_rad", comments="")
+answer.add_artifact("section_table", run.artifact("section.csv"))
+
+# Keep the audit keys used in the original benchmark; all resultants are native.
+for label, source in (("support", "reaction"), ("external", "external")):
+    answer.add_quantity(label+"_force", answer.quantity(source+"_force_resultant"), unit="N")
+    answer.add_quantity(label+"_moment_about_A", answer.quantity(source+"_moment_resultant"), unit="N*m")
+answer.add_quantity("imbalance_force", answer.quantity("force_balance_residual"), unit="N")
+answer.add_quantity("imbalance_moment", answer.quantity("moment_balance_residual"), unit="N*m")
+assert answer.quantity("relative_force_balance_error") < 1.e-7
+assert answer.quantity("relative_moment_balance_error") < 1.e-7
+
+# B, B' and A' are the outlet, elbow exit and elbow entry.
+B, Bp, Ap = stations[-1], stations[-len(v)], stations[len(v)-1]
+chord_factor = 1/np.cos((a[1]-a[0])/2) if correct else 1.
+checks = []
+for key,value,mm in zip(("ux_B","uy_B","ux_Bp","uy_Bp","uy_Ap"),
+                        (B[0],B[1],Bp[0],Bp[1],Ap[1]),(.822,.822,.137,.822,.685)):
+    ref = mm*1.e-3
+    answer.add_quantity(key,float(value),unit="m")
+    checks.append(verification.VerificationClaim.compare(name=key,observable=key,
+        actual=float(value),expected=ref,absolute_tolerance=.05*ref,reference="elas20.dgibi: 5%"))
+answer.add_verification(verification.report(*checks))
+answer.add_quantity("straight_extension_theory",float(p*np.pi*ri**2*L/(E*pipe.area)),unit="m")
+answer.add_quantity("chord_factor",float(chord_factor),unit="1")
+run.publish(answer)

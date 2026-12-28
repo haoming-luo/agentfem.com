@@ -1,0 +1,55 @@
+"""Cast3M comp1: internally pressurised two-ply cylindrical shell, SI."""
+import numpy as np
+from agentfem import constitutive, fields, materials, mesh, models, operators
+from agentfem import project, results, studies, units, verification
+
+run = project.current_run()
+
+R, H, t, pressure = 1.05, 1., .1, 1.
+E1, E2, nu12, G12 = 7.e6, 1.3e6, .28, 5.e5
+system = units.si()
+
+# 8 circumferential bays per quarter, four axial spans. Weld the seam by index.
+nt, nz = 32, 4
+theta, z = np.meshgrid(np.linspace(0., 2*np.pi, nt, endpoint=False),
+                       np.linspace(0., H, nz+1), indexing="ij")
+xyz = np.column_stack((R*np.cos(theta.ravel()), R*np.sin(theta.ravel()), z.ravel()))
+cells = mesh.triangle_grid_connectivity((nt+1, nz+1), diagonal="alternate_j") % len(xyz)
+panel = mesh.from_arrays(cells=cells, coordinates=xyz, cell_type="triangle", geometry_degree=1)
+direction = (0., 0., 1.)
+origin = (0., 0., 0.)
+
+# Positive zeta follows the outward normal. Layer centres lie at ±t/4.
+# Density is required by the material factory; no mass or gravity enters statics.
+lamina = constitutive.orthotropic_plane_stress_2d(
+    ex=E1, ey=E2, nuxy=nu12, gxy=G12, density=1.)
+layup = materials.laminate([
+    materials.ply(lamina, t/2, angle=-45., name="inner"),
+    materials.ply(lamina, t/2, angle=45., name="outer")])
+model = models.create(study=studies.static_solid(dimension=3, assumption="shell"),
+                      mesh=panel, units=system)
+shell = model.field(fields.shell(panel, interpolation="DKT"))
+K = operators.laminated_shell_operator(shell.trial, shell.test, section=layup,
+                                        direction=direction, outward_from=origin)
+F = operators.dkt_pressure(shell.test, pressure=pressure, outward_from=origin)
+
+# COTE 2 is the z=H rim; PB and three quarter-turn copies restrain twist.
+top = mesh.face(panel, axis="z", value=H, tag=1)
+model.fix(shell.displacement, on=top, component=2)
+model.fix(shell.displacement, location=lambda x: np.isclose(x[2], H) & np.isclose(x[1], 0.), component=1)
+model.fix(shell.displacement, location=lambda x: np.isclose(x[2], H) & np.isclose(x[0], 0.), component=0)
+
+step = model.step(target=shell, K=K, F=F)
+result = step.solve_result(output=run.artifact("shell.xdmf"), strict_output=True)
+u = result.fields["U"].field
+energy = result.quantity("strain_energy")
+assert energy > 0. and np.isclose(2*energy, operators.dual_product(F, shell.value), rtol=1.e-7, atol=0.)
+
+ur_a, ur_b = results.sample_points(u, np.array([[R, 0., 0.], [R, 0., H]]))[:, 0]
+result.add_quantity("ur_PA", float(ur_a), unit=system.length)
+result.add_quantity("ur_PB", float(ur_b), unit=system.length)
+reference = (.63615e-5 + .64702e-5)/2
+result.add_verification(verification.report(verification.VerificationClaim.compare(
+    name="radial_PA", observable="ur_PA", actual=float(ur_a), expected=reference,
+    absolute_tolerance=.05*reference, reference="comp1.dgibi:174-191; CEA DEMT 85-482 LC8")))
+run.publish(result)

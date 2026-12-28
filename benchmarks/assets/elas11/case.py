@@ -1,0 +1,47 @@
+"""NAFEMS LE11. Axisymmetric prescribed temperature. SI."""
+import os
+import numpy as np
+import ufl
+from agentfem import results,project,models,studies,fields,mesh,constitutive,eigenstrains,verification
+run = project.current_run()
+m = int(os.getenv("REFINE","1"))
+def meridian(st):
+    s,t = st
+    a = t*np.pi/24
+    ri = np.where(t<=6,np.cos(a),np.interp(t,[6,10],[np.sqrt(.5),.7071]))
+    zi = np.where(t<=6,np.sin(a),np.interp(t,[6,10],[np.sqrt(.5),1.79]))
+    ro = np.where(t<=4,1.4*np.cos(a),np.interp(t,[4,8,10],[1.4*np.cos(np.pi/6),1.,1.]))
+    zo = np.where(t<=4,1.4*np.sin(a),np.interp(t,[4,8,10],[.7,1.39,1.79]))
+    return np.vstack([ri+s*(ro-ri),zi+s*(zo-zi)])
+domain = mesh.mapped_grid(axes=(np.linspace(0,1,4*m+1),np.linspace(0,10,20*m+1)),
+    mapping=meridian,cell_type="quadrilateral",geometry_degree=2)
+model = models.create(study=studies.static_solid(dimension=2,assumption="axisymmetric"),mesh=domain)
+u = model.field(fields.displacement(domain,degree=2))
+mat = constitutive.thermoelastic(young=210.e9,poisson=.3,thermal_expansion=.00023,
+    reference_temperature=273.15,density=1.,specific_heat=1.,conductivity=1.) # prescribed T, no diffusion
+model.material(mat)
+for i,z in enumerate((0.,1.79)):
+    model.fix(u,on=mesh.face(domain,axis="y",value=z,tag=i+1),component=1)
+T = fields.temperature(domain,degree=int(os.getenv("TEMP_ORDER","2")))
+T.value.interpolate(lambda x:273.15+x[0]+x[1])
+model.eigenstrain(eigenstrains.thermal(T))
+result = model.step(target=u).solve_result(output=run.artifact("solid.xdmf"),strict_output=True)
+stress = constitutive.thermoelastic_stress(u.value,T.value,mat,study=model.study)
+# A is on the inner meridian and B is on the outer meridian, both at z=0.
+# Direct single-cell corner stress, not a projection or a nodal average.
+A, B = (1., 0.), (1.4, 0.)
+szz = float(results.sample_cell_vertices(results.component(stress,"ZZ",study=model.study),at=A)/1.e6)
+ur = float(results.sample_cell_vertices(u.value[0], at=B))
+result.add_quantity("szz_A",szz,unit="MPa")
+result.add_quantity("ur_B",ur,unit="m")
+result.add_verification(verification.report(verification.VerificationClaim.compare(
+    name="LE11",observable="szz_A",actual=szz,expected=-105.,absolute_tolerance=2.1,
+    reference="elas11: direct element corner stress")))
+# Radial virtual translation changes the circumference: its internal work is NOT zero.
+hoop = results.integral(2*np.pi*results.component(stress,"θθ",study=model.study),measure=ufl.dx(domain=domain,metadata={"quadrature_degree":10}))
+elastic = constitutive.stress(u.value,mat,study=model.study)
+internal = results.integral(2*np.pi*results.component(elastic,"θθ",study=model.study),measure=ufl.dx(domain=domain,metadata={"quadrature_degree":10}))
+result.add_quantity("physical_hoop_integral",float(hoop),unit="N")
+result.add_quantity("elastic_hoop_integral",float(internal),unit="N")
+result.add_quantity("virtual_gap",abs(float(hoop/internal)),unit="1")
+run.publish(result)

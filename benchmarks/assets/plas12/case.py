@@ -1,0 +1,98 @@
+"""plas12: restrained uniform heating, axisymmetric continuum equivalent of axial pipe response."""
+import numpy as np
+from agentfem import constitutive, eigenstrains, fields, mesh, models, project, results, solvers, steps, studies, units, verification
+
+run = project.current_run()
+
+# Working input (not the inverted radius/thickness in the original comment).
+L, R, h = 1., .100, .010
+A = np.pi*(R**2 - (R-h)**2)
+study = studies.static_solid(dimension=2, assumption="axisymmetric", nonlinear=True)
+axial_cells = 10
+gauge_length = L/axial_cells  # whole first axial band at the constrained end
+domain = mesh.rectangle((R-h, 0.), (R, L), (1, axial_cells), cell_type="quadrilateral")
+ends = [mesh.face(domain, axis="y", value=z, tag=i) for i,z in enumerate((0., L), 1)]
+u = fields.displacement(domain, degree=1)
+
+# Engineering tension data in MPa vs total strain. Temperature scales the
+# full curve and its initial elastic slope. Alpha is secant from 0 deg C.
+knots = np.array([0., 200., 400., 600., 800.])
+scale = np.array([1., .8, .6, .4, .2])
+alpha = 8.e-6*np.array([10.4, 11.9, 13., 13.8, 14.25])
+e = np.array([0., .001785, .00386, .00701, .00984, .0132, .0167, .0259, .0491, .0994])
+s = np.array([0., 350.23, 470.05, 553.73, 610.14, 635.94, 663.59, 717.97, 795.39, 877.42])
+
+# Eight rate-independent equilibria, not seconds or a transient heat solve.
+# Both ends have Uz=0; Ur is free. Each stage uses the total free strain
+# from 0 deg C, not an increment times the current expansion coefficient.
+temperatures_C = np.arange(100.,801.,100.)
+reference_K = 273.15
+if not (knots[0] <= temperatures_C.min() and temperatures_C.max() <= knots[-1]):
+    raise ValueError("Temperature outside the supplied material curves.")
+# A new property table and thermal load are declared at each station.
+# The mesh, displacement and integration rule stay fixed. Only committed
+# plastic strain and its equivalent value pass through the J2 state API.
+accepted = None
+history = []
+for T in temperatures_C:
+    a = np.interp(T, knots, alpha)
+    stress = 1.e6*s[1:]*np.interp(T, knots, scale)
+    E = stress[0]/e[1]
+    p = e[1:] - stress/E
+    p[0] = 0.
+    model = models.create(study=study, mesh=domain, units=units.si())
+    model.field(u)
+    metal = model.material(constitutive.J2TabulatedIsotropicHardening(
+        young=E, poisson=.3, isotropic_hardening=constitutive.TabulatedIsotropicHardening(p, stress)))
+    for face in ends:
+        model.fix(u, on=face, component=1)
+    model.eigenstrain(eigenstrains.thermal(reference_K+T, thermal_expansion=a,
+                                            reference_temperature=reference_K))
+    step = model.step(target=u, material=metal, quadrature_degree=2, progress=False,
+                      incrementation=steps.fixed(1),
+                      solver_options=solvers.newton(relative_tolerance=1.e-10, absolute_tolerance=1.e-6))
+    if accepted is not None:
+        step.state.restore(accepted)
+    step.solve()
+    accepted = step.state.snapshot()
+
+    # Stress axes are (r,theta,z). Average Szz over the first axial band
+    # with volume weights J*w*2*pi*r; multiply by the full annulus area.
+    points = step.state.stress
+    r,z = points.owned_physical_points.reshape(-1,2).T
+    S = points.owned_values
+    section = z < gauge_length
+    weights = points.owned_physical_weights(multipliers=2*np.pi*r)
+    axial = results.weighted_field_statistics(
+        S[section,2,2], weights[section], location="first_axial_band",
+        representation="integration_points", comm=domain.comm)
+    force = A*axial.mean
+    # Benchmark reference: direct interpolation in total strain on the same
+    # tensile data, independent of the FE integration but not a second experiment.
+    reference = (1.-T/1000.)*np.interp(a*T, e, s)
+    history.append((T, a*T, force, abs(force)/A/1.e6, reference,
+                    step.state.equivalent_plastic_strain.values.mean(),
+                    np.max(abs(S[:,:2,:]))/1.e6, np.ptp(S[:,2,2])/1.e6))
+
+# Cast3M compares the trapezoidal area of eight nonzero-temperature points.
+result = step.solve_result(output=run.artifact("final.xdmf"), strict_output=True)
+T, eps, force, sigma, ref, peeq, lateral, spread = np.array(history).T
+area = float(np.trapezoid(sigma, eps))
+target = float(np.trapezoid(ref, eps))
+result.add_quantity("curve_area", area, unit="MPa")
+result.add_quantity("reference_curve_area", target, unit="MPa")
+result.add_quantity("max_lateral_stress", float(lateral.max()), unit="MPa")
+result.add_quantity("max_axial_stress_range", float(spread.max()), unit="MPa")
+result.add_histories(T, {"free_strain":eps, "axial_force":force, "abs_stress":sigma,
+                         "tension_interpolation":ref, "equivalent_plastic_strain":peeq},
+    units={"free_strain":"1", "axial_force":"N", "abs_stress":"MPa",
+           "tension_interpolation":"MPa", "equivalent_plastic_strain":"1"},
+    abscissa_name="temperature", abscissa_unit="degC")
+result.add_verification(verification.report(verification.VerificationClaim.compare(
+    name="area", observable="curve_area", actual=area, expected=target,
+    absolute_tolerance=.0055*target, reference="plas12.dgibi:157-202 (axial equivalent, not TUYA)")))
+path = run.artifact("history.csv")
+np.savetxt(path, history, delimiter=",", comments="",
+           header="T_degC,free_strain,axial_force_N,abs_stress_MPa,reference_MPa,PEEQ,lateral_max_MPa,axial_range_MPa")
+result.add_artifact("history", path)
+run.publish(result)

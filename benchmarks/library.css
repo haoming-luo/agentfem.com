@@ -94,3 +94,35 @@ h1{font-size:clamp(38px,11vw,56px)}section p{margin-top:15px;font-size:16px}
 .gallery,.guide{grid-template-columns:1fr}aside{margin:34px 0 20px}
 h2{font-size:20px;margin-bottom:6px}
 }
+
+[hidden]{display:none!important}
+#filters{position:relative;margin:12px 0 26px}
+.topics,#tags,.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#filters button,#filters input{border:1px solid #a4c9ed26;border-radius:24px;background:#12213696;font:inherit;font-size:14px;color:#cee0ee;min-height:44px;padding:8px 17px}
+#filters button[aria-pressed=true]{background:#d7f4ff;color:#0c1b29;border-color:transparent}
+#filters button:hover{border-color:#7fc9ed}
+#filters input{width:min(320px,45%);background:#06122296}
+#filters input::placeholder{color:#97adc1}
+.tools{margin-top:14px}
+.tools output{margin-left:auto;color:#a8bfd6;font-size:14px}
+#tags{margin-top:12px}
+#filters #clear{padding-left:0;color:#82dcff;background:none;border:none}
+#empty{padding:22px 0}
+@media(max-width:720px){
+ section img{display:none}
+ #filters button,#filters input{padding-inline:11px;font-size:13px}
+ .tools input[type=search]{flex:1;min-width:0}
+ .tools output{font-size:13px}
+ .topics{gap:5px}
+}
+@media(prefers-reduced-motion:no-preference){#filters button{transition:color .2s,background .2s,border-color .2s}}
+
+@media(max-width:720px){
+ html:lang(zh) #filters .topics button{padding-inline:clamp(5px,calc(8vw - 24px),11px);flex:auto}
+ html:lang(zh) #filters .topics{gap:4px}
+ .tools input[type=search]{font-size:16px}
+ .tools input::placeholder{font-size:12px}
+}
+@media(max-width:365px){
+ html:lang(zh) #filters .topics button{flex-basis:28%}
+}
