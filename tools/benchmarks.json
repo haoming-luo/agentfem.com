@@ -343,7 +343,7 @@
       "7 × 7 × 7 个六面体单元"
     ],
     "source_verified_commit": "7c4d34d8c3d72160281b890c74c242ae7edaaec9",
-    "code_sha256": "889e5736bbd4586ad2f755dff303bbfa6ee5dc7149e20a7ffbffdeab1af40c79",
+    "code_sha256": "647ba11cb5547ee63853c1b5f0b4015560437ed4bca30425826526f356649167",
     "manifest_sha256": "ab8ed4b717ba4f7794a12e2f2c1262d86549ab329463c7314588f90e0217ba46"
   },
   {
@@ -600,7 +600,7 @@
     "code": "assets/cube/case.py",
     "manifest": "assets/cube/agentfem.toml",
     "source_verified_commit": "7c4d34d8c3d72160281b890c74c242ae7edaaec9",
-    "code_sha256": "d7469f04daf1dbca7d96fc1f0629bd60eb989e8485594cfa393c21581d1e9254",
+    "code_sha256": "47b9ea059bd31767dcb0a483f7424a872e14a56c340bf28737adb22d7c6325da",
     "manifest_sha256": "0647be7968262474daecb4ee45c9970d0b133f2d2d8358bb10bfedfce5e4d459"
   },
   {
@@ -765,7 +765,7 @@
     "code": "assets/dy_devo5/case.py",
     "manifest": "assets/dy_devo5/agentfem.toml",
     "source_verified_commit": "7c4d34d8c3d72160281b890c74c242ae7edaaec9",
-    "code_sha256": "f11013f5f719eae571185d2a793353317c144e26ef7e089263fa872202ca0a77",
+    "code_sha256": "ccfb4ebf58fac4b6f913ead970ab728395119a5614267798e09c325377ec5e9b",
     "manifest_sha256": "66033e89b66251c01b5e9d3ec0a9d1badbdf6e3b8476d15f59af510d1adf91fe"
   },
   {
@@ -1948,7 +1948,7 @@
     "code": "assets/flam1/case.py",
     "manifest": "assets/flam1/agentfem.toml",
     "source_verified_commit": "7c4d34d8c3d72160281b890c74c242ae7edaaec9",
-    "code_sha256": "8b2190dfd5a90dcbc0b92c9e81224b86f2940017048e2e58b4f0e61f1d862ed1",
+    "code_sha256": "4a16c7b4c354337788b7f1b1f66bb17f47aea63dab774c2b84281aab142deddb",
     "manifest_sha256": "0dc7edecaa59c0662f6bfa3d63d68f506d40d8efde27f23f7a2e65ba205eaf1a"
   },
   {
@@ -2001,7 +2001,7 @@
     "code": "assets/four1/case.py",
     "manifest": "assets/four1/agentfem.toml",
     "source_verified_commit": "7c4d34d8c3d72160281b890c74c242ae7edaaec9",
-    "code_sha256": "b59e828000b1b0f6fb9c6b3461762ad9003cf51e5abed5a1ad0723d262ccd01f",
+    "code_sha256": "a20a1afeeb9e62ef21511a74c2db4a4e1560ea03448d69fe639ccf69187a84bd",
     "manifest_sha256": "9d7f4348aad7fd59485d3ab8618433da869bc6f7847365c21f66324e2aebfe93"
   },
   {
@@ -2242,7 +2242,7 @@
     "code": "assets/joi44/case.py",
     "manifest": "assets/joi44/agentfem.toml",
     "source_verified_commit": "7c4d34d8c3d72160281b890c74c242ae7edaaec9",
-    "code_sha256": "aba74f566b92c81b05ad29e5d2fab4eb604809752aca9f0315e00db47e7725df",
+    "code_sha256": "172c80e9cc07108d242c948f89ed5e842922c8f127fd86f46d5db82501d7b50d",
     "manifest_sha256": "a6637df231ea5e54816caddbb81a4d7ccb9928ea62930037453cfd25709d549d"
   },
   {
@@ -2348,7 +2348,7 @@
     "code": "assets/norton_cis1/case.py",
     "manifest": "assets/norton_cis1/agentfem.toml",
     "source_verified_commit": "7c4d34d8c3d72160281b890c74c242ae7edaaec9",
-    "code_sha256": "6aa8616318060f10fb008b5b9f0dfcb15d4b4d9bee586f5974fc95147c822573",
+    "code_sha256": "00a86f7a82a3cefe960baf2a756e8b73c9d4d4128a6bc351b8b924796b370058",
     "manifest_sha256": "edf42946320ecebedddf802ef651463bd513a0cd3764d045e7b9c10f02e4a70e"
   },
   {
@@ -2610,7 +2610,7 @@
     "code": "assets/plas11/case.py",
     "manifest": "assets/plas11/agentfem.toml",
     "source_verified_commit": "7c4d34d8c3d72160281b890c74c242ae7edaaec9",
-    "code_sha256": "e9c21bed538b413bc0c69605ba390fee774468e25a40b97ef54eb6845d2b75d4",
+    "code_sha256": "cd16d0fd33fd329290c49f154463eb3eb64bfcc2a4abaaf55eede917f2923844",
     "manifest_sha256": "d7d159a6c3d60f5ceb063323f23f39135dd8f123ab3af881dfbd952172cb2e5e"
   },
   {
@@ -2894,7 +2894,7 @@
     "code": "assets/plas4/case.py",
     "manifest": "assets/plas4/agentfem.toml",
     "source_verified_commit": "7c4d34d8c3d72160281b890c74c242ae7edaaec9",
-    "code_sha256": "b14f178c91fd7c0cb051095da1b3888c3c27e90fe8de1fecb6234048df418b60",
+    "code_sha256": "3106dd57d0fbd7e9f10393212795489267e61fed7a0f0e06f1aafcd233c7b759",
     "manifest_sha256": "04d0f1e59aa11340796105489127de2b6c867d4335b9343c4fa4e0b337e11de4"
   },
   {
@@ -3179,7 +3179,7 @@
     "code": "assets/plas7/case.py",
     "manifest": "assets/plas7/agentfem.toml",
     "source_verified_commit": "7c4d34d8c3d72160281b890c74c242ae7edaaec9",
-    "code_sha256": "7257c1d5b0e7173acde484220c0185e2ff18f881a742ea1314e75a6987e68f26",
+    "code_sha256": "f3dd2eea377546a5caeafaf6d2ee4f741ccbeb3ee013bf989f15555034003584",
     "manifest_sha256": "e4a909ccebdd33105b4f535c91a89703db1c2d0fa704ca3f221e702952e841cf"
   },
   {
@@ -3276,7 +3276,7 @@
     "code": "assets/pore1/case.py",
     "manifest": "assets/pore1/agentfem.toml",
     "source_verified_commit": "7c4d34d8c3d72160281b890c74c242ae7edaaec9",
-    "code_sha256": "0a08f1a8ecded28dd4aad3165484ac41c6e58d3e87afa5b1e1305f3895bb2b82",
+    "code_sha256": "8f469bf2dc3a624613ad65d7e991e60b015286a1c2bccf3873e8d0fc8a1f310d",
     "manifest_sha256": "461ba986d4055be3da8272fdaa97d07845b2fd2787787f3425725a17afc730e6"
   },
   {
@@ -3526,7 +3526,7 @@
     "code": "assets/rupt2/case.py",
     "manifest": "assets/rupt2/agentfem.toml",
     "source_verified_commit": "7c4d34d8c3d72160281b890c74c242ae7edaaec9",
-    "code_sha256": "f57b51e4c90030f3ccf5bbecad0cabf4bd65b3c88168298fa9074323abe5c334",
+    "code_sha256": "4c963313ac28abac6e7f084d1d0a7947df04918eef00566a681f157a3e1d4dd3",
     "manifest_sha256": "892a384f813dc9de524f0f23b15b57753290c06180aa56a0a3b5d2e9a4eda62b"
   },
   {
@@ -3782,7 +3782,7 @@
     "code": "assets/rupt8/case.py",
     "manifest": "assets/rupt8/agentfem.toml",
     "source_verified_commit": "7c4d34d8c3d72160281b890c74c242ae7edaaec9",
-    "code_sha256": "e8347d3e02bab0458690ccb09c84a6928620f7d75b419ca90a845ce92cf2a1fa",
+    "code_sha256": "90443e8c08866e81d9e47d127aa7d84ae0629d2beabf7fb7ffa4ef3cebbd537e",
     "manifest_sha256": "bf6910017b558e8d3e9922b226bcb665eb850b0dca10ee67291019b198133c35"
   },
   {
@@ -3933,7 +3933,7 @@
     "code": "assets/stru4/case.py",
     "manifest": "assets/stru4/agentfem.toml",
     "source_verified_commit": "7c4d34d8c3d72160281b890c74c242ae7edaaec9",
-    "code_sha256": "3dfb2761f925c76f69f5582447ba1f0b5db996ee82f620fd1dff9408449201b3",
+    "code_sha256": "13583db05d3458e8b57bd12d230a693042691b149d8d3d42b191c435dea426ef",
     "manifest_sha256": "2a5381785dab5cc45565800135b1ef39ceefd4fb299b0fd2ddcfdb00f6701aea"
   },
   {
@@ -4176,7 +4176,7 @@
     "code": "assets/ther7or/case.py",
     "manifest": "assets/ther7or/agentfem.toml",
     "source_verified_commit": "7c4d34d8c3d72160281b890c74c242ae7edaaec9",
-    "code_sha256": "f8eebc3c64660f06effab4cc98d687c38b434ab0da9762f0818d55ebcee375bd",
+    "code_sha256": "4d79715f8f1b45191343a09dbfa6c81222384543c392d27d2e342e29bd8166a0",
     "manifest_sha256": "9167163d2aeff92f60d0b178a3be6b06fbf85fc8e826e5c279c36ff071aef333"
   },
   {
@@ -4610,7 +4610,7 @@
     "code": "assets/zeril1/case.py",
     "manifest": "assets/zeril1/agentfem.toml",
     "source_verified_commit": "7c4d34d8c3d72160281b890c74c242ae7edaaec9",
-    "code_sha256": "1fa8ac75d819b68de44089d842cb89f1fc3d26b25ce536a45c2b0d844cf0c652",
+    "code_sha256": "ca20c0bd37e52b01892d8100503604bb15e3c7c4d08a9e408217c515501d6a64",
     "manifest_sha256": "3f9f730102182bc03e2b7fbbf2bf52a368b02a4cd89c39de5a0596c46f4d707b"
   },
   {
@@ -5164,7 +5164,7 @@
     "code": "assets/Contact2Djeufaible/case.py",
     "manifest": "assets/Contact2Djeufaible/agentfem.toml",
     "source_verified_commit": "7c4d34d8c3d72160281b890c74c242ae7edaaec9",
-    "code_sha256": "86ad32a7cd216f32394f722f8204efcedb97da221fca6fb897a91cdd5229d4d4",
+    "code_sha256": "4f9857c426a933446e4f50ba6d1a6cd09be9debf7ed4693c1114cc471d0314b6",
     "manifest_sha256": "2c2df61b51049a351367e2b7aa659ccd9186ece24fb58f259ec790a9f3ac5ba9"
   },
   {

@@ -1,4 +1,11 @@
-"""Ther7or: orthotropic conduction, three independent loads, top temperature."""
+"""THER7OR: does the upper skin of a tilted orthotropic plate heat as expected?
+
+Solve separate steady film, flux and nodal-generation problems using Q2
+bricks and a three-temperature shell. Compare four of five top probes [K].
+Rotating specimen, loads and material axes together should not change them.
+"""
+
+from pathlib import Path
 
 import numpy as np
 from agentfem import (
@@ -14,31 +21,48 @@ from agentfem import (
     verification,
 )
 
-run = project.current_run()
-thickness, width, length = 0.5, 3.0, 6.0
-patch_start = 4.0  # m along s; face loads and uniform volume control only
-inlet, ambient, film, flux, source = 10.0, 200.0, 15.0, 200.0, 1000.0
+# Material coordinates [m]: b across A1–B1, s along A1–A7, +n towards the top.
+width, length, thickness = 3.0, 6.0, 0.5
+tilt_degrees = 20.0  # rotation about global X
+cells_across, cells_along, cells_through = 2, 12, 2
+k_b, k_s, k_n = 1000.0, 100.0, 100.0  # W/(m K)
 
-# Two independent discretizations, same three tests and same top-face stations:
-# 1. Surface film, h [W/(m² K)] at ambient temperature [K].
-# 2. Positive flux enters the top face [W/m²]. 3. Interpolated nodal source [W/m³].
-# Both models hold the base at inlet [K]; unforced surfaces are insulated.
-# Only the 3D control uses a uniform source confined to the last 2 m.
-# Compare AB1/2/4/5. AB3 is an observation. Integrated power is audited separately.
+# Both models hold s=0 at inlet; unforced surfaces are insulated.
+# The face loads and the solid-only uniform source start on a mesh line.
+inlet = 10.0  # K
+patch_start = 4.0  # m, through s=length
+ambient, film = 200.0, 15.0  # K, W/(m² K)
+flux = 200.0  # W/m², positive INTO the +n skin
+source = 1000.0  # W/m³
+# SOURCE is a separate Q2 profile on the deck's coarse nodes, not a step
+# at patch_start. Edits to the face patch must not silently move these data.
+source_stations = [0., 1., 2., 3., 4., 5., 6.]  # m along s
+source_values = [0., 0., 0., 0., source, source, source]
+distance = np.array([0.0, 2.0, 3.0, 4.0, 6.0])  # AB1–AB5 [m] at half width
 load_cases = ("convection", "flux", "source")
-# The plate is rotated 20 degrees about X. Along s=A1-A7, across b=A1-B1,
-# and through n the principal conductivities are 100, 1000 and 100 W/(m K).
-angle = np.deg2rad(20.0)
+if not load_cases or len(set(load_cases)) != len(load_cases) or set(load_cases) - {"convection", "flux", "source"}:
+    raise ValueError("Select at least one of convection, flux and source, without repeats.")
+
+run = project.current_run()
+angle = np.deg2rad(tilt_degrees)
 s = np.array([0.0, -np.sin(angle), np.cos(angle)])
 b = np.array([0.0, np.cos(angle), np.sin(angle)])
 n = np.cross(b, s)
 frame = materials.material_frame(b, s)
-conductivity = (1000.0, 100.0, 100.0)  # b, s, n respectively
+conductivity = (k_b, k_s, k_n)
 
 # The brick and shell use the same in-plane stations, but independent unknowns.
-across = np.linspace(0.0, width, 3)
-along = np.linspace(0.0, length, 13)
-through = np.linspace(-thickness / 2, thickness / 2, 3)
+across = np.linspace(0.0, width, cells_across + 1)
+along = np.linspace(0.0, length, cells_along + 1)
+through = np.linspace(-thickness / 2, thickness / 2, cells_through + 1)
+if not np.isclose(along, patch_start, atol=1.e-10, rtol=0.).any():
+    raise ValueError("Start the heated patch at a mesh station along s.")
+
+
+def in_patch(x):
+    return s @ x >= patch_start - 1.0e-10
+
+
 plate = mesh.mapped_grid(
     axes=(through, across, along),
     mapping=lambda x: np.column_stack((n, b, s)) @ x,
@@ -47,26 +71,25 @@ plate = mesh.mapped_grid(
 base = mesh.boundary(plate, lambda x: np.isclose(s @ x, 0.0), name="L_INF")
 patch = mesh.boundary(
     plate,
-    lambda x: np.isclose(n @ x, thickness / 2) & (s @ x >= patch_start - 1.0e-10),
+    lambda x: np.isclose(n @ x, thickness / 2) & in_patch(x),
     name="S_COT",
     tag=2,
 )
-heated = mesh.cells(plate, name="QSOUR", where=lambda x: s @ x >= patch_start - 1.0e-10)
-# SOURCE is specified at the original coarse Q2 nodes, not per heated cell.
+heated = mesh.cells(plate, name="QSOUR", where=in_patch)
 source_data = {
     "direction": s,
-    "stations": np.arange(7.0),
+    "stations": source_stations,
     "degree": 2,
-    "values": [0.0, 0.0, 0.0, 0.0, source, source, source],
+    "values": source_values,
 }
 
 # AB1–AB5 lie on the top face at half width. Only the shell needs the
 # corresponding midsurface addresses to evaluate its top temperature field.
-distance = np.array([0.0, 2.0, 3.0, 4.0, 6.0])
 probes = thickness / 2 * n + width / 2 * b + distance[:, None] * s
 shell_probes = probes - thickness / 2 * n
 study = studies.steady_heat_transfer(dimension=3)
 temperatures = {}
+result = None
 for mode in (*load_cases, "volume_control"):
     model = models.create(study=study, mesh=plate, units=units.si())
     T = model.field(fields.temperature(plate, degree=2))
@@ -81,18 +104,21 @@ for mode in (*load_cases, "volume_control"):
     else:
         # Independent control: restrict a uniform density strictly to QH04.
         model.heat_source(source, target=T, measure=heated.measure)
+    # Name each load case before registration, including the first solution.
+    T.value.name = "T_" + mode
     step = model.step(target=T, K=K)
     solved = step.solve_result()
-    T.value.name = "T_" + mode
     temperatures[mode] = T.value
-    if mode == "convection":
+    if result is None:
         # Keep the first solve as the archive owner; each field is an independent solution.
         result = solved
+        result.add_scientific_inputs(model=Path(__file__))
     else:
         result.add_field(T.value.name, T.value, unit="K")
     result.add_quantity(f"{mode}_power", operators.heat_power(step), unit="W")
 
-# Original numeric targets at AB1, AB2, AB4 and AB5, in that order.
+# Fixed deck targets [K] at AB1, AB2, AB4 and AB5. AB3 and integrated
+# power are diagnostics. Do not retune these data after changing a load.
 references = {
     "convection": [10.0, 71.44, 132.03, 158.86],
     "flux": [10.0, 26.58, 42.878, 50.984],
@@ -112,7 +138,7 @@ for mode, temperature in temperatures.items():
     for i, value in enumerate(values, start=1):
         result.add_quantity(f"{mode}_AB{i}", float(value), unit="K")
     if mode == "volume_control":
-        expected = inlet + source / 100.0 * (
+        expected = inlet + source / k_s * (
             (length - patch_start) * distance - 0.5 * np.maximum(0.0, distance - patch_start) ** 2
         )
         # This independent profile is an array, not one of the stored scalar gaps.
@@ -150,10 +176,10 @@ surface = mesh.mapped_grid(
     cell_type="quadrilateral",
 )
 edge = mesh.boundary(surface, lambda x: np.isclose(s @ x, 0.0), name="L_INF")
-zone = mesh.cells(surface, name="QH04", where=lambda x: s @ x >= patch_start - 1.0e-10)
+zone = mesh.cells(surface, name="QH04", where=in_patch)
 shell_fields = results.SimulationResult(name="thermal_shell")
 shell_gaps = []
-for mode, reference in references.items():
+for mode in load_cases:
     model = models.create(study=study, mesh=surface, units=units.si())
     layers = model.field(
         fields.mixed_scalar_unknown(surface, degrees={"bottom": 2, "middle": 2, "top": 2})
@@ -182,7 +208,7 @@ for mode, reference in references.items():
     values = results.sample_points(resolved.field("top"), shell_probes)
     for i, value in enumerate(values, start=1):
         result.add_quantity(f"shell_{mode}_AB{i}", float(value), unit="K")
-    gap = top_gap(values, reference)
+    gap = top_gap(values, references[mode])
     shell_gaps.append(gap)
     result.add_quantity(f"shell_gap_{mode}", gap, unit="1")
     result.check_quantity(
@@ -197,7 +223,8 @@ shell_files = results.write_result_fields(shell_fields, run.artifact("thermal_sh
 result.add_artifact("shell_xdmf", shell_files.xdmf, required=True)
 result.add_artifact("shell_hdf5", shell_files.hdf5, required=True)
 result.metadata["thermal_checks"] = {
-    "solid": "thermal.xdmf: 3 top temperature profiles and volume control",
+    "load_cases": list(load_cases),
+    "solid": "thermal.xdmf: selected top temperature profiles and volume control",
     "shell": "thermal_shell.xdmf: independent bottom/middle/top fields per load",
     "stations_m": distance.tolist(),
     "scored": ["AB1", "AB2", "AB4", "AB5"],

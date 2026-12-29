@@ -18,15 +18,25 @@ from agentfem import (
 from scipy.spatial import Delaunay
 
 run = project.current_run()
-W, H, a, t, E, nu = 1.0, 5.25, 0.30, 0.001, 2.0e11, 0.3
+# Quarter of a 2W by 2H plate with central slit length 2a. SI.
+W, H, a = 1.0, 5.25, 0.30  # m
+t = 0.001  # m; at fixed stress the membrane K is independent of thickness
+E, nu = 2.0e11, 0.3  # Pa, Poisson ratio
+axial_stress = 5.0e6  # Pa, tension on the top edge
+if not (0 < a < W and H > 0 and t > 0 and axial_stress > 0):
+    raise ValueError("Require an internal tip, positive dimensions and opening tension; J loses the load sign.")
 m = int(os.getenv("REFINE", "1"))
 if m < 1:
     raise ValueError("REFINE must be a positive integer.")
-# Quarter of a 2W by 2H plate with central slit length 2a. SI.
 # Preserve the 25 sectors of the first fan and the six top spans.
+# The fan and probes scale together with crack length and refinement.
 pts = [(a, 0.0)]
-radii = a / 33 / m * np.array([1, 1.5, 2.25, 3.25, 4.5, 6, 8, 10.5, 13, 16, 20])
-fan_height = 0.5  # m; sector breaks point to the corners of the near-tip strip
+pitch = a / 33 / m
+radii = pitch * np.array([1, 1.5, 2.25, 3.25, 4.5, 6, 8, 10.5, 13, 16, 20])
+fan_height, transition, far_start = 0.5 * W, 1.5 * W, 1.75 * W
+clearance = 0.02 * W / m
+if H <= far_start or radii[-1] + clearance >= min(a, W - a, fan_height):
+    raise ValueError("Keep the full crack-tip fan inside the strip and the top beyond the transition.")
 right_ray = np.arctan2(fan_height, W - a)
 left_ray = np.pi - np.arctan2(fan_height, a)
 theta = np.r_[
@@ -38,11 +48,11 @@ for r in radii:
     pts.extend(zip(a + r * np.cos(theta), r * np.sin(theta)))
 for y in np.linspace(0.0, fan_height, 11 * m + 1):
     for x in np.linspace(0.0, W, 20 * m + 1):
-        if np.hypot(x - a, y) > radii[-1] + 0.02 / m:
+        if np.hypot(x - a, y) > radii[-1] + clearance:
             pts.append((x, y))
-for y in np.linspace(fan_height, 1.5, 7 * m + 1)[1:]:
+for y in np.linspace(fan_height, transition, 7 * m + 1)[1:]:
     pts.extend((x, y) for x in np.linspace(0.0, W, 13 * m + 1))
-for y in np.linspace(1.75, H, 9):
+for y in np.linspace(far_start, H, 9):
     pts.extend((x, y) for x in np.linspace(0.0, W, 7))
 pts = np.array(pts)
 cells = Delaunay(pts).simplices
@@ -81,8 +91,8 @@ for name, trans, rot in [("symmetry", 1, 0), ("left", 0, 1), ("top", 2, 2)]:
     model.fix(u.displacement, on=edges[name], component=trans, name="u_" + name)
     model.fix(u.rotation, on=edges[name], component=rot, name="r_" + name)
 # Face stress times thickness gives a line load (5000 N/m at baseline).
-axial_stress = 5.0e6  # Pa
-model.traction((0.0, axial_stress * t, 0.0), on=edges["top"])
+line_load = axial_stress * t
+model.traction((0.0, line_load, 0.0), on=edges["top"])
 result = model.step(target=u, K=K).solve_result(
     output=run.artifact("shell.xdmf"), strict_output=True
 )
@@ -110,7 +120,8 @@ offsets = {
     117: (-0.01324183, 0.01236742),
     118: (-0.01471959, 0.01056564),
 }
-probes = np.array([(a + x / m, y / m, 0.0) for x, y in offsets.values()])
+probe_scale = pitch / (0.30 / 33)  # original pitch at a=0.30 m and REFINE=1
+probes = np.array([(a + x * probe_scale, y * probe_scale, 0.0) for x, y in offsets.values()])
 result.metadata["probe_xyz_m"] = dict(zip(map(str, offsets), probes.tolist()))
 result.metadata["K_anchor_aliases"] = "All alias K_ring_7. No local K reconstructed."
 result.metadata["J_profiles"] = "Global J scaled by local section energy / thickness average."

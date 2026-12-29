@@ -7,11 +7,17 @@ from agentfem import fields, mesh, models, operators, project, results, studies
 
 run = project.current_run()
 m = int(os.getenv("REFINE", "1"))
+if m < 1:
+    raise ValueError("REFINE must be a positive integer.")
 
 # Unit-width Kirchhoff strip in the original length and force scales.
 # E is force/length²; the two-node sections interpolate axial motion
 # linearly and transverse motion cubically, with no transverse shear.
-L, h, E, nu = 10.0, 1.0, 20000.0, 0.3
+L, h = 10.0, 1.0
+E, nu = 20000.0, 0.3
+compression = 1.0  # positive magnitude per unit width, acting in -y
+if not (L > 0 and h > 0 and 0 < compression < np.inf):
+    raise ValueError("Use positive strip dimensions and a compressive reference load.")
 n = 10 * m
 xy = np.column_stack((np.full(n + 1, 50.0), np.linspace(0.0, L, n + 1)))
 
@@ -21,9 +27,10 @@ bottom = mesh.face(d, axis="y", value=0.0, tag=1)
 top = mesh.face(d, axis="y", value=L, tag=2)
 static = models.create(study=studies.static_solid(dimension=2, assumption="plane_stress"), mesh=d)
 u0 = static.field(fields.vector_unknown(d, dim=3, name="Section"))
+# Clamp all section motions here and again for the buckling perturbation.
 static.fix(u0, on=bottom)
 K0 = operators.line_shell_operator(u0.trial, u0.test, young=E, poisson=nu, thickness=h)
-F = operators.from_ufl(-u0.test[1] * top.measure, name="unit_force")
+F = operators.from_ufl(-compression * u0.test[1] * top.measure, name="unit_force")
 preload = static.step(target=u0, K=K0, F=F).solve_result(
     output=run.artifact("preload.xdmf"), strict_output=True
 )
@@ -33,8 +40,8 @@ section = results.sample_points(preload.field("SF"), midpoints, component=0)
 force = float(np.mean(section))
 tip_displacement = results.probe(u0, at=xy[-1])[1]
 np.testing.assert_allclose(section, E * h * tip_displacement / L, atol=1e-10, rtol=0.0)
-if not (abs(force + 1.0) < 1.0e-10):
-    raise ValueError("Unexpected axial force.")
+if not (abs(force + compression) < 1.0e-10):
+    raise ValueError("Section force does not balance the compressive end load.")
 stability = models.create(
     study=studies.buckling_solid(dimension=2, assumption="plane_stress"), mesh=d
 )
@@ -49,14 +56,15 @@ result.add_quantity("lambda_1", value, unit="1")
 # N0 is negative in compression (force per unit width). The positive
 # multiplier scales that reference load, not the strip shortening.
 result.add_quantity("N0", force)
+# A larger preload reduces lambda in inverse proportion. The deck value
+# below is for unit preload, not the product lambda * abs(N0).
+deck_factor, tolerance = 41.123, 41.123e-5
 result.check_quantity(
     "lambda_1",
     name="Euler_limit",
-    expected=41.123,
-    absolute_tolerance=41.123e-5,
+    expected=deck_factor,
+    absolute_tolerance=tolerance,
+    strict=True,
     reference="flam1, 0.001 percent",
 )
-# Keep the deck's strict bound as well as its recorded comparison.
-if not (abs(value - 41.123) < 41.123e-5):
-    raise ValueError("Critical load differs from the reference.")
 run.publish(result)

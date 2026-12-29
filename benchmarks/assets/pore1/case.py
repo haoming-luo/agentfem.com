@@ -19,22 +19,21 @@ run = project.current_run()
 # Lengths in m, stresses in MPa. Initial total stresses balance the initial
 # tractions exactly. The incremental problem needs only the pressure release.
 inner, outer, height = 2.5, 25.0, 0.5
+cells = 23
+inner_spacing, outer_spacing = 0.25, 2.5  # m, nominal end spacings
 young, nu, M, biot = 200.13, 0.25, 7500.0, 1.0
-s0, p0 = -5.0, 2.5
+s0, p0 = -5.0, 2.5  # initial total mean stress, initial pore pressure [MPa]
+final_support, increments = 1.5, 14  # remaining bore pressure [MPa], equal load steps
+if not (0 < inner < outer and height > 0 and 0 <= final_support < -s0 and increments > 0):
+    raise ValueError("Use an annulus of positive height and reduce the initial bore pressure.")
 alpha, beta, k = 0.1270509, 0.57735027, 0.0
 study = studies.static_solid(dimension=2, assumption="axisymmetric", nonlinear=True)
 # Q9 displacement + Q4 pore pressure on quadrilaterals; not an eight-node serendipity displacement.
 # Droit DINI .25 DFIN 2.5 (sources/decoup.eso); one axial layer.
-cells = 23
-inner_spacing, outer_spacing = 0.25, 2.5  # m, nominal radial grading controls
-ratio = np.exp(2.0 * np.arcsinh((outer_spacing - inner_spacing) / (2.0 * (outer - inner))))
-radii = inner + (outer - inner) * np.expm1(np.arange(cells + 1) * np.log(ratio)) / np.expm1(
-    cells * np.log(ratio)
+body = mesh.rectangle(
+    (inner, 0.0), (outer, height), (cells, 1),
+    end_spacing={"x": (inner_spacing, outer_spacing)},
 )
-# The original connectivity and numbering are retained by mapping the radial index in place.
-body = mesh.rectangle((0.0, 0.0), (float(cells), height), (cells, 1))
-radial_index = body.geometry.x[:, 0]
-radial_index[:] = radii[np.rint(radial_index).astype(int)]
 bore = mesh.face(body, axis="x", value=inner, name="bore")
 ends = mesh.boundary(body, mesh.plane("y", 0.0) | mesh.plane("y", height), name="ends", tag=2)
 state = fields.mixed_unknown(body, degrees={"U": 2, "dP": 1}, vectors=("U",))
@@ -71,8 +70,8 @@ problem = problems.nonlinear(
 )
 
 # Commit plastic strains only at the converged load levels.
-# Inner pressure 5 → 1.5 MPa; fixed outer pressure, no drainage.
-pressure_increments = -0.25 * np.arange(1, 15)
+# Initial bore support is -s0. The outer pressure stays fixed; no drainage.
+pressure_increments = (final_support + s0) * np.arange(1, increments + 1) / increments
 for delta_p in pressure_increments:
     release.pressure.value = delta_p
     with medium.increment():
@@ -93,8 +92,10 @@ pressure = fields.compute(pascals_per_MPa * (p0 + increment), name="P")
 result.add_field("P", pressure.value, unit="Pa")
 
 wall = (inner, 0.0)
-result.add_quantity("conv", float(results.probe(result.field("U"), at=wall)[0]), unit="m")
-result.add_quantity("stt", float(results.probe(result.field("Stt"), at=wall)), unit="Pa")
+at_wall = results.sample_points({"U": result.field("U"), "Stt": result.field("Stt")}, [wall])
+result.add_quantity("conv", float(at_wall["U"][0, 0]), unit="m")
+result.add_quantity("stt", float(at_wall["Stt"][0]), unit="Pa")
+# The references below belong to the original excavation, not a new load case.
 for name, ref in (("conv", -0.266), ("stt", -3.47e6)):
     result.check_quantity(
         name,

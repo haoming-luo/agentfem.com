@@ -15,11 +15,19 @@ from agentfem import (
 from agentfem.results.output import attach_result_field_output
 
 run = project.current_run()
-R, L, h, E, p = 1000.0, 100.0, 1.0, 20000.0, 1.0
-n = 2
-# Four linear axial intervals carry the preload and harmonic fields.
+# R, thickness and modeled axial length in mm; the infinite solution
+# is independent of L because every projected integral scales with L.
+R, h, L = 1000.0, 1.0, 100.0
+E = 20000.0  # MPa; this constitutive reduction assumes nu=0
+p = 1.0  # MPa inward, shared by preload and following pressure
+n = 2  # circumferential wave number; n=1 would allow rigid translation
+intervals = 4  # linear axial intervals for both fields
+if not (R > 0 and h > 0 and L > 0 and p > 0 and intervals > 0):
+    raise ValueError("Require positive shell dimensions, pressure and axial resolution.")
+if not isinstance(n, int) or n < 2:
+    raise ValueError("Ovalization requires an integer harmonic of at least two.")
 # Only the two constant axial patterns enter the buckling projection.
-stations = 5
+stations = intervals + 1
 nodes = np.column_stack((np.full(stations, R), np.linspace(0.0, L, stations)))
 line = mesh.polyline(nodes)
 dx = ufl.Measure("dx", domain=line)
@@ -72,8 +80,11 @@ following = dynamics.projected_buckling(
     pair, stiffness=K, geometric=-1.0 * (B + P), basis=axially_uniform, normalize_at=0
 )
 
+# Only the original n=2 cylinder and reference pressure have these
+# deck factors. Doubling p halves both factors, leaving p*lambda unchanged.
+deck_initial, deck_following = 2.0e-5 / 3, 5.0e-6
 ratios = []
-for i, (buckling, ref) in enumerate(((initial, 2.0e-5 / 3), (following, 5.0e-6)), 1):
+for i, (buckling, ref) in enumerate(((initial, deck_initial), (following, deck_following)), 1):
     value = buckling.load_factors[0]
     ratio = buckling.coefficients[1, 0]  # V/W because the radial amplitude W is normalized to one
     residual = buckling.residual_norms[0]
@@ -87,6 +98,7 @@ for i, (buckling, ref) in enumerate(((initial, 2.0e-5 / 3), (following, 5.0e-6))
         key,
         expected=ref,
         absolute_tolerance=ref * 2.0e-7,
+        strict=True,
         reference="four1: ERRMAX < 2e-5 percent",
     )
     ratios.append(ratio)

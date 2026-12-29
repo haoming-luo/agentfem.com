@@ -17,8 +17,16 @@ from agentfem import (
 )
 
 run = project.current_run()
-E, nu, Y, eps0 = 250.0e9, 0.25, 5.0e6, 2.5e-5
-domain = mesh.cuboid((0.0, 0.0, 0.0), (1.0, 1.0, 1.0), (2, 1, 1), cell_type="hexahedron")
+# Changing length changes the end travel, not the imposed strain or stresses.
+length, width, height = 1.0, 1.0, 1.0  # m
+nx, ny, nz = 2, 1, 1  # trilinear bricks
+E, nu, Y = 250.0e9, 0.25, 5.0e6  # E, yield stress in Pa
+eps0 = 2.5e-5  # axial strain per unit amplitude
+times = (0.0, 0.25, 0.50, 0.75, 1.0)
+levels = (0.0, 1.0, 2.0, 1.0, 0.0)
+domain = mesh.cuboid(
+    (0.0, 0.0, 0.0), (length, width, height), (nx, ny, nz), cell_type="hexahedron"
+)
 model = models.create(
     study=studies.static_solid(dimension=3, nonlinear=True), mesh=domain, units=units.si()
 )
@@ -29,15 +37,14 @@ metal = model.material(
     )
 )
 
-# Lateral strains vanish. Prescribe ux on all three planes, including the middle one.
-model.fix(u, location=mesh.everywhere(), components=(1, 2))
-for x0 in (0.0, 0.5, 1.0):
-    model.fix(u, location=mesh.plane("x", x0), component=0, value=eps0 * x0)
+# All lateral motion is restrained. Impose the affine axial motion on
+# every nodal plane, including those added by refinement.
+model.fix(u, location=mesh.everywhere(), components=("y", "z"))
+for x in np.linspace(0.0, length, nx + 1):
+    model.prescribe(u, eps0 * x, location=mesh.plane("x", x), component="x")
 
 # "time" in path.csv is a dimensionless ramp coordinate. At the final
 # station strain returns to zero; the residual stresses need not vanish.
-times = (0.0, 0.25, 0.50, 0.75, 1.0)
-levels = (0.0, 1.0, 2.0, 1.0, 0.0)
 ramp = amplitudes.tabular(times, levels)
 if times[0] != 0.0 or levels[0] != 0.0 or times[-1] > 1.0:
     raise ValueError("Start from zero strain at t=0 and keep the ramp within [0, 1].")
@@ -68,12 +75,11 @@ result = step.solve_result(output=run.artifact("final.xdmf"), strict_output=True
 stress = np.asarray(accepted_stress)
 normal = np.diagonal(stress, axis1=2, axis2=3)
 observed = normal[deck_rows].mean(axis=1)
-if np.any(observed == 0.0):
-    raise ValueError("The cube comparison divides by each measured normal stress at the four stations.")
 gauss = run.artifact("gauss_Pa.npy")
 np.save(gauss, stress)
 
-# Independent constrained-strain solution: clip the axial/transverse stress difference.
+# The clipped stress difference follows the edited material and strain path.
+# The two rounded legacy comparisons below stay tied to the original cycle.
 G, K = E / (2 * (1 + nu)), E / (3 * (1 - 2 * nu))
 q, exact = 0.0, []
 for old, new in pairwise(np.r_[0.0, strain_levels]):
@@ -93,7 +99,6 @@ checks = [
         0.005,
         "plas4.dgibi RESID",
     ),
-    ("cube_all_12", np.max(abs((observed - legacy) / observed)), 0.05, "cube.dgibi"),
     (
         "all_gauss_max_abs_Pa",
         np.max(abs(stress - expected[:, None, :, :])),
@@ -101,6 +106,18 @@ checks = [
         "independent J2 solution",
     ),
 ]
+# Every legacy component is nonzero. Zero stress (e.g. elastic unloading)
+# cannot pass |observed - legacy| <= 0.05 |observed|. Publish the failed
+# denominator check instead of inventing a finite relative error.
+zero_count = int(np.count_nonzero(observed == 0.0))
+if zero_count:
+    result.add_quantity("zero_normal_stresses", zero_count, unit="1")
+    result.check_quantity(
+        "zero_normal_stresses", name="cube_all_12", expected=0,
+        reference="cube.dgibi: the 5% comparison requires all 12 measured denominators nonzero",
+    )
+else:
+    checks.insert(1, ("cube_all_12", np.max(abs((observed - legacy) / observed)), 0.05, "cube.dgibi"))
 for name, error, tol, ref in checks:
     result.add_quantity(name, float(error), unit="Pa" if name.endswith("Pa") else "1")
     result.check_quantity(

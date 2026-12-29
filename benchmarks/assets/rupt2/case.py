@@ -18,13 +18,15 @@ from agentfem import (
 )
 
 run = project.current_run()
-a, W, H = 100.0, 200.0, 400.0
-E, nu, alpha = 20000.0, 0.3, 5.0e-6
+# Set a single length scale to preserve the reference shape factor:
+# the nominal crack spans half the width; H is the modeled half-height.
+a = 100.0  # mm; scaling a at fixed thermal contrast scales K as sqrt(a)
+W, H = 2 * a, 4 * a
+E, nu, alpha = 20000.0, 0.3, 5.0e-6  # daN/mm², dimensionless, 1/K
 stress_free_K, rise_K = 273.15, 100.0  # reference and temperature rise per a mm
-Eprime, unit, eunit = E / (1 - nu**2), "daN/mm^1.5", "daN"
-# Fixed 100 K reference for the nominal half-width edge crack.
-ref = 0.514 * E * alpha * 100.0 * np.sqrt(np.pi * a) / (1 - nu)
-tol, reference = 0.05, "rupt2: shape factor F=0.514"
+if not (a > 0 and rise_K > 0 and alpha > 0):
+    raise ValueError("Positive crack length and thermal opening are required; J alone cannot detect closure.")
+gradient = rise_K / a  # K/mm, including the work term in the domain integral
 da = float(os.getenv("DA", "0"))
 tip = a + da  # mm; DA moves the tip, not the imposed temperature profile
 radii = a * np.array([0.3, 0.5, 0.7])
@@ -41,9 +43,12 @@ model = models.create(
 )
 u = model.field(fields.displacement(domain, degree=2))
 ligament = mesh.boundary(domain, lambda X: np.isclose(X[1], 0.0) & (X[0] >= tip - 1.0e-10), tag=1)
-model.fix(u, on=ligament, component=1)
+# The slit lips are traction free. Prevent normal motion on the intact
+# ligament and at the top. A single top-right pin removes rigid x drift.
+model.fix(u, on=ligament, component="y")
 top = mesh.face(domain, axis="y", value=H, tag=2)
-x, y = ufl.SpatialCoordinate(domain)
+model.fix(u, on=top, component="y")
+model.pin(u, at=(W, H), components="x")
 mat = constitutive.thermoelastic(
     young=E,
     poisson=nu,
@@ -54,8 +59,6 @@ mat = constitutive.thermoelastic(
     conductivity=1.0,
 )
 model.material(mat)
-model.fix(u, on=top, component=1)
-model.fix(u, location=lambda X: np.isclose(X[0], W) & np.isclose(X[1], H), component=0)
 T = fields.temperature(domain, degree=1)
 T.value.interpolate(lambda X: stress_free_K + rise_K * (X[0] - a) / a)
 model.eigenstrain(eigenstrains.thermal(T))
@@ -77,21 +80,30 @@ paths = fracture.dolfinx_j_integral_paths(
     integration_radii=radii,
     symmetry_factor=2.0,
     strain_energy_density=energy,
-    source_density=trace3 * alpha * (rise_K / a),
+    source_density=trace3 * alpha * gradient,
 )
 rings = fracture.j_integral_summary(paths)
 J = np.asarray(rings["J"])
 if np.any(J <= 0):
     raise ValueError("Expected positive energy release.")
+Eprime, unit, eunit = E / (1 - nu**2), "daN/mm^1.5", "daN"
 K = np.sqrt(Eprime * J)
 # Contour radii and front position in mm; J terms in daN/mm. Energy is per unit depth.
 result.add_table("rings", run.artifact("rings.csv"),
                  np.c_[rings["integration_radii"], rings["bulk"], rings["correction"], J, K],
                  columns="R,bulk,thermal,J,K")
 result.add_quantity("K1", K.mean(), unit=unit)
+# The archive identifies the K1 family. Each claim checks its own CSV row, not the mean.
+result.metadata["K1_contours"] = {
+    f"ring{i}": {"radius_mm": float(radius), "actual": float(value), "unit": unit}
+    for i, (radius, value) in enumerate(zip(rings["integration_radii"], K, strict=True))
+}
 result.add_quantity("half_energy", float(results.integral(energy, measure=dx)), unit=eunit)
 result.add_quantity("front_radius", tip)
 if da == 0.0:
+    # Keep the 100 K target independent of the applied thermal gradient.
+    ref = 0.514 * E * alpha * 100.0 * np.sqrt(np.pi * a) / (1 - nu)
+    tol, reference = 0.05, "rupt2: shape factor F=0.514"
     # K1 is the mean; the nominal comparison must pass on every ring.
     result.add_verification(
         verification.report(
