@@ -38,7 +38,7 @@ norton_tra1|S t 3 v c|恒定拉力下的轴向蠕变|方形截面杆承受 500 k
 ohno2|S E a|环形载荷下圆筒的径向变形|同一圆筒分别采用壳单元和实体单元建模。|逐步施加环形载荷，比较端部径向位移。|最终径向位移|仅比较弹性阶段。|Compare the radial end motion of the shell and solid models.
 orth6|S E 2|单层复合材料板的偏轴拉伸|方板一边固定，拉力方向与材料主轴成 30°。|按正交各向异性材料计算板的变形，核对最大相对误差。|最大相对误差|动画仅改变变形倍率。|Solve for the off-axis response and check the maximum relative error.
 plas1|S P 2|薄板塑性弯曲时的截面应力|薄板逐渐弯曲，截面各处先后屈服。|沿厚度划分八个单元，根据截面应力计算单位宽度弯矩。|第 2 步单位宽度弯矩|动画扫描最终截面。|Integrate the stress profile through the thickness.
-plas10|S P 3|黏土在等向压缩下的屈服|从三个方向等量压缩黏土试样。|采用修正剑桥模型计算屈服前后的正应力。|第 200 步正应力|图中压缩为正，变形放大。|Track normal stress using Modified Cam-Clay.
+plas10|S P 3|黏土在等向压缩下的屈服|从三个方向等量压缩黏土试样。|用修正剑桥模型计算 20 个增量。图中的 200 是最终加载参数。|加载参数为 200 时的正应力|图中压缩为正，输出正应力以压缩为负。|Use Modified Cam-Clay over 20 increments. The figure labels the final load parameter as 200.
 plas11|S P|组合截面的弯矩分配|芯材、两块板和四根纤维按相同曲率弯曲。|分别计算各部分承担的弯矩，再求截面总弯矩。|最终弯矩|仅展示保存的加载点。|Sum moment contributions at the prescribed curvature.
 plas12|SHX P H a|轴向受限管道升温时的热应力|管道受热后不能沿轴向自由伸长，管壁产生压应力。|分八步升温，计算应力与应变曲线下的面积。|应力对应变的积分|管壁为示意。|Integrate the stress–strain curve over eight heating steps.
 plas13|S P 3|柱底塑性铰对柱弯曲的影响|柱顶受到水平力，柱底逐渐发生塑性转动。|计算柱底转角和弯矩，确定最大弯矩。|最大弯矩|塑性铰转动为示意。|Track hinge rotation and peak bending moment.
@@ -66,9 +66,9 @@ testICQ4|S E 2|近似不可压缩材料的平面应变分析|材料泊松比为 
 ther-perm|H H 2|导热系数随温度变化时的平壁传热|热量穿过厚 5 毫米的墙体，导热系数随温度改变。|计算稳态温度分布，求高温侧壁温。|高温侧壁温|曲线表示空间分布。|Solve for the steady hot-side temperature.
 ther1bis|H H 2|局部内热源作用下的墙体温度|墙高 6 米，上部 2 米持续发热，底面保持 10 °C。|求稳态温度分布，用解析解核对顶部温度。|顶部温度|曲线表示空间分布。|Compare the top temperature with the analytical solution.
 ther2|H H|三种加热方式下的圆筒传热|分别施加三种热载荷，求圆筒内外壁之间的温度分布。|独立计算三个稳态工况，核对表面热流作用下的外壁温度。|第一种工况的外壁温度|各图的内外半径分别标定。|Solve three steady cases and check the surface-flux case.
-ther7or|H H 3|正交各向异性斜板的对流换热|斜板沿不同方向的导热能力不同，表面与周围环境换热。|沿上表面计算温度分布，找出最大温度误差。|最大温度误差指标|比较误差指标，曲线表示空间分布。|Sample the upper surface to determine peak temperature error.
+ther7or|H H 3|正交各向异性斜板的传热|在斜板上分别施加对流、面热流和体热源。|用实体和热壳计算上表面温度。节点定义的体热源产生最大偏差。|最大温度误差指标|曲线表示空间分布，非时间历程。|Compare solid and thermal shell models. The nodal source gives the largest temperature discrepancy.
 thme1|SHX H E t 2|薄板加热过程中的温度与热变形|薄板一端受热，观察距冷端 80 毫米处的温度和位移。|逐步计算温度场，再求每个时刻的准静态变形。|150 秒时的测点温度|各点为保存的计算结果。|Drive a quasi-static elastic solve with each temperature field.
-thpl1|SHX H P a|两端固定时的热膨胀与轴向压应力|温度升至 500 °C，两端固定使构件只能向外膨胀。|计算边缘的径向位移和轴向压应力。|轴向应力|只显示最终状态，侧视图沿轴向缩短。|Evaluate radial expansion and axial stress at the final temperature.
+thpl1|SHX H P a|圆柱受热时的轴向约束|圆柱温度从 0 °C 升至 500 °C。两端限制轴向位移，允许径向膨胀。|计算外缘径向位移和轴向压应力。|轴向应力|只显示最终状态，侧视图沿轴向缩短。|Restrain only axial displacement at each end. Measure rim expansion and axial stress.
 vibr10|S D|转子不平衡引起的轴心轨迹|旋转的不平衡载荷使转子沿两个互相垂直的方向振动。|合成相位相差四分之一周期的两项响应，绘出 P1 点轨迹。|P1 点竖向响应的实部|轨迹表示位移，不是轴的外径。|Combine the two transverse responses in quadrature.
 vibr2|S D m a|空心球的径向振动|空心球不受外压，求其径向振动的固有频率。|采用轴对称模型计算前五阶振型。|一阶固有频率|各阶振型分别缩放。|Extract five modes from the constrained sector.
 vibr6|SLX D b 3|轴向流动引起的杆件失稳|流速逐渐增大，杆件的最低振动频率逐渐降至零。|逐步提高流速，求杆件开始失稳的临界流速。|临界流速|图示流速范围为 0 至 40 米每秒，杆件为示意。|Locate the speed where the lowest frequency vanishes.

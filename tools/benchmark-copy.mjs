@@ -29,8 +29,8 @@ export const copy = {
   en:['Truss Deflection Under Local Heating and Load','Find the deflection at P1 with the left nodes fixed, an upward force at P1 and heating in member L3.','Solve for the combined effect of thermal expansion and loading on vertical motion at P1.','Vertical motion at P1']
  },
  Contact3Djeu: {
-  zh:['立方体与刚性平面的无摩擦接触','立方体与刚性平面之间留有间隙。将立方体向下压，求压紧时的接触力。','逐步下压，直到立方体接触平面。继续压缩，用罚法计算接触力。','最终接触力'],
-  en:['Frictionless Contact Between a Cube and a Rigid Plane','Find the reaction as a cube closes an initial gap and presses against a rigid plane.','Use penalty contact after the gap closes and measure the final reaction. Only the cube deforms.','Final reaction']
+  zh:['立方体与刚性平面的无摩擦接触','立方体与刚性平面之间留有间隙。将立方体向下压，求压紧时的接触力。','在一个增量内施加全部位移，用罚法计算闭合后的反力。','最终接触力'],
+  en:['Frictionless Contact Between a Cube and a Rigid Plane','Find the reaction as a cube closes an initial gap and presses against a rigid plane.','Apply the full displacement in one increment. Use penalty contact to measure the final reaction. Only the cube deforms.','Final reaction']
  },
  dyna_nl3_cea: {
   zh:['随动压力下悬臂梁的振动','梁端受到的压力始终垂直于端面。解除梁端约束后，求梁端竖向位移的最大绝对值。','用等效受压面模拟梁端。随梁端转动更新压力方向和受压面积，计算竖向位移随时间的变化。','梁端竖向位移的最大绝对值'],

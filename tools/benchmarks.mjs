@@ -91,6 +91,8 @@ for(const zh of [false,true]){
    '解压后，在包含 agentfem.toml 的目录中运行以下命令，结果保存在 outputs/。',
    'Extract the ZIP and run these commands beside agentfem.toml. Results are saved in outputs/.','',
    '    agentfem --version','    agentfem run --name baseline --require-verified','',
+   '改参后请分别检查结果文件和物理判据。退出码 3 表示未通过要求的验证，请按运行号查看具体原因。',
+   'After an edit, check file integrity and the physical criteria separately. Exit 3 means required verification did not pass. Inspect that run by ID.','',
    '## 对照 / Comparison','',
    qty+' / '+c.quantity,'',
    '- AgentFEM: '+c.measured+' '+c.unit,
