@@ -39,7 +39,7 @@
     "animation": "assets/plas8/plas8.gif",
     "code": "assets/plas8/case.py",
     "manifest": "assets/plas8/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "0a760ad1e68e9697e2609c3371a8a3faffddd79647c6f21665cc5c39f5f940e1",
     "manifest_sha256": "e7b9b13cd352052d1bdbb428472b16544aeba15929be631f89e2438f02a0009f",
     "zh": [
@@ -145,7 +145,7 @@
       "16 × 8 MITC4 shells",
       "16 × 8 个 MITC4 壳单元"
     ],
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "2a7bd8e99eb812b238727dc0ed1a97f2402bc721ab72102d4cb788727643080e",
     "manifest_sha256": "859b81f0821564a2530447bacdef8a865c14606cb5257e23a245d695bd278fdc"
   },
@@ -187,7 +187,7 @@
       "50 Timoshenko beam elements",
       "50 个铁木辛柯梁单元"
     ],
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "494e3ff282ff6147ad6a408cb4d4d2dc43ce55b49702fe326f74cf1ff54404aa",
     "manifest_sha256": "22751c10499d057a5e146aa169f170c0ea0a5a2a8409b500c075d1fa502af142"
   },
@@ -342,7 +342,7 @@
       "7 × 7 × 7 bricks",
       "7 × 7 × 7 个六面体单元"
     ],
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "643ae93602e5cfe1d29f589c49cbe5682b7d5ffcb3a3702ec44d6b61f142d2f4",
     "manifest_sha256": "ab8ed4b717ba4f7794a12e2f2c1262d86549ab329463c7314588f90e0217ba46"
   },
@@ -477,7 +477,7 @@
     "animation": "assets/beton/beton.gif",
     "code": "assets/beton/case.py",
     "manifest": "assets/beton/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "fc803fa0845cc58e26c4ae36e6fa9d6f2437fe26f607fed849335ccb75570edb",
     "manifest_sha256": "2661b6b2db0b97d9519039c0c669148c6439d6834fbb7dac6f30266735b9b07e"
   },
@@ -521,7 +521,7 @@
     "animation": "assets/comp1/comp1.gif",
     "code": "assets/comp1/case.py",
     "manifest": "assets/comp1/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "e6b2c3e56efb8660d5ffc60855b8effd948b7a50af2885cdbc924771b40624cd",
     "manifest_sha256": "208ab23282f75de12f6540fcd927165f4a5dcdb3920ea02a9221c9a85561c06b"
   },
@@ -565,7 +565,7 @@
     "animation": "assets/comp2/comp2.gif",
     "code": "assets/comp2/case.py",
     "manifest": "assets/comp2/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "3014270ef7add42a7c1d269d649bfd5cb92c6ea4c6a31911d9125d1ea1f4d09b",
     "manifest_sha256": "643cf0f603433e0917768daaba6a8f3ad9e4b7ba48934a9183d63e0930e530ed"
   },
@@ -599,7 +599,7 @@
     "animation": "assets/cube/cube.gif",
     "code": "assets/cube/case.py",
     "manifest": "assets/cube/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "47b9ea059bd31767dcb0a483f7424a872e14a56c340bf28737adb22d7c6325da",
     "manifest_sha256": "0647be7968262474daecb4ee45c9970d0b133f2d2d8358bb10bfedfce5e4d459"
   },
@@ -711,7 +711,7 @@
     "animation": "assets/dy_devo3/dy_devo3.gif",
     "code": "assets/dy_devo3/case.py",
     "manifest": "assets/dy_devo3/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "29ef5e7c2bc20f46cee19a2bc93ade81710d03d60be0b79e032d9be236a0be27",
     "manifest_sha256": "b4eb079e3a9a70416c3413cacfdabccb979afbeda73b546024a9736dc1650757"
   },
@@ -764,7 +764,7 @@
     "animation": "assets/dy_devo5/dy_devo5.gif",
     "code": "assets/dy_devo5/case.py",
     "manifest": "assets/dy_devo5/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "ccfb4ebf58fac4b6f913ead970ab728395119a5614267798e09c325377ec5e9b",
     "manifest_sha256": "66033e89b66251c01b5e9d3ec0a9d1badbdf6e3b8476d15f59af510d1adf91fe"
   },
@@ -808,7 +808,7 @@
     "animation": "assets/dy_devo6/dy_devo6.gif",
     "code": "assets/dy_devo6/case.py",
     "manifest": "assets/dy_devo6/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "ba52da5c4c557ea4b3093fff555a33912da18c857074ed4e4737e907855bcfff",
     "manifest_sha256": "3d6fd711390db76768544ec363878cdeb35102c118752e22b93f5530af31fa21"
   },
@@ -920,7 +920,7 @@
     "animation": "assets/dyna12/dyna12.gif",
     "code": "assets/dyna12/case.py",
     "manifest": "assets/dyna12/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "daf3a50f7e13670eafa5a96a5c124d65aca1ef972b086c471ae5f2276f13c1ad",
     "manifest_sha256": "fba682d0764e8109201d69c157a379b4f4b916f7b879c3bf9f70812951f3a421"
   },
@@ -982,7 +982,7 @@
     "animation": "assets/dyna5/dyna5.gif",
     "code": "assets/dyna5/case.py",
     "manifest": "assets/dyna5/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "b55fbd2c3036ed14299140d9aeef2c7395cbf37891c05e6f29ed85f5a3d4c83f",
     "manifest_sha256": "f4fd3bdfdbbae1fad7f5df1f4176230153967a69288d62c4d2ffa4f71980fcd8"
   },
@@ -1089,7 +1089,7 @@
     "animation": "assets/dyna6/dyna6.gif",
     "code": "assets/dyna6/case.py",
     "manifest": "assets/dyna6/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "3592c3b428b3b477f3de6c2f1144f5ead3d2437b787ec77985ba02c1fa8e1910",
     "manifest_sha256": "1dc926b4cc0da154d61b315ad5e861a0f953823d2d2e6dca782d8629b1a1214a"
   },
@@ -1142,7 +1142,7 @@
     "animation": "assets/dyna_nl1/dyna_nl1.gif",
     "code": "assets/dyna_nl1/case.py",
     "manifest": "assets/dyna_nl1/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "1e79d914ce41b8bbb2ff60c2938036d307d302ba7d67d64995a9237089b03537",
     "manifest_sha256": "52c72d24c91dcc8604285e17b3f1bb86934ab40428a156b131d25a56ca48b74c"
   },
@@ -1186,7 +1186,7 @@
     "animation": "assets/elas1/elas1.gif",
     "code": "assets/elas1/case.py",
     "manifest": "assets/elas1/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "7bdc4985746418794c45cde9197d551b3448e38db8413a0a8d527c88b5c16209",
     "manifest_sha256": "d73d7fd7cbb5945f39327463371214ba4c024640ccf6cbcfc30767649974144f"
   },
@@ -1239,7 +1239,7 @@
     "animation": "assets/elas11/elas11.gif",
     "code": "assets/elas11/case.py",
     "manifest": "assets/elas11/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "d5c89ecd241c4bb356923ae7ac68d50d11fc109b5761b23d09b0af7d29f6a61d",
     "manifest_sha256": "9177f0557507b8c9d8fb9440af3f5fb6c6a27939825e8dafba7a115731d53a5e"
   },
@@ -1310,7 +1310,7 @@
     "animation": "assets/elas13/elas13.gif",
     "code": "assets/elas13/case.py",
     "manifest": "assets/elas13/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "d531981d710f8868e7bc60f00c4a7cced30a5570b42789a60c7679cdc2229a53",
     "manifest_sha256": "addb1e6fd58e0f95574d6825fb1c04b91700eafbd113b1bf3db475c6354c45ee"
   },
@@ -1363,7 +1363,7 @@
     "animation": "assets/elas2/elas2.gif",
     "code": "assets/elas2/case.py",
     "manifest": "assets/elas2/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "23941cea5b1b183cfbc5160249d3d5c74f36a37d5778e83c97139c1973aac726",
     "manifest_sha256": "f95432c44a3155f83a0c76f0196eba57db6ebac169e9db21d8dc95b83a4e5105"
   },
@@ -1443,7 +1443,7 @@
     "animation": "assets/elas20/elas20.gif",
     "code": "assets/elas20/case.py",
     "manifest": "assets/elas20/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "4665d2b04f97b88148112342af5ff9df08910fd4c3c69a8ed114b5b6f35da388",
     "manifest_sha256": "fa460ced152cbe582306b446de134e1e6558ff85c21ed3d13aeef689bcfc86fb"
   },
@@ -1487,7 +1487,7 @@
     "animation": "assets/elas3/elas3.gif",
     "code": "assets/elas3/case.py",
     "manifest": "assets/elas3/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "97bebfd71562a3483c169d7d841943f72ebabb24849b2a71efd61c2ff1092076",
     "manifest_sha256": "3e2ac1168b15d98cee683f3ae180d4de0403d467e741df469d422e0453817f94"
   },
@@ -1540,7 +1540,7 @@
     "animation": "assets/elas4/elas4.gif",
     "code": "assets/elas4/case.py",
     "manifest": "assets/elas4/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "38a61e0730db38f5ba27decaa74a8a116b8ae3f0578af01b7628411c878920c4",
     "manifest_sha256": "c6a7054362343af72c82ea60b6db01c0d6c8e172752a485fe3a5adf37e4d2162"
   },
@@ -1584,7 +1584,7 @@
     "animation": "assets/elas7/elas7.gif",
     "code": "assets/elas7/case.py",
     "manifest": "assets/elas7/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "56272d55872a16c9afd041d566722d9a606747753fa5c3ced763877a682b9521",
     "manifest_sha256": "bd5915e257b16b5719590b79748e6f9a6cdab0233bf54d96120ec023f0c52ff7"
   },
@@ -1637,7 +1637,7 @@
     "animation": "assets/elas8/elas8.gif",
     "code": "assets/elas8/case.py",
     "manifest": "assets/elas8/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "8bf21e741529beab6a6dbe020ef3bb42b5fa0a159403481f3920b964802eb1d3",
     "manifest_sha256": "4198828b8b2b8dc027c18c19249c4867b40231ec26b804d50f19142c010f1f9e"
   },
@@ -1708,7 +1708,7 @@
     "animation": "assets/endoaxi1/endoaxi1.gif",
     "code": "assets/endoaxi1/case.py",
     "manifest": "assets/endoaxi1/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "de599ea683facec0e4a7cd49361f03a8bd592a6a5b38d394aec8fea4e084dd79",
     "manifest_sha256": "a91584b7991d7ce5536cdbce9ca2643bd7c8a88d31ef4d13612c795c747bf82f"
   },
@@ -1770,7 +1770,7 @@
     "animation": "assets/endoaxi2/endoaxi2.gif",
     "code": "assets/endoaxi2/case.py",
     "manifest": "assets/endoaxi2/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "054800ca0ed5b7238993bed829c593ac10f5c3ef94dc47c18a391e39557216c1",
     "manifest_sha256": "fe11ba62e7b5a5b5321524e03de1fc51d6433a372b357cb48d6f7d3dd9b666b7"
   },
@@ -1832,7 +1832,7 @@
     "animation": "assets/endoaxi3/endoaxi3.gif",
     "code": "assets/endoaxi3/case.py",
     "manifest": "assets/endoaxi3/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "ca18ef82f780252f8406e119601aa101410435da79cbf74337a969635a18647b",
     "manifest_sha256": "10f955148819334ed900ccfcc455ee46c772d1d892d76867ddc6a546c54ef4f3"
   },
@@ -1903,7 +1903,7 @@
     "animation": "assets/endocp1/endocp1.gif",
     "code": "assets/endocp1/case.py",
     "manifest": "assets/endocp1/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "d02465bb53554d04d4ff7499fee73821a7e79d02e8d100704c174845e3546698",
     "manifest_sha256": "c2807f3f1ab764d32f3d58bc6b1540aca5250d2bac65e96d3e9459bbd8e15aca"
   },
@@ -1947,7 +1947,7 @@
     "animation": "assets/flam1/flam1.gif",
     "code": "assets/flam1/case.py",
     "manifest": "assets/flam1/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "6a7e00a5e557b8bfacb932fbacce50123f13f307c3392583a238b61cb8e1fd4b",
     "manifest_sha256": "0dc7edecaa59c0662f6bfa3d63d68f506d40d8efde27f23f7a2e65ba205eaf1a"
   },
@@ -2000,7 +2000,7 @@
     "animation": "assets/four1/four1.gif",
     "code": "assets/four1/case.py",
     "manifest": "assets/four1/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "a20a1afeeb9e62ef21511a74c2db4a4e1560ea03448d69fe639ccf69187a84bd",
     "manifest_sha256": "9d7f4348aad7fd59485d3ab8618433da869bc6f7847365c21f66324e2aebfe93"
   },
@@ -2053,7 +2053,7 @@
     "animation": "assets/fsi4/fsi4.gif",
     "code": "assets/fsi4/case.py",
     "manifest": "assets/fsi4/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "2585f9ee01a5d6c21a2ced27e1a2d3d02a6e3ddea054fb84c2117a4d58544019",
     "manifest_sha256": "aa0e7289e296dc2c64b9e313c467534cb21fd9dfb93908492c234d38cff2fa81"
   },
@@ -2138,7 +2138,7 @@
     "animation": "assets/joi22/joi22.gif",
     "code": "assets/joi22/case.py",
     "manifest": "assets/joi22/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "be37ec3413370797edde8a596f9cec9f11a1360aaec2b40a424c48548e6c92e4",
     "manifest_sha256": "a69cea6f52891df43274e4e8975c1ad2b574723ad93864564caed38f6e27480b"
   },
@@ -2241,7 +2241,7 @@
     "animation": "assets/joi44/joi44.gif",
     "code": "assets/joi44/case.py",
     "manifest": "assets/joi44/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "172c80e9cc07108d242c948f89ed5e842922c8f127fd86f46d5db82501d7b50d",
     "manifest_sha256": "a6637df231ea5e54816caddbb81a4d7ccb9928ea62930037453cfd25709d549d"
   },
@@ -2294,7 +2294,7 @@
     "animation": "assets/joi45/joi45.gif",
     "code": "assets/joi45/case.py",
     "manifest": "assets/joi45/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "4c4412f77f1cc81783d7f3a78a767b56fbdd35d568e2ad10a126be1ff3dff569",
     "manifest_sha256": "b26cb8ca3a8f799a966e65628f2694c1ab55dcbe0d0b60142e68f4fc4b9f461e"
   },
@@ -2347,7 +2347,7 @@
     "animation": "assets/norton_cis1/norton_cis1.gif",
     "code": "assets/norton_cis1/case.py",
     "manifest": "assets/norton_cis1/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "00a86f7a82a3cefe960baf2a756e8b73c9d4d4128a6bc351b8b924796b370058",
     "manifest_sha256": "edf42946320ecebedddf802ef651463bd513a0cd3764d045e7b9c10f02e4a70e"
   },
@@ -2381,7 +2381,7 @@
     "animation": "assets/norton_tra1/norton_tra1.gif",
     "code": "assets/norton_tra1/case.py",
     "manifest": "assets/norton_tra1/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "c80ed6b3f7218adf0e5d2d52ce3cdee96b6e59ecae671dd12f1c57341c49d71d",
     "manifest_sha256": "9a4c0a79de1301a85eabc8c9421768ed76d7c3869d68a11dea1a817f20cbcbb2"
   },
@@ -2425,7 +2425,7 @@
     "animation": "assets/ohno2/ohno2.gif",
     "code": "assets/ohno2/case.py",
     "manifest": "assets/ohno2/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "abe6aba5c7fd54935859e45f9b43298caeb078b392457d5573b0ddc886429518",
     "manifest_sha256": "4070e966674ff7f1ca74c67b8a754f5b2c7bb51fda9e4de9400b177dae0dff2c"
   },
@@ -2459,7 +2459,7 @@
     "animation": "assets/orth6/orth6.gif",
     "code": "assets/orth6/case.py",
     "manifest": "assets/orth6/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "c0c4efaa04729af97cf9559b5f4e038de288c0a89900d3e2f2b1c174ed2c1f2b",
     "manifest_sha256": "a6d1cf2bf5d642d7d6a0c5c1734e542f89cbe523fd097bdf5f3b344a1e8017eb"
   },
@@ -2512,7 +2512,7 @@
     "animation": "assets/plas1/plas1.gif",
     "code": "assets/plas1/case.py",
     "manifest": "assets/plas1/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "7a8cc9afdde656594e980a97e38a3f2fcda44138506dd24394a7de5e3d1292a3",
     "manifest_sha256": "12beb9eb779b22f56f626e293942f8b643b0551f3fcb6bb1fdef7d4f1ecc6666"
   },
@@ -2565,7 +2565,7 @@
     "animation": "assets/plas10/plas10.gif",
     "code": "assets/plas10/case.py",
     "manifest": "assets/plas10/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "b2e4aaaccf652cb9712d226658dcdcf60426940a2433d5e4b645569917a36067",
     "manifest_sha256": "9d1d7a32dc31ef580991c9304dc1318d936cf6214201330fafc7291a4c78b66c"
   },
@@ -2609,7 +2609,7 @@
     "animation": "assets/plas11/plas11.gif",
     "code": "assets/plas11/case.py",
     "manifest": "assets/plas11/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "cd16d0fd33fd329290c49f154463eb3eb64bfcc2a4abaaf55eede917f2923844",
     "manifest_sha256": "d7d159a6c3d60f5ceb063323f23f39135dd8f123ab3af881dfbd952172cb2e5e"
   },
@@ -2653,7 +2653,7 @@
     "animation": "assets/plas12/plas12.gif",
     "code": "assets/plas12/case.py",
     "manifest": "assets/plas12/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "01cac0e087792dde536be46efb21ec05474b8cd7312e301f244b92eb0f0359da",
     "manifest_sha256": "f2a4f10728568a27d51512155bb8c74e0f571bd66b2da04004789865b6761f04"
   },
@@ -2697,7 +2697,7 @@
     "animation": "assets/plas13/plas13.gif",
     "code": "assets/plas13/case.py",
     "manifest": "assets/plas13/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "3932239fbc646066033a33d44549726414fecfb87e65e742578ae79f33ebdedd",
     "manifest_sha256": "0011d9bbda725c7c7843ac3ef8cd96c9f5de81cac2a7cbedd7baec3ce63da634"
   },
@@ -2750,7 +2750,7 @@
     "animation": "assets/plas2/plas2.gif",
     "code": "assets/plas2/case.py",
     "manifest": "assets/plas2/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "b369843b7deedfccb78608def0847b9b00bc43041955097d4c0e6e52bc20ceb1",
     "manifest_sha256": "516a97510573623f299f03e8a74bc88f9ffc1cb75126c4c57689464af8780cd7"
   },
@@ -2893,7 +2893,7 @@
     "animation": "assets/plas4/plas4.gif",
     "code": "assets/plas4/case.py",
     "manifest": "assets/plas4/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "3106dd57d0fbd7e9f10393212795489267e61fed7a0f0e06f1aafcd233c7b759",
     "manifest_sha256": "04d0f1e59aa11340796105489127de2b6c867d4335b9343c4fa4e0b337e11de4"
   },
@@ -2946,7 +2946,7 @@
     "animation": "assets/plas5/plas5.gif",
     "code": "assets/plas5/case.py",
     "manifest": "assets/plas5/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "c3ea376431f35d70d1b4cf6dee85d42c830c49494dab75a54fd090acf061abd9",
     "manifest_sha256": "358c9955f131c7a5a3f47f412d2f2c25e37906b454bb056823a128fdaf1542d0"
   },
@@ -3062,7 +3062,7 @@
     "animation": "assets/plas6/plas6.gif",
     "code": "assets/plas6/case.py",
     "manifest": "assets/plas6/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "956eb3d4374a78f9eb6a20f3c6e318b2d72aedec1d345b112144b0d6ce8b60f1",
     "manifest_sha256": "edb180ced81bc360f62c7486ca15898c35e437de9f79d02b35edf8c3aae03533"
   },
@@ -3178,7 +3178,7 @@
     "animation": "assets/plas7/plas7.gif",
     "code": "assets/plas7/case.py",
     "manifest": "assets/plas7/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "f3dd2eea377546a5caeafaf6d2ee4f741ccbeb3ee013bf989f15555034003584",
     "manifest_sha256": "e4a909ccebdd33105b4f535c91a89703db1c2d0fa704ca3f221e702952e841cf"
   },
@@ -3222,7 +3222,7 @@
     "animation": "assets/plas9/plas9.gif",
     "code": "assets/plas9/case.py",
     "manifest": "assets/plas9/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "a59307c988f3e669c878e768595c2cff591a69264dfc95fa85374c76edf4d36e",
     "manifest_sha256": "c5e7f4fb7c73121df8629407d46b80a8f2c5d1392cdd2ad59543024fc69da8fd"
   },
@@ -3275,7 +3275,7 @@
     "animation": "assets/pore1/pore1.gif",
     "code": "assets/pore1/case.py",
     "manifest": "assets/pore1/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "8f469bf2dc3a624613ad65d7e991e60b015286a1c2bccf3873e8d0fc8a1f310d",
     "manifest_sha256": "461ba986d4055be3da8272fdaa97d07845b2fd2787787f3425725a17afc730e6"
   },
@@ -3437,7 +3437,7 @@
     "animation": "assets/preston1/preston1.gif",
     "code": "assets/preston1/case.py",
     "manifest": "assets/preston1/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "f8adb510861eff8eac251aaab55ed1b1b30a77e53646bbf9e69b5f2e71647b9b",
     "manifest_sha256": "4bdd89e932b0526580759999009d8ebef267043e68b7062ae5da822b5efd7384"
   },
@@ -3481,7 +3481,7 @@
     "animation": "assets/rupt1/rupt1.gif",
     "code": "assets/rupt1/case.py",
     "manifest": "assets/rupt1/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "c5efe90020590bb6af8448ffb120628965a6410ea73f81f3ba9d0bc75dc5a08c",
     "manifest_sha256": "95c8b538320d33da5845dbd255bf6b20a34430473e717b6f8588ee32b48e641e"
   },
@@ -3525,7 +3525,7 @@
     "animation": "assets/rupt2/rupt2.gif",
     "code": "assets/rupt2/case.py",
     "manifest": "assets/rupt2/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "4c963313ac28abac6e7f084d1d0a7947df04918eef00566a681f157a3e1d4dd3",
     "manifest_sha256": "892a384f813dc9de524f0f23b15b57753290c06180aa56a0a3b5d2e9a4eda62b"
   },
@@ -3569,7 +3569,7 @@
     "animation": "assets/rupt3/rupt3.gif",
     "code": "assets/rupt3/case.py",
     "manifest": "assets/rupt3/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "e73eaa3c970873806a08d0333211fed60e6ee59bfbb642f88c49f1eb810e2bb8",
     "manifest_sha256": "f2dc32587bbe89ddf1892ae10a14827cee35a26b7065790fff899225d188aa6a"
   },
@@ -3613,7 +3613,7 @@
     "animation": "assets/rupt5/rupt5.gif",
     "code": "assets/rupt5/case.py",
     "manifest": "assets/rupt5/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "662271d567185c1f257d4de3865b805090e62008a6b675b31c7a132903bbd0b5",
     "manifest_sha256": "7ea1c0b653d54906c942ea01d6bad40dcb84437a7705bd0404b18c85ca917e4e"
   },
@@ -3684,7 +3684,7 @@
     "animation": "assets/rupt6/rupt6.gif",
     "code": "assets/rupt6/case.py",
     "manifest": "assets/rupt6/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "f0d223e3475dc60817c1af85a0fa3aacc027b3da2a40b35250b663827d06e1f9",
     "manifest_sha256": "7857486c3e2ee8fb332eef6352e254b99604fced741f8d48ca4b97438191a750"
   },
@@ -3737,7 +3737,7 @@
     "animation": "assets/rupt7/rupt7.gif",
     "code": "assets/rupt7/case.py",
     "manifest": "assets/rupt7/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "f22f3daee13246201ad2e6d4eb247fb468ae11521c7ade2db1c7778ddb0fc249",
     "manifest_sha256": "1f20a1308e80f8aa84170448e541f3abf20f7c27405798a133dcf136ff6c7215"
   },
@@ -3781,7 +3781,7 @@
     "animation": "assets/rupt8/rupt8.gif",
     "code": "assets/rupt8/case.py",
     "manifest": "assets/rupt8/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "79088924413b2704b182ca9d436bf08cdd5dbb656e0064befab94574f25a6746",
     "manifest_sha256": "bf6910017b558e8d3e9922b226bcb665eb850b0dca10ee67291019b198133c35"
   },
@@ -3870,7 +3870,7 @@
     "animation": "assets/stru2/stru2.gif",
     "code": "assets/stru2/case.py",
     "manifest": "assets/stru2/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "049421851ffbb725c949c4fc82f1a7e81f1e12d1471f582410426dbe1bc03230",
     "manifest_sha256": "b35f2c048915cb4831bde3d6d0c81ef89ec53e2c01efaa03aa8cb03b762ee9d7"
   },
@@ -3932,7 +3932,7 @@
     "animation": "assets/stru4/stru4.gif",
     "code": "assets/stru4/case.py",
     "manifest": "assets/stru4/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "13583db05d3458e8b57bd12d230a693042691b149d8d3d42b191c435dea426ef",
     "manifest_sha256": "2a5381785dab5cc45565800135b1ef39ceefd4fb299b0fd2ddcfdb00f6701aea"
   },
@@ -3985,7 +3985,7 @@
     "animation": "assets/testICQ4/testICQ4.gif",
     "code": "assets/testICQ4/case.py",
     "manifest": "assets/testICQ4/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "9fe9a2691a32aabb87e56315d3dcd2c7823ee57efacf1907b86adbde9a1f1996",
     "manifest_sha256": "385828a34138162c9786e22fcea150202c83d137e4f44d6432100f1bb5862579"
   },
@@ -4038,7 +4038,7 @@
     "animation": "assets/ther-perm/ther-perm.gif",
     "code": "assets/ther-perm/case.py",
     "manifest": "assets/ther-perm/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "b57b2daa2b05e1314b81101574f4b71205b3022221fdb9011e7ae193e86b7dd7",
     "manifest_sha256": "b8328c174d92577039a3930afd26732a1e7a81eb434bd02542a491393b2ab66c"
   },
@@ -4072,7 +4072,7 @@
     "animation": "assets/ther1bis/ther1bis.gif",
     "code": "assets/ther1bis/case.py",
     "manifest": "assets/ther1bis/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "97c118505d44639a2047d10341a2bff9f1c70df5d37dbf6721aae697402a9f07",
     "manifest_sha256": "914dc347e8dff812b0a2483644f90276de21ecc92de8c82e6ac1f1fd2e35bbf3"
   },
@@ -4175,7 +4175,7 @@
     "animation": "assets/ther7or/ther7or.gif",
     "code": "assets/ther7or/case.py",
     "manifest": "assets/ther7or/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "4d79715f8f1b45191343a09dbfa6c81222384543c392d27d2e342e29bd8166a0",
     "manifest_sha256": "9167163d2aeff92f60d0b178a3be6b06fbf85fc8e826e5c279c36ff071aef333"
   },
@@ -4264,7 +4264,7 @@
     "animation": "assets/thme1/thme1.gif",
     "code": "assets/thme1/case.py",
     "manifest": "assets/thme1/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "3fab4793033cc9912254ad575c124009d3438b30140241d304c27cfb5125eb4b",
     "manifest_sha256": "5f09b26fafae7a8026284401bb5d5e297b52031962eaaabac8a22b5e43be8c0f"
   },
@@ -4317,7 +4317,7 @@
     "animation": "assets/thpl1/thpl1.gif",
     "code": "assets/thpl1/case.py",
     "manifest": "assets/thpl1/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "6ef2cd51f6e9c87e7af482f243ee16d59d10f0a5e028c1c47390a93cc86791c9",
     "manifest_sha256": "d595d493ff3ab9f601ecccaa622d0894b8167d57ce7c255fe4e1e634896eae3f"
   },
@@ -4370,7 +4370,7 @@
     "animation": "assets/vibr10/vibr10.gif",
     "code": "assets/vibr10/case.py",
     "manifest": "assets/vibr10/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "0c68f85709cb5df8dd436c0f3e134f5265996260a9c03145ffa0bf819d53d7e8",
     "manifest_sha256": "adda20091468669c03ab9cd5f72803365cffb6102b82001a6cce7c3358852875"
   },
@@ -4450,7 +4450,7 @@
     "animation": "assets/vibr2/vibr2.gif",
     "code": "assets/vibr2/case.py",
     "manifest": "assets/vibr2/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "7706bcf10382908581c3c58d898fd77e8b471a70a78cd821ba312922a5581e30",
     "manifest_sha256": "5d21c093832e910e1729cb1f59ec713a8931dc004265f05dbdb03418c7da6001"
   },
@@ -4494,7 +4494,7 @@
     "animation": "assets/vibr6/vibr6.gif",
     "code": "assets/vibr6/case.py",
     "manifest": "assets/vibr6/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "8d0f8036c012ca855e3892926df1a85ec4ee4ecf62832ba753b3f17e599bebb2",
     "manifest_sha256": "5018ec051333880a953913b18cff1454fd1d63d23615663f549baea5077cb1a5"
   },
@@ -4556,7 +4556,7 @@
     "animation": "assets/vsur1/vsur1.gif",
     "code": "assets/vsur1/case.py",
     "manifest": "assets/vsur1/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "766626c5219d0372b4d27f1564336941f6d91ef96fff6ff492001ead3bb1391e",
     "manifest_sha256": "1747a4b0f2ac0a63d0d27f17a666b91a03eca8e6b592e8246944ae2326c42428"
   },
@@ -4609,7 +4609,7 @@
     "animation": "assets/zeril1/zeril1.gif",
     "code": "assets/zeril1/case.py",
     "manifest": "assets/zeril1/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "ca20c0bd37e52b01892d8100503604bb15e3c7c4d08a9e408217c515501d6a64",
     "manifest_sha256": "3f9f730102182bc03e2b7fbbf2bf52a368b02a4cd89c39de5a0596c46f4d707b"
   },
@@ -5095,7 +5095,7 @@
     "animation": "assets/Contact2D/Contact2D.gif",
     "code": "assets/Contact2D/case.py",
     "manifest": "assets/Contact2D/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "858b4616bba4b1f3670e5a1857df0a26c61bdd7fb50a76c8864b6819d5fd12a4",
     "manifest_sha256": "ec410ce28943cf7e74104ab656d5e001c3b6458c4709de9d5224dc6ea1229c7f"
   },
@@ -5129,7 +5129,7 @@
     "animation": "assets/Contact2Djeu/Contact2Djeu.gif",
     "code": "assets/Contact2Djeu/case.py",
     "manifest": "assets/Contact2Djeu/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "8ac834f365d68754b61216cdb1c1bc6d4bbb0e08b582f1f788c166ff43b25e11",
     "manifest_sha256": "01301555e285d23a60fed8f612fef4c4dc9affd2b3129a76e2e6a1a9bb266acf"
   },
@@ -5163,7 +5163,7 @@
     "animation": "assets/Contact2Djeufaible/Contact2Djeufaible.gif",
     "code": "assets/Contact2Djeufaible/case.py",
     "manifest": "assets/Contact2Djeufaible/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "ff1b317fc0cb5ae792a639ff59e9641e09ddd0a1733d8a50b5bdb1a8accaa1e3",
     "manifest_sha256": "2c2df61b51049a351367e2b7aa659ccd9186ece24fb58f259ec790a9f3ac5ba9"
   },
@@ -5197,7 +5197,7 @@
     "animation": "assets/Contact3D/Contact3D.gif",
     "code": "assets/Contact3D/case.py",
     "manifest": "assets/Contact3D/agentfem.toml",
-    "source_verified_commit": "beaf4ede9a18dfb98d7859299f1281ff33429db5",
+    "source_verified_commit": "0df0db27d6e847306345c65a7856a7479b6f41ab",
     "code_sha256": "7b1fd6f35b9544831d96953ca3779d9188a149c37ef473c8a161639bd6757f2b",
     "manifest_sha256": "a6ef15aa4ad3109ab216784f9d29b5604cb4e0dd157fe560c9f0f30ae33bf08a"
   },
