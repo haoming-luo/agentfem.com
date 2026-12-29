@@ -12,23 +12,29 @@ E, nu, rho, c = 200.0e9, 0.3, 1000.0, 1435.0
 spring = 3.7458e7 / 2
 a, b = R1 + thickness / 2, R2 - thickness / 2
 
-# Fluid Q1. For p(r,z)*cos(theta), the angular gradient contributes p*v/r.
+# Closed ends (zero normal velocity). The Q1 pressure amplitude multiplies cos(theta).
 water = mesh.rectangle((a, 0.0), (b, H), (1, 1), cell_type="quadrilateral")
 pressure = fields.scalar_unknown(water, name="pressure")
 
-# Two massless Kirchhoff shells: UZ and end slopes fixed. Both lower stations
-# have a radial and tangential spring to ground and a spring between the walls.
-wet = dynamics.cylindrical_shell_modes(
+# No axial motion or wall inertia. The fluid acts on the wetted faces.
+fluid = dynamics.FourierAnnulus(
     pressure,
     density=rho,
     sound_speed=c,
     harmonic=1,
-    modes=2,
     inner=dynamics.CylindricalShell(radius=R1, thickness=thickness, young=E, poisson=nu),
     outer=dynamics.CylindricalShell(radius=R2, thickness=thickness, young=E, poisson=nu),
-    ground_stiffness=(spring, spring),
-    link_stiffness=spring,
 )
+# Restrain the slopes at both ends. At z=0 each wall is grounded and
+# linked to the other in both directions (N/m per harmonic coordinate).
+translations = ("radial", "tangential")
+for wall in ("inner", "outer"):
+    for end in ("bottom", "top"):
+        fluid.fix(wall, at=end, components="slope")
+    fluid.spring(wall, at="bottom", components=translations, stiffness=spring)
+fluid.spring("inner", to="outer", at="bottom", components=translations, stiffness=spring)
+
+wet = fluid.solve_modes(modes=2)
 modes = wet.pressure
 checks = []
 for i, (freq, ref) in enumerate(zip(modes.frequencies, [18.88, 55.278]), 1):
@@ -48,7 +54,9 @@ for i, (freq, ref) in enumerate(zip(modes.frequencies, [18.88, 55.278]), 1):
     profile = mode / np.max(np.abs(mode))
     field = fields.scalar_unknown(water, name=f"p{i}_normalized").value
     field.x.array[:] = profile
-    result.add_field(field.name, field, unit="1", description="Fourier pressure, max absolute value 1")
+    result.add_field(
+        field.name, field, unit="1", description="Fourier pressure, max absolute value 1"
+    )
     disp = wet.displacement[:, i - 1] / np.max(np.abs(mode))
     result.add_quantity(f"shell_mode_{i}", disp.tolist(), unit="m/Pa")
     result.add_quantity(f"fluid_residual_{i}", float(wet.residuals[i - 1]), unit="1")

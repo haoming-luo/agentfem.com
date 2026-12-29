@@ -98,6 +98,9 @@ for i, (station, ref) in enumerate(stations, 1):
     )
     # Independent rigid-body translation after the pulse; the elastic motion cancels.
     translation = impulse * (station - pulse_centroid) / (rho * A * length)
-    assert np.isclose(dynamics.at_station(t, centroid, station), translation, atol=1.0e-9, rtol=0)
+    if not (
+        np.isclose(dynamics.at_station(t, centroid, station), translation, atol=1.0e-9, rtol=0)
+    ):
+        raise ValueError("Rigid translation differs from the prescribed station.")
 result.add_verification(verification.report(*checks))
 run.publish(result)

@@ -1,4 +1,4 @@
-"""dyna_nl1: prestress, statically imposed deflection, then nonlinear free release."""
+"""Prestress the bar, impose a tip deflection and release. Check the return peak and period."""
 
 import numpy as np
 import ufl

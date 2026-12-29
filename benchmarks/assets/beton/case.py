@@ -18,11 +18,15 @@ from agentfem.constitutive import FixedPlaneTension
 run = project.current_run()
 E, nu, ft = 40000.0, 0.2, 4.0
 # BETON default: limiting crack strain = 3 ft/E (sources/beton.eso:289–293).
-law = FixedPlaneTension(young=E, poisson=nu, strength=ft, normal=(0., 0., 1.),
-                        failure_strain=3 * ft / E, stress_unit="MPa")
-domain = mesh.cuboid(
-    (0.0, 0.0, 0.0), (1.0, 1.0, 1.0), (1, 1, 1), cell_type="hexahedron"
+law = FixedPlaneTension(
+    young=E,
+    poisson=nu,
+    strength=ft,
+    normal=(0.0, 0.0, 1.0),
+    failure_strain=3 * ft / E,
+    stress_unit="MPa",
 )
+domain = mesh.cuboid((0.0, 0.0, 0.0), (1.0, 1.0, 1.0), (1, 1, 1), cell_type="hexahedron")
 model = models.create(
     mesh=domain,
     study=studies.static_solid(dimension=3, nonlinear=True),
@@ -33,9 +37,7 @@ model.material(law)
 for i, axis in enumerate("xyz"):
     model.fix(u, on=mesh.face(domain, axis=axis, value=0.0, tag=i + 1), component=i)
 # Original displacement is 1e-4 times the load parameter, sampled at 1 and 2.
-model.fix(
-    u, on=mesh.face(domain, axis="z", value=1.0, tag=4), component=2, value=2.0e-4
-)
+model.fix(u, on=mesh.face(domain, axis="z", value=1.0, tag=4), component=2, value=2.0e-4)
 step = model.step(
     target=u,
     duration=2.0,
@@ -51,12 +53,10 @@ step = model.step(
 result = step.solve_result(output=run.artifact("final.xdmf"), strict_output=True)
 # Extrapolate Szz to B3 using the trilinear basis on the eight Gauss points.
 nodes = results.extrapolate_element_nodes(result.fields["S"])
-at_corner = np.all(np.isclose(nodes.owned_coordinates, (1., 1., 1.)), axis=-1)
+at_corner = np.all(np.isclose(nodes.owned_coordinates, (1.0, 1.0, 1.0)), axis=-1)
 corner = float(nodes.owned_values[at_corner][0, 2, 2])
 result.add_quantity("szz_B3", corner, unit="MPa")
-result.add_quantity(
-    "szz_step1", float(result.histories["gp.S"].values[0, 2, 2]), unit="MPa"
-)
+result.add_quantity("szz_step1", float(result.histories["gp.S"].values[0, 2, 2]), unit="MPa")
 result.add_quantity(
     "crack_strain", float(result.histories["gp.OPENING_STRAIN"].values[-1]), unit="1"
 )

@@ -79,7 +79,8 @@ for i, (buckling, ref) in enumerate(((initial, 2.0e-5 / 3), (following, 5.0e-6))
     value = buckling.load_factors[0]
     vector = buckling.coefficients[:, 0]  # W = 1, V/W
     residual = buckling.residual_norms[0]
-    assert residual < 1.0e-10
+    if not (residual < 1.0e-10):
+        raise ValueError("Mode residual exceeds the limit.")
     key = f"lambda_{i}"
     result.add_quantity(key, float(value), unit="1")
     result.add_quantity(f"V_over_W_{i}", float(vector[1]), unit="1")

@@ -1,4 +1,4 @@
-"""Monotone pushover of a clamped column; SI. GLOBAL/FLXZ positive branch."""
+"""Monotone column pushover (SI). Check the base moment and hinge rotation on the positive branch."""
 
 import numpy as np
 import ufl

@@ -2,10 +2,20 @@
 
 import numpy as np
 import ufl
+from agentfem import (
+    dynamics,
+    fields,
+    mesh,
+    models,
+    operators,
+    project,
+    results,
+    studies,
+    verification,
+)
+from agentfem.results.output import attach_result_field_output
 from basix.ufl import element
 from mpi4py import MPI
-from agentfem import dynamics, fields, mesh, models, operators, project, results, studies, verification
-from agentfem.results.output import attach_result_field_output
 
 run = project.current_run()
 result = results.SimulationResult("vibr6")

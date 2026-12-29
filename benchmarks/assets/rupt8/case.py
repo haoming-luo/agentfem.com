@@ -51,10 +51,14 @@ d = mesh.from_arrays(cells=cells, coordinates=xyz, cell_type="triangle")
 # the 21 thin sampling plies also mark the thickness profile stations.
 skin = t * 1.0e-6
 gap = (t - 21 * skin) / 20
-lamina = constitutive.orthotropic_plane_stress_2d(ex=E, ey=E, nuxy=nu, gxy=E / (2 * (1 + nu)), density=1.0)
+lamina = constitutive.orthotropic_plane_stress_2d(
+    ex=E, ey=E, nuxy=nu, gxy=E / (2 * (1 + nu)), density=1.0
+)
 stack = materials.laminate(
     [
-        materials.ply(lamina, skin if j % 2 == 0 else gap, name=f"layer_{j + 1}", integration_points=3)
+        materials.ply(
+            lamina, skin if j % 2 == 0 else gap, name=f"layer_{j + 1}", integration_points=3
+        )
         for j in range(41)
     ]
 )
@@ -76,7 +80,9 @@ for name, trans, rot in [("symmetry", 1, 0), ("left", 0, 1), ("top", 2, 2)]:
 # Face stress times thickness gives a line load (5000 N/m at baseline).
 axial_stress = 5.0e6  # Pa
 model.traction((0.0, axial_stress * t, 0.0), on=edges["top"])
-result = model.step(target=u, K=K).solve_result(output=run.artifact("shell.xdmf"), strict_output=True)
+result = model.step(target=u, K=K).solve_result(
+    output=run.artifact("shell.xdmf"), strict_output=True
+)
 # At the right tip, double J for the lower lip only, not for the left tip;
 # the single acceptance observable is K from seven rings, in plane stress.
 crack = fracture.crack_set(fracture.segment("edge", start=(0.0, 0.0), end=(a, 0.0)))
@@ -103,7 +109,11 @@ result.add_verification(
 
 # Coordinates of the three original probe-cell centroids relative to the tip [m].
 # Keep their physical offsets tied to the fan spacing, independent of mesh IDs.
-offsets = {1: (0.00604443, 0.00031270), 117: (-0.01324183, 0.01236742), 118: (-0.01471959, 0.01056564)}
+offsets = {
+    1: (0.00604443, 0.00031270),
+    117: (-0.01324183, 0.01236742),
+    118: (-0.01471959, 0.01056564),
+}
 probes = np.array([(a + x / m, y / m, 0.0) for x, y in offsets.values()])
 result.metadata["probe_xyz_m"] = dict(zip(map(str, offsets), probes.tolist()))
 result.metadata["K_anchor_aliases"] = "All alias K_ring_7. No local K reconstructed."

@@ -4,7 +4,16 @@ import os
 
 import numpy as np
 import ufl
-from agentfem import fields, mesh, models, operators, project, results, studies, verification
+from agentfem import (
+    fields,
+    mesh,
+    models,
+    operators,
+    project,
+    results,
+    studies,
+    verification,
+)
 
 run = project.current_run()
 m = int(os.getenv("REFINE", "1"))
@@ -13,7 +22,9 @@ E, nu, h = 210.0e9, 0.30, 0.10
 
 def folded(s):
     x, w = s
-    return np.vstack([x, np.interp(w, [0, 1, 2, 3], [0, 0, 2, 2]), np.interp(w, [0, 1, 2, 3], [0, 1, 1, 2])])
+    return np.vstack(
+        [x, np.interp(w, [0, 1, 2, 3], [0, 0, 2, 2]), np.interp(w, [0, 1, 2, 3], [0, 1, 1, 2])]
+    )
 
 
 panel = mesh.mapped_grid(
@@ -49,7 +60,10 @@ result = model.step(target=s, K=K).solve_result(
 )
 u = s.displacement.collapse()
 values = results.sample_points(u, np.array(forces)[:, :3])[:, 2]
-assert np.isclose(values @ np.array(forces)[:, 3], 2 * result.quantity("strain_energy"), rtol=1.0e-6)
+if not (
+    np.isclose(values @ np.array(forces)[:, 3], 2 * result.quantity("strain_energy"), rtol=1.0e-6)
+):
+    raise ValueError("Nodal work and strain energy disagree.")
 # Membrane stress on the flat lower flange in the global x,z basis. Evaluate both incident cells.
 g = ufl.grad(u)
 sigma = E / (1 - nu**2) * (g[0, 0] + nu * g[2, 2]) / 1.0e6

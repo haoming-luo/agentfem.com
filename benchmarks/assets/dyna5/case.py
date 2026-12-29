@@ -115,7 +115,8 @@ for keep in (1, 4, 8):
         result.add_quantity(key + "_reduced_residual", float(joined.residual_norms[0]))
         ids0 = np.array(parts[0].interface_dofs)
         ids1 = len(parts[0].mass) + np.array(parts[1].interface_dofs)
-        assert np.allclose(joined.modes[ids0], joined.modes[ids1], rtol=0, atol=1.0e-13)
+        if not (np.allclose(joined.modes[ids0], joined.modes[ids1], rtol=0, atol=1.0e-13)):
+            raise ValueError("Interface displacement is discontinuous.")
         if official:
             blind = dynamics.solve_component_modes(components, modes=1, target_frequency=None)
             lowest = float(blind.frequencies[0])

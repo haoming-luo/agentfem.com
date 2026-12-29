@@ -4,7 +4,16 @@ import os
 
 import numpy as np
 import ufl
-from agentfem import constitutive, fields, fracture, mesh, models, project, studies, verification
+from agentfem import (
+    constitutive,
+    fields,
+    fracture,
+    mesh,
+    models,
+    project,
+    studies,
+    verification,
+)
 
 run = project.current_run()
 E, nu, a, R, H = 20000.0, 0.3, 8.0, 100.0, 100.0
@@ -34,7 +43,9 @@ mat = constitutive.isotropic_elastic(young=E, poisson=nu, density=1.0)
 m.material(mat)
 for j, name in enumerate(["x", "y"]):
     m.fix(u, on=mesh.face(d, axis=name, value=0.0, tag=j + 1), component=j)
-outer = mesh.boundary(d, lambda x: np.isclose(x[2], 0.0) & (np.hypot(x[0], x[1]) >= a - 1e-7), tag=3)
+outer = mesh.boundary(
+    d, lambda x: np.isclose(x[2], 0.0) & (np.hypot(x[0], x[1]) >= a - 1e-7), tag=3
+)
 m.fix(u, on=outer, component=2)
 m.fix(u, on=mesh.face(d, axis="z", value=H, tag=4), component=2, value=1.0)
 result = m.step(target=u).solve_result(output=run.artifact("penny.xdmf"), strict_output=True)
@@ -55,7 +66,8 @@ for ring in [2.4, 3.2, 4.0]:
         J = fracture.dolfinx_front_j_integral(
             d, sigma, u.value, extension=ext, weighted_length=length, symmetry_factor=2.0
         )
-        assert J > 0
+        if not (J > 0):
+            raise ValueError("Expected positive energy release.")
         row.append(np.sqrt(J * E / (1 - nu**2)))
     values.append([ring, *row])
 path = run.artifact("front.csv")
@@ -85,7 +97,12 @@ stations = []
 for label, angle, tol in [("corner", 0.0, 0.055), ("mid", np.pi / 4 / sectors, 0.11)]:
     outward = np.array([np.cos(angle), np.sin(angle), 0.0])
     distance, gap = fracture.dolfinx_opening_samples(
-        u.value, tip=a * outward, advance=outward, normal=(0.0, 0.0, 1.0), count=3, symmetry_factor=2.0
+        u.value,
+        tip=a * outward,
+        advance=outward,
+        normal=(0.0, 0.0, 1.0),
+        count=3,
+        symmetry_factor=2.0,
     )
     stations.extend(zip(np.full(3, angle), distance, gap))
     value = fracture.opening_mode_intensity(distance, gap, effective_modulus=E / (1 - nu**2))

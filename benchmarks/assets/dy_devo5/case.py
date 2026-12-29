@@ -1,4 +1,4 @@
-"""A spring-supported beam under a triangular load pulse; two modal time histories."""
+"""Spring-supported beam under a triangular pulse. Compare signed tip motion at 1.45 and 1.9 s."""
 
 import numpy as np
 import ufl

@@ -29,7 +29,8 @@ if n < 12:
     raise ValueError("CRACK_REFINE must be a positive integer.")
 # Structured Q2 mesh graded towards (a,0); a is exactly a boundary vertex.
 x_stations = np.r_[
-    a * (1.0 - np.linspace(1.0, 0.0, n + 1) ** 2), a + (W - a) * np.linspace(0.0, 1.0, 2 * n + 1)[1:] ** 2
+    a * (1.0 - np.linspace(1.0, 0.0, n + 1) ** 2),
+    a + (W - a) * np.linspace(0.0, 1.0, 2 * n + 1)[1:] ** 2,
 ]
 y_stations = H * np.linspace(0.0, 1.0, 3 * n + 1) ** 2
 # Keep the original rectangle's y-fast station order for field comparisons.
@@ -38,14 +39,17 @@ domain = mesh.mapped_grid(
     axes=(y_stations, x_stations), mapping=lambda yx: yx[::-1], cell_type="quadrilateral"
 )
 model = models.create(
-    study=studies.static_solid(dimension=2, assumption="plane_strain"), mesh=domain, units=units.si()
+    study=studies.static_solid(dimension=2, assumption="plane_strain"),
+    mesh=domain,
+    units=units.si(),
 )
 u = model.field(fields.displacement(domain, degree=2))
 material = model.material(constitutive.isotropic_elastic(young=E, poisson=nu, density=1.0))
 model.fix(u, on=mesh.face(domain, axis="x", value=0.0, tag=1), component=0)
 ligament = mesh.boundary(domain, lambda X: np.isclose(X[1], 0.0) & (X[0] >= a - 1.0e-10), tag=2)
 lip = mesh.boundary(domain, lambda X: np.isclose(X[1], 0.0) & (X[0] <= a + 1.0e-10), tag=3)
-assert len(lip.facets) == n and len(ligament.facets) == 2 * n
+if not (len(lip.facets) == n and len(ligament.facets) == 2 * n):
+    raise ValueError("Unexpected crack lip or ligament facet count.")
 model.fix(u, on=ligament, component=1)
 # Negative pressure gives outward tension on the top edge only.
 model.pressure(-p, on=mesh.face(domain, axis="y", value=H, tag=4))
@@ -65,16 +69,24 @@ paths = fracture.dolfinx_j_integral_paths(
     symmetry_factor=2,
     face_tractions=(),
 )
-assert all(station.face_work == 0.0 for station in paths)
+if not (all(station.face_work == 0.0 for station in paths)):
+    raise ValueError("Expected traction-free crack faces.")
 rows = []
 for station in paths:
     J = station.total
-    assert J > 0
+    if not (J > 0):
+        raise ValueError("Expected positive energy release.")
     K = np.sqrt(E * J / (1 - nu**2)) * (0.001**1.5) / 10
     rows.append((station.radius, station.bulk, station.correction, station.face_work, J, K))
 aK = np.array(rows)[:, -1]
 path = run.artifact("J.csv")
-np.savetxt(path, rows, delimiter=",", header="R_m,bulk,axis_term,lip_term,J_N_per_m,K_original", comments="")
+np.savetxt(
+    path,
+    rows,
+    delimiter=",",
+    header="R_m,bulk,axis_term,lip_term,J_N_per_m,K_original",
+    comments="",
+)
 result.add_artifact("contours", path)
 target = 20.8426
 result.add_quantity("K1", float(aK.mean()), unit="daN/mm^1.5")

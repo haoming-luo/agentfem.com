@@ -1,7 +1,17 @@
 """NAFEMS LE9: outer axial fibre of the upper cylinder at junction C (SI)."""
 
 import numpy as np
-from agentfem import fields, mesh, models, operators, project, results, studies, units, verification
+from agentfem import (
+    fields,
+    mesh,
+    models,
+    operators,
+    project,
+    results,
+    studies,
+    units,
+    verification,
+)
 
 run = project.current_run()
 R = np.sqrt(0.5)
@@ -9,7 +19,9 @@ E, nu, t, p = 210.0e9, 0.3, 0.01, 1.0e6
 
 # A-C-D cylinder and the spherical arc B-C share all three unknowns at C.
 # The original K=1 spacing gives 8 + 8 + 9 straight meridional intervals.
-z = np.r_[np.linspace(0.0, 0.875, 5), np.linspace(0.875, 1.125, 9)[1:], np.linspace(1.125, 2.0, 5)[1:]]
+z = np.r_[
+    np.linspace(0.0, 0.875, 5), np.linspace(0.875, 1.125, 9)[1:], np.linspace(1.125, 2.0, 5)[1:]
+]
 angle = np.deg2rad(np.r_[np.linspace(0.0, 37.5, 6), np.linspace(37.5, 45.0, 5)[1:-1]])
 A, B, C, D = (R, 0.0), (0.0, R), (R, 1.0), (R, 2.0)
 cylinder = np.column_stack((np.full_like(z, R), z))
@@ -22,7 +34,9 @@ cap = np.r_[len(cylinder) + np.arange(len(arc)), junction]
 cells = np.vstack((np.column_stack((rod[:-1], rod[1:])), np.column_stack((cap[:-1], cap[1:]))))
 domain = mesh.from_arrays(cells=cells, coordinates=points, cell_type="interval")
 model = models.create(
-    study=studies.static_solid(dimension=2, assumption="axisymmetric"), mesh=domain, units=units.si()
+    study=studies.static_solid(dimension=2, assumption="axisymmetric"),
+    mesh=domain,
+    units=units.si(),
 )
 section = model.field(fields.vector_unknown(domain, dim=3, name="Section"))
 K = operators.line_shell_operator(

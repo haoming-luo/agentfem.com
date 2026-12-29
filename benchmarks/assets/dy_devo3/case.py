@@ -1,4 +1,4 @@
-"""A rigid wheel between two preloaded planes; each contact carries its own shear."""
+"""Wheel between preloaded planes. Compare rotation at 0.4 s with sliding torque balance."""
 
 import numpy as np
 from agentfem import (

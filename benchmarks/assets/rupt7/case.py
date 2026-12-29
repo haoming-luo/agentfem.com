@@ -4,7 +4,16 @@ import os
 
 import numpy as np
 import ufl
-from agentfem import constitutive, fields, fracture, mesh, models, project, studies, verification
+from agentfem import (
+    constitutive,
+    fields,
+    fracture,
+    mesh,
+    models,
+    project,
+    studies,
+    verification,
+)
 
 run = project.current_run()
 # Original input: dimensions in m, applied tension in N/m² and K in Pa sqrt(m).
@@ -19,7 +28,8 @@ if m < 1:
 n = 16 * m
 d = a / np.sqrt(2.0)
 half = np.r_[
-    d * (1.0 - np.linspace(1.0, 0.0, n + 1) ** 2), d + (height - d) * np.linspace(0.0, 1.0, n + 1)[1:] ** 2
+    d * (1.0 - np.linspace(1.0, 0.0, n + 1) ** 2),
+    d + (height - d) * np.linspace(0.0, 1.0, n + 1)[1:] ** 2,
 ]
 yy = np.r_[-half[:0:-1], half]
 slit = fracture.segment("slit", start=(mouth - d, -d), end=(mouth + d, d))
@@ -34,7 +44,9 @@ domain = mesh.split_rectangle(
 sides = mesh.partition_boundaries(
     domain, left=lambda x: np.isclose(x[0], left), right=lambda x: np.isclose(x[0], right)
 )
-model = models.create(study=studies.static_solid(dimension=2, assumption="plane_strain"), mesh=domain)
+model = models.create(
+    study=studies.static_solid(dimension=2, assumption="plane_strain"), mesh=domain
+)
 u = model.field(fields.displacement(domain, degree=2))
 mat = constitutive.isotropic_elastic(young=E, poisson=nu, density=1.0)
 model.material(mat)

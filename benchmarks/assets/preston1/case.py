@@ -26,8 +26,14 @@ end = count * dt
 travel = 0.1 * end / 5.0e-4
 E, nu = 210.0e9, 0.3
 sat, initial, tau, gp = 0.00055, 0.0001, 0.025, 3.0
-law = PressureScaledVoceJ2(young=E, poisson=nu, initial_ratio=initial,
-                            saturation_ratio=sat, hardening_ratio=tau, pressure_slope=gp)
+law = PressureScaledVoceJ2(
+    young=E,
+    poisson=nu,
+    initial_ratio=initial,
+    saturation_ratio=sat,
+    hardening_ratio=tau,
+    pressure_slope=gp,
+)
 
 # The published percentage error divides by the FE plastic strain.
 # On this ramp every sampled state must be plastic, including the first one.
@@ -49,9 +55,7 @@ model.fix(u, on=mesh.face(domain, axis="x", value=L, tag=2), component=0, value=
 model.fix(u, location=lambda x: np.all(np.isclose(x, 0.0), axis=0), components=(1, 2))
 model.fix(
     u,
-    location=lambda x: (
-        np.isclose(x[0], 0.0) & np.isclose(x[1], 0.0) & np.isclose(x[2], w)
-    ),
+    location=lambda x: np.isclose(x[0], 0.0) & np.isclose(x[1], 0.0) & np.isclose(x[2], w),
     component=1,
 )
 step = model.step(
@@ -76,14 +80,13 @@ eps = times / end * travel / L
 s = result.histories["gp.S"].values[:, 0, 0]
 p = result.histories["gp.PE"].values[:, 0]
 # Independent 1D equilibrium under zero transverse stress: tr(e)=(1-2nu)*(eps-p).
-if np.any(p <= 0.):
+if np.any(p <= 0.0):
     raise ValueError("PTW relative plastic-strain error is undefined for an elastic station.")
 ref_p = np.array(
     [
         brentq(
             lambda a, e=e: (
-                E * (e - a)
-                - G * (sat - (sat - initial) * np.exp(-tau * a / (sat - initial)))
+                E * (e - a) - G * (sat - (sat - initial) * np.exp(-tau * a / (sat - initial)))
             ),
             0.0,
             e,
@@ -93,11 +96,7 @@ ref_p = np.array(
     ]
 )
 elastic = eps - ref_p
-ref_s = (
-    E
-    * elastic
-    / (1 + 2 * (1 + nu) * gp * elastic * np.cbrt(1 + (1 - 2 * nu) * elastic) / 3)
-)
+ref_s = E * elastic / (1 + 2 * (1 + nu) * gp * elastic * np.cbrt(1 + (1 - 2 * nu) * elastic) / 3)
 source = "preston1.dgibi:193-439, complet=faux, zero-rate limit; all four stations"
 limit = 0.05
 

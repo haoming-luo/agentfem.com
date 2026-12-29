@@ -45,9 +45,7 @@ model.fix(u, on=mesh.face(domain, axis="x", value=L, tag=2), component=0, value=
 model.fix(u, location=lambda x: np.all(np.isclose(x, 0.0), axis=0), components=(1, 2))
 model.fix(
     u,
-    location=lambda x: (
-        np.isclose(x[0], 0.0) & np.isclose(x[1], 0.0) & np.isclose(x[2], w)
-    ),
+    location=lambda x: np.isclose(x[0], 0.0) & np.isclose(x[1], 0.0) & np.isclose(x[2], w),
     component=1,
 )
 times = np.arange(1, 11) * dt
@@ -69,21 +67,14 @@ for fraction in times / end:
     S = step.state.stress.values.reshape(-1, 3, 3)
     ep = step.state.equivalent_plastic_strain.values.ravel()
     # Validate the uniaxial identification of PEEQ with PE_xx.
-    if (
-        np.max(abs(S[:, 1:, :])) > 1.0
-        or np.ptp(S[:, 0, 0]) > 1.0
-        or np.ptp(ep) > 1.0e-10
-    ):
+    if np.max(abs(S[:, 1:, :])) > 1.0 or np.ptp(S[:, 0, 0]) > 1.0 or np.ptp(ep) > 1.0e-10:
         raise ValueError("Nonuniform response; uniaxial reference not admissible")
     history.append((S[:, 0, 0].max(), ep.max()))
 result = step.solve_result(output=run.artifact("final.xdmf"), strict_output=True)
 s, p = np.array(history).T
 eps = travel / L * times / end
 ref_p = np.array(
-    [
-        brentq(lambda a, e=e: E * (e - a) - yield0 - C5 * a**n, 0.0, e, xtol=1.0e-16)
-        for e in eps
-    ]
+    [brentq(lambda a, e=e: E * (e - a) - yield0 - C5 * a**n, 0.0, e, xtol=1.0e-16) for e in eps]
 )
 ref_s = E * (eps - ref_p)
 source = "zeril1.dgibi:126-289; static BCC, all ten stations"

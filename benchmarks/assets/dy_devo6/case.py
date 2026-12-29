@@ -2,10 +2,9 @@
 
 import numpy as np
 import ufl
+from agentfem import dynamics, fields, mesh, project, results, verification
 from basix.ufl import element
 from mpi4py import MPI
-
-from agentfem import dynamics, fields, mesh, project, results, verification
 
 run = project.current_run()
 result = results.SimulationResult("dy_devo6")

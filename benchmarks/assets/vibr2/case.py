@@ -69,7 +69,8 @@ for i, radius in enumerate(radii):
     if i % 2 == 0:
         relations.append(upper - radial_projection(radius, a, (1.0, 0.0)))
 C = np.asarray(relations)
-assert C.shape == (39, 56)
+if not (C.shape == (39, 56)):
+    raise ValueError("Unexpected constraint layout.")
 
 # Independent check: all six modes in the full low-frequency band, no target shifts.
 survey = model.step(target=u, K=K, M=M, modes=6)
@@ -82,7 +83,8 @@ basis = dynamics.search_modes(step, method="proximity", frequencies_hz=refs, rel
 # The sixth resonance is in the band but was not requested by the five PROC shifts.
 np.testing.assert_allclose(blind.frequencies[: len(refs)], basis.frequencies, rtol=1.0e-8, atol=0.0)
 violation = float(np.max(np.abs(C @ basis.modes)))
-assert violation < 1.0e-11 and max(basis.residual_norms) < 1.0e-7
+if not (violation < 1.0e-11 and max(basis.residual_norms) < 1.0e-7):
+    raise ValueError("Mode constraints or eigenpair residual failed.")
 result = results.SimulationResult("sphere_vibr2")
 result.add_quantity("max_constraint_error", violation)
 result.add_quantity("projected_residual", basis.residual_norms.tolist())

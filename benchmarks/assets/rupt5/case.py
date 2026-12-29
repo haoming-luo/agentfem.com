@@ -4,7 +4,17 @@ import os
 
 import numpy as np
 import ufl
-from agentfem import constitutive, fields, fracture, mesh, models, project, results, studies, verification
+from agentfem import (
+    constitutive,
+    fields,
+    fracture,
+    mesh,
+    models,
+    project,
+    results,
+    studies,
+    verification,
+)
 
 run = project.current_run()
 R, W, H, a = 0.0, 1000.0, 500.0, 100.0
@@ -28,9 +38,13 @@ rr = np.r_[
     tip - (tip - R) * np.linspace(1.0, 0.0, n + 1) ** 2,
     tip + span * np.linspace(0.0, 1.0, 2 * n + 1)[1:] ** 2,
 ]
-zz = np.r_[a * np.linspace(0.0, 1.0, n + 1) ** 2, a + (H - a) * np.linspace(0.0, 1.0, 2 * n + 1)[1:] ** 2]
+zz = np.r_[
+    a * np.linspace(0.0, 1.0, n + 1) ** 2, a + (H - a) * np.linspace(0.0, 1.0, 2 * n + 1)[1:] ** 2
+]
 domain = mesh.mapped_grid(axes=(rr, zz), cell_type="quadrilateral")
-model = models.create(study=studies.static_solid(dimension=2, assumption="axisymmetric"), mesh=domain)
+model = models.create(
+    study=studies.static_solid(dimension=2, assumption="axisymmetric"), mesh=domain
+)
 u = model.field(fields.displacement(domain, degree=2))
 mat = constitutive.isotropic_elastic(young=E, poisson=nu, density=1.0)
 model.material(mat)
@@ -68,7 +82,8 @@ paths = fracture.dolfinx_j_integral_paths(
 rows = []
 for station in paths:
     J = station.total
-    assert J > 0
+    if not (J > 0):
+        raise ValueError("Expected positive energy release.")
     K = np.sqrt(E * J / (1 - nu**2)) * scale
     rows.append((station.radius, station.bulk, station.correction, station.face_work, J, K))
 path = run.artifact("rings.csv")

@@ -3,7 +3,16 @@
 import os
 
 import numpy as np
-from agentfem import fields, mesh, models, operators, project, results, studies, verification
+from agentfem import (
+    fields,
+    mesh,
+    models,
+    operators,
+    project,
+    results,
+    studies,
+    verification,
+)
 
 run = project.current_run()
 R, L, h, E, nu, P = 4.953, 5.175, 0.094, 10.5e6, 0.3125, 100.0
@@ -33,11 +42,19 @@ for edge, normal, tangent in [("side", 2, (0, 1)), ("crown", 0, (1, 2)), ("mid",
     model.fix(s.rotation, on=edges[edge], components=tangent)
 # Unlike elas2, the y=0 end carries neither prescribed motion nor traction.
 model.nodal_force((0.0, 0.0, -P), at=(0.0, L, R))
-result = model.step(target=s, K=K).solve_result(output=run.artifact("shell.xdmf"), strict_output=True)
-result.metadata["mesh_policy"] = {"diagonal": diagonal, "angular": nt * m, "axial": nz * m, "base": "free"}
+result = model.step(target=s, K=K).solve_result(
+    output=run.artifact("shell.xdmf"), strict_output=True
+)
+result.metadata["mesh_policy"] = {
+    "diagonal": diagonal,
+    "angular": nt * m,
+    "axial": nz * m,
+    "base": "free",
+}
 u = s.displacement.collapse()
 uz = float(results.sample_points(u, np.array([[0.0, L, R]]))[0, 2])
-assert np.isclose(2 * result.quantity("strain_energy"), -P * uz, rtol=1.0e-6)
+if not (np.isclose(2 * result.quantity("strain_energy"), -P * uz, rtol=1.0e-6)):
+    raise ValueError("Work and strain energy disagree.")
 result.add_quantity("uz", uz, unit="original")
 
 result.add_verification(
