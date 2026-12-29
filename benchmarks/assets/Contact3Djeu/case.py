@@ -25,7 +25,8 @@ from agentfem import (
 )
 
 run = project.current_run()
-# Design: rollers at the lower lateral faces; positive JEU raises the floor.
+# Design: one roller per lateral axis; positive JEU raises the floor.
+guide_x, guide_y = "left", "front"  # left/right, front/back
 width, depth, height = 10.0, 10.0, 10.0  # L
 n = 7
 nx, ny, nz = n, n, n  # Q1 cells along each axis
@@ -45,19 +46,22 @@ penalty = float(os.getenv("AF_K_RATIO", "1e5")) * young / height
 if not 0 < travel < 0.02 * height or not 0 < penalty < np.inf:
     raise ValueError("Require small positive travel and a finite positive penalty.")
 
-# Trilinear bricks; the right and back faces can expand freely.
+# Trilinear bricks; the faces opposite the guides can expand freely.
 study = studies.static_solid(dimension=3, nonlinear=True)
 x, y, z = (np.linspace(a, b, count + 1) for a, b, count in zip(lower, upper, cells, strict=True))
 domain = mesh.mapped_grid(axes=(x, y, z), cell_type="hexahedron")
 model = models.create(study=study, mesh=domain, name="Contact3Djeu")
 u = model.field(fields.displacement(domain, degree=1))
 elastic = model.material(constitutive.isotropic_elastic(young=young, poisson=nu, density=1.0))
-left = mesh.face(domain, axis="x", value=x[0], name="left", tag=1)
-front = mesh.face(domain, axis="y", value=y[0], name="front", tag=2)
+if guide_x not in ("left", "right") or guide_y not in ("front", "back"):
+    raise ValueError("Select left/right for the x roller and front/back for the y roller.")
+datum = np.array((x[0 if guide_x == "left" else -1], y[0 if guide_y == "front" else -1], bottom))
+side_x = mesh.face(domain, axis="x", value=datum[0], name=guide_x, tag=1)
+side_y = mesh.face(domain, axis="y", value=datum[1], name=guide_y, tag=2)
 top = mesh.face(domain, axis="z", value=z[-1], name="top", tag=3)
 base = mesh.face(domain, axis="z", value=z[0], name="base", tag=4)
-model.fix(u, on=left, component="x", name="guide_x")
-model.fix(u, on=front, component="y", name="guide_y")
+model.fix(u, on=side_x, component="x", name="guide_x")
+model.fix(u, on=side_y, component="y", name="guide_y")
 model.prescribe(u, -travel, on=top, component="z", name="crosshead")
 
 # Normal only: sliding and separation remain possible.
@@ -91,9 +95,9 @@ sigma, original = stress["reported"], stress["linear"]
 # stroke and free travel stay fixed: a wrong load or gap must fail.
 deck_bottom, free_travel, deck_travel = 0.1, 0.1, 0.101
 strain = (deck_travel - free_travel) / height
-Uref = nu * strain * (X - X.min(axis=0))
-# The original reference uses z = 0.1 even when JEU changes the bottom.
-Uref[:, 2] = -free_travel - strain * (X[:, 2] - deck_bottom)
+Uref = nu * strain * (X - datum)
+# The deck measures the original 0.1 from the unshifted floor, before JEU.
+Uref[:, 2] = -free_travel - strain * (X[:, 2] - floor - deck_bottom)
 target = -young * strain * (1.0 - strain) / (1.0 + nu * strain) ** 2
 ref_stress = np.zeros((3, 3))
 ref_stress[-1, -1] = target
@@ -113,7 +117,7 @@ guard = max(
 )
 result.add_scientific_inputs(
     dimensions=(width, depth, height), cells_per_axis=cells, lower_corner=lower.tolist(),
-    young=young, poisson=nu,
+    young=young, poisson=nu, guide_x=guide_x, guide_y=guide_y,
     bottom=bottom, floor=floor, offset=jeu, travel=travel, penalty=penalty,
     contact="3D frictionless plane",
 )
@@ -142,7 +146,7 @@ result.check_quantity("box_error", expected=0., absolute_tolerance=1.e-10,
 # Compare signed displacements; free travel must not hide lateral strain errors.
 compression = max(travel - clearance, 0.) / (height + young / penalty)
 strains = compression * np.array((nu, nu, -1.))
-U_penalty = (X - lower) * strains
+U_penalty = (X - datum) * strains
 U_penalty[:, -1] += compression * height - travel
 errors = abs(U - U_penalty).max(axis=0)
 tolerances = size * (1.e-12 + 1.e-7 * abs(strains))  # absolute floor even at nu = 0

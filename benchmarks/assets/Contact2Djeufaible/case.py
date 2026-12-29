@@ -24,7 +24,8 @@ from agentfem import (
 )
 
 run = project.current_run()
-# Design: rollers at the lower lateral faces; positive JEU raises the floor.
+# Design: one roller; positive JEU raises the floor.
+guide_x = "left"  # left or right
 width, height = 10.0, 10.0  # L
 n = 7
 nx, ny = n, n  # Q1 cells along each axis
@@ -51,10 +52,13 @@ domain = mesh.mapped_grid(axes=(x, y), cell_type="quadrilateral")
 model = models.create(study=study, mesh=domain, name="Contact2Djeufaible")
 u = model.field(fields.displacement(domain, degree=1))
 elastic = model.material(constitutive.isotropic_elastic(young=young, poisson=nu, density=1.0))
-left = mesh.face(domain, axis="x", value=x[0], name="left", tag=1)
+if guide_x not in ("left", "right"):
+    raise ValueError("Select left or right for the x roller.")
+datum = np.array((x[0 if guide_x == "left" else -1], bottom))
+side_x = mesh.face(domain, axis="x", value=datum[0], name=guide_x, tag=1)
 top = mesh.face(domain, axis="y", value=y[-1], name="top", tag=3)
 base = mesh.face(domain, axis="y", value=y[0], name="base", tag=4)
-model.fix(u, on=left, component="x", name="guide_x")
+model.fix(u, on=side_x, component="x", name="guide_x")
 model.prescribe(u, -travel, on=top, component="y", name="crosshead")
 
 # Normal only: sliding and separation remain possible.
@@ -85,9 +89,10 @@ positions, sigma = results.sample_quadrature(S, degree=2, flat=True)
 
 # The hard-contact solution follows the section and material, but the deck
 # stroke and free travel stay fixed: a wrong load or gap must fail.
-deck_bottom, free_travel, deck_travel = 1.0, 1.0e-4, 0.0002
+free_travel, deck_travel = 1.0e-4, 0.0002
+deck_bottom = floor + 0.0002  # nominal base measured from the floor, before contact
 strain = (deck_travel - free_travel) / height
-Uref = nu * strain * (X - X.min(axis=0))
+Uref = nu * strain * (X - datum)
 Uref[:, 1] = -free_travel - strain * (X[:, 1] - deck_bottom)
 target = -young * strain
 ref_stress = np.zeros((2, 2))
@@ -104,7 +109,7 @@ guard = max(
 )
 result.add_scientific_inputs(
     dimensions=(width, height), cells_per_axis=cells, lower_corner=lower.tolist(),
-    young=young, poisson=nu,
+    young=young, poisson=nu, guide_x=guide_x,
     bottom=bottom, floor=floor, offset=jeu, travel=travel, penalty=penalty,
     contact="plane stress, unit thickness, edge-average gap",
 )
@@ -133,7 +138,7 @@ result.check_quantity("box_error", expected=0., absolute_tolerance=1.e-10,
 # Compare signed displacements; free travel must not hide lateral strain errors.
 compression = max(travel - clearance, 0.) / (height + young / penalty)
 strains = compression * np.array((nu, -1.))
-U_penalty = (X - lower) * strains
+U_penalty = (X - datum) * strains
 U_penalty[:, -1] += compression * height - travel
 errors = abs(U - U_penalty).max(axis=0)
 tolerances = size * (1.e-12 + 1.e-7 * abs(strains))  # absolute floor even at nu = 0
