@@ -65,6 +65,10 @@ button{border:0;font:inherit;color:inherit;cursor:pointer}
 .story a{max-width:100%}
 .spread dd{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .spread a{margin-right:18px;font-size:15px}
+.story .project-zip{margin:16px 0 0;gap:9px;padding:0 18px;min-height:46px;background:#d7f4ff;color:#09182a;border-radius:24px;font-weight:600;justify-content:center}
+.project-zip small{font-size:11px;letter-spacing:.05em;color:#37586d}
+.story .project-zip:hover{background:white}
+@media(max-width:480px){.story .project-zip{width:100%}}
 :focus-visible{outline:2px solid #61daff;outline-offset:4px}
 @media(prefers-reduced-motion:no-preference){
  summary,.caption:after,.top button{transition:transform .32s cubic-bezier(.18,.8,.21,1),box-shadow .32s,background-color .26s}

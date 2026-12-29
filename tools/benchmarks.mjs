@@ -1,5 +1,7 @@
 import {readFileSync, writeFileSync, mkdirSync, lstatSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 const root=new URL('../', import.meta.url);
 import {copy} from './benchmark-copy.mjs';
@@ -15,6 +17,7 @@ const hidden={G:['Geometry','几何'],damper:['Contact damping','接触阻尼'],
 const facets={E:['Elasticity','弹性'],P:['Plasticity','塑性','塑形'],C:['Contact & interfaces','接触与界面'],F:['Fracture & damage','断裂与损伤'],D:['Dynamics','动力学','振动'],v:['Viscous materials','黏性材料','viscosity viscous 粘性 黏性'],p:['Viscoplasticity','黏塑性','粘塑性 viscoplastic'],c:['Creep','蠕变'],u:['Hyperelasticity','超弹性'],t:['Transient','瞬态'],m:['Modal','模态'],b:['Buckling','屈曲'],d2:['2D','二维','2d'],d3:['3D','三维','3d'],a:['Axisymmetric','轴对称'],code:['Downloadable','可下载源码']}
 const variants={Contact2D:'Initial Separation',Contact2Djeu:'Prescribed Clearance',Contact2Djeufaible:'Edge-Averaged Gap',Contact3D:'Initial Separation',Contact3Djeu:'Prescribed Clearance',tran10:'Q4',tran12:'T3',tran13:'Q8',tran14:'T6',tran9:'Two-Step Scheme',tran11:'Implicit Scheme',dyna_nl3:'Legacy Load',ther4:'Regular Mesh Only'}
 const ids=new Set();
+const packages=[];
 assert.equal(rows.length,topics.size)
 for(const r of rows){
  assert(/^[\w-]+$/.test(r.id)&&!ids.has(r.id));ids.add(r.id);
@@ -27,7 +30,7 @@ for(const r of rows){
  };
  check(r.poster,r.png_sha256);check(r.animation,r.gif_sha256);
  if(r.code||r.manifest){
-  assert(r.code)
+  assert(r.code==='assets/'+r.id+'/case.py'&&r.manifest==='assets/'+r.id+'/agentfem.toml')
   check(r.code,r.code_sha256)
   if(r.manifest)check(r.manifest,r.manifest_sha256)
  }
@@ -73,6 +76,29 @@ for(const zh of [false,true]){
   r.id==='dyna7'?tr('Both frequencies differ by less than 0.001%.','两种振型的频率相对偏差均小于 0.001%。'):
   tr(qty+' differs by '+diff+'.',qty+'与基准值的相对偏差'+diff+'。');
  const keywords=esc([r.id,r.deck,r.category,r.title,r.subtitle,name,aliases,...words.slice(0,3),...(copy[r.id]?.zh||[]),model,solve].join(' '))
+ const zip='AgentFEM-'+r.id+'.zip'
+ if(zh&&r.code){
+  const readme=[
+   '# '+name+' / '+r.title,'',model,solve,'',r.subtitle,'',
+   '## 运行 / Run','',
+   '本包包含案例脚本与项目配置，不含求解器。请使用已配置 FEniCSx 的 AgentFEM 环境。',
+   'This project includes the script and configuration, not the solver. Use an AgentFEM environment with FEniCSx.',
+   '验证版本 / Tested build: AgentFEM '+r.version+' ('+r.commit+').',
+   '开发版接口可能与正式版不同。 / Development APIs may differ from stable releases.',
+   'https://github.com/haoming-luo/agentfem','',
+   '解压后，在包含 agentfem.toml 的目录中运行以下命令，结果保存在 outputs/。',
+   'Extract the ZIP and run these commands beside agentfem.toml. Results are saved in outputs/.','',
+   '    agentfem --version','    agentfem run --name baseline --require-verified','',
+   '## 对照 / Comparison','',
+   qty+' / '+c.quantity,'',
+   '- AgentFEM: '+c.measured+' '+c.unit,
+   '- '+label+' / '+k+': '+c.reference+' '+c.unit,'',
+   result,'',note,'',[r.scope,r.note].filter(Boolean).join(' '),'',
+   '## 来源 / Sources','', 'https://agentfem.com/zh/benchmarks/#'+r.id,
+   'https://agentfem.com/benchmarks/#'+r.id,r.deck_url,...(archive?[archive]:[]),''
+  ].join('\n')
+  packages.push({id:r.id,readme,files:{'case.py':r.code_sha256,'agentfem.toml':r.manifest_sha256}})
+ }
  return `<details id="${r.id}" data-tags="${tags.join(" ")}" data-terms="${keywords}"><summary><img loading="lazy" src="/benchmarks/${r.poster}" alt="">
  <div class="caption"><h2>${name}</h2><small>${badge}</small></div></summary>
  <div class="spread"><div>
@@ -86,7 +112,7 @@ for(const zh of [false,true]){
 ${enSize?entry(tr('Model size','计算规模'),tr(enSize,cnSize)):''}
  ${entry(tr('Build','计算版本'),r.version+' · '+tr('development','开发版')+' · '+r.commit.slice(0,8))}
  ${entry(tr('Scope and display','适用范围与显示方式'),tr([r.scope,r.note].filter(Boolean).join(' '),note))}</dl></details>
- ${r.code?'<a download href="/benchmarks/'+r.code+'">case.py ↓</a>'+(r.manifest?'<a download href="/benchmarks/'+r.manifest+'">agentfem.toml ↓</a>':''):''}</div></div></details>`
+ ${r.code?'<a class="project-zip" download="'+zip+'" href="/benchmarks/downloads/'+zip+'"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>'+tr('Download Example','下载完整案例')+' <small>ZIP</small></a>':''}</div></div></details>`
  }).join('\n');
  const html=`<!doctype html>
 <html lang="${tr('en','zh-Hans')}"><head><meta charset="utf-8">
@@ -95,7 +121,7 @@ ${enSize?entry(tr('Model size','计算规模'),tr(enSize,cnSize)):''}
 <link rel="alternate" hreflang="en" href="https://agentfem.com/benchmarks/">
 <link rel="alternate" hreflang="zh-Hans" href="https://agentfem.com/zh/benchmarks/">
 <link rel="alternate" hreflang="x-default" href="https://agentfem.com/benchmarks/">
-<title>${title} — AgentFEM</title><link rel="stylesheet" href="/benchmarks/library.css?v=5"></head>
+<title>${title} — AgentFEM</title><link rel="stylesheet" href="/benchmarks/library.css?v=6"></head>
 <body><header><a class="brand" href="${tr('/','/zh/')}">AgentFEM</a><a id="swap" href="${other}">${tr('中文','EN')}</a></header>
 <main><section><div><h1>${title}</h1>
 <p>${tr('Explore finite element models and compare results with archived runs, analytical solutions and published benchmarks.','从建模到求解，对照 Cast3M 计算记录、解析解与题面基准。')}</p></div>
@@ -120,3 +146,4 @@ ${enSize?entry(tr('Model size','计算规模'),tr(enSize,cnSize)):''}
  if(process.argv.includes('--check'))assert.equal(readFileSync(file,'utf8'),html);
  else{mkdirSync(new URL(dir,root),{recursive:true});writeFileSync(file,html)}
 }
+execFileSync('python3',[fileURLToPath(new URL('benchmark-zips.py',import.meta.url)),...(process.argv.includes('--check')?['--check']:[])],{input:JSON.stringify(packages),stdio:['pipe','inherit','inherit']})
