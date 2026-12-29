@@ -97,7 +97,7 @@ result = model.step(target=u, K=K).solve_result(
     output=run.artifact("shell.xdmf"), strict_output=True
 )
 # At the right tip, double J for the lower lip only, not for the left tip;
-# the single acceptance observable is K from seven rings, in plane stress.
+# the original fracture criterion is K from seven rings, in plane stress.
 crack = fracture.crack_set(fracture.segment("edge", start=(0.0, 0.0), end=(a, 0.0)))
 J, membrane = fracture.dolfinx_membrane_j_integrals(
     u, section=stack, tip=crack.tip("edge:end"), layers=(6, 7, 8), symmetry_factor=2
@@ -111,6 +111,16 @@ result.check_quantity(
     "K_ring_7", name="seven_rings", expected=target,
     absolute_tolerance=float(np.nextafter(0.05 * target, 0.0)),
     reference="rupt8: DKT, 41 layers, global J, seven rings",
+)
+
+# Positive y points into the modeled upper half. Reflection across the slit
+# doubles its signed lip displacement, whereas J loses the sign of the load.
+mouth = (0.0, 0.0, 0.0)
+opening = 2.0 * results.probe(result.field("U"), at=mouth)[1]
+result.add_quantity("mouth_opening", float(opening), unit="m")
+result.add_quantity("opening_sign", float(np.sign(opening)), unit="1")
+result.check_quantity(
+    "opening_sign", expected=1.0, reference="Mode I tension must separate the two lips at the slit centre",
 )
 
 # Coordinates of the three original probe-cell centroids relative to the tip [m].

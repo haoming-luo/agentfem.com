@@ -1,10 +1,10 @@
 """Monotone column pushover (SI). Check the base moment and hinge rotation on the positive branch."""
 
 import numpy as np
-import ufl
 from agentfem import (
     boundary_models,
     fields,
+    loads,
     mesh,
     models,
     operators,
@@ -49,23 +49,23 @@ beam = operators.euler_bernoulli_beam_operator(
 
 # The 2 t UY-only lump has no UZ gravity. Keep distributed weight during
 # the lateral ramp; the two original PROG ranges meet at 1 kN.
-loads = 1.0e4 * np.array([0.0, 0.05, 0.1, 0.1, 0.6, 1.1, 1.4266])
-history = []
+lateral = 1.0e4 * np.array([0.0, 0.05, 0.1, 0.1, 0.6, 1.1, 1.4266])
+history, vertical = [], []
 last = 0.0
 # The beam uses [Ux, Uy, Uz, Rx, Ry, Rz] for displacements and conjugate loads.
-for i, load in enumerate(loads):
-    F = operators.from_ufl(
-        -rho * area * gravity * q.test[UZ] * ufl.dx + load * q.test[UY] * head.measure,
-        name="weight_and_lateral_force",
-    )
+weight = loads.body_load((0., 0., -rho * area * gravity, 0., 0., 0.), domain=domain)
+for i, load in enumerate(lateral):
+    push = loads.boundary_load((0., load, 0., 0., 0., 0.), on=head)
+    F = operators.load_vector(q, loads=(weight, push))
     station = hinge.equilibrium(model, target=q, K=beam, F=F, previous_moment=last)
     result = station.step.solve_result(
-        output=run.artifact("fields.xdmf") if i == len(loads) - 1 else None, strict_output=True
+        output=run.artifact("fields.xdmf") if i == len(lateral) - 1 else None, strict_output=True
     )
     # Read the assembled reactions independently of the interpolated envelope.
     reactions = station.step.reaction_field()
     ends = results.sample_points({"U": q, "RF": reactions}, [A0, B0])
     base, tip = ends["U"]
+    vertical.append(ends["RF"][:, UZ].sum())
     last, top_moment = ends["RF"][:, RX]
     np.testing.assert_allclose(last, station.moment, atol=1.0e-7)
     # A +Y force at height H has moment −Fy H about global x.
@@ -116,5 +116,16 @@ result.check_quantity(
     expected=float(plastic_ref[-1]),
     absolute_tolerance=1.0e-12,
     reference="Tabulated total rotation less initial elastic rotation at Fy × H",
+)
+# Both vertical supports together carry the distributed weight at every station.
+result.add_quantity("weight_balance", max(abs(np.array(vertical) - rho * area * gravity * H)), unit="N")
+result.check_quantity(
+    "weight_balance", expected=0.0, absolute_tolerance=1.0e-7,
+    reference="Total vertical support force equals column weight at every station",
+)
+result.add_scientific_inputs(
+    height=H, area=area, inertia=inertia, polar=polar, young=E, poisson=nu,
+    density=rho, gravity=gravity, force_y=lateral.tolist(),
+    hinge_moments=hinge.moments, hinge_rotations=hinge.rotations,
 )
 run.publish(result)

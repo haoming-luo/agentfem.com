@@ -25,18 +25,21 @@ from agentfem import (
 )
 
 run = project.current_run()
-# Keep the roller(s) on the low lateral face(s). Changing width changes
-# the loaded area, not the vertical strain at a given overtravel.
+# Design: rollers at the lower lateral faces; positive JEU raises the floor.
 width, depth, height = 10.0, 10.0, 10.0  # L
-n = 7  # Q1 cells per axis
+n = 7
+nx, ny, nz = n, n, n  # Q1 cells along each axis
 young, nu = 1000.0, 0.3
 bottom, floor, jeu = 0.101, 0.0, 0.001
-contact_z = floor + jeu  # positive JEU raises the rigid plane
+size = np.array((width, depth, height))
+lower = np.array((-width / 2, 0., bottom))
+upper = lower + size
+cells = (nx, ny, nz)
+contact_z = floor + jeu
 clearance = bottom - floor - jeu
-# Downward stroke [L]; only travel beyond the clearance compresses the block.
-# AF_PRESS_SCALE multiplies the prescribed travel, not the pressure.
+# AF_PRESS_SCALE changes the stroke, not the nominal comparison below.
 travel = 0.101 * float(os.getenv("AF_PRESS_SCALE", "1"))
-if not (0 < min(width, depth, height) and n > 0 and clearance >= 0):
+if not (min(size) > 0 and min(cells) > 0 and clearance >= 0):
     raise ValueError("Use positive dimensions and resolution, with no initial penetration.")
 penalty = float(os.getenv("AF_K_RATIO", "1e5")) * young / height
 if not 0 < travel < 0.02 * height or not 0 < penalty < np.inf:
@@ -44,9 +47,7 @@ if not 0 < travel < 0.02 * height or not 0 < penalty < np.inf:
 
 # Trilinear bricks; the right and back faces can expand freely.
 study = studies.static_solid(dimension=3, nonlinear=True)
-x = np.linspace(-width / 2, width / 2, n + 1)
-y = np.linspace(0, depth, n + 1)
-z = np.linspace(bottom, bottom + height, n + 1)
+x, y, z = (np.linspace(a, b, count + 1) for a, b, count in zip(lower, upper, cells, strict=True))
 domain = mesh.mapped_grid(axes=(x, y, z), cell_type="hexahedron")
 model = models.create(study=study, mesh=domain, name="Contact3Djeu")
 u = model.field(fields.displacement(domain, degree=1))
@@ -54,7 +55,7 @@ elastic = model.material(constitutive.isotropic_elastic(young=young, poisson=nu,
 left = mesh.face(domain, axis="x", value=x[0], name="left", tag=1)
 front = mesh.face(domain, axis="y", value=y[0], name="front", tag=2)
 top = mesh.face(domain, axis="z", value=z[-1], name="top", tag=3)
-base = mesh.face(domain, axis="z", value=bottom, name="base", tag=4)
+base = mesh.face(domain, axis="z", value=z[0], name="base", tag=4)
 model.fix(u, on=left, component="x", name="guide_x")
 model.fix(u, on=front, component="y", name="guide_y")
 model.prescribe(u, -travel, on=top, component="z", name="crosshead")
@@ -74,15 +75,17 @@ result = step.solve_result(output=run.artifact("compression.xdmf"), strict_outpu
 
 # Read corresponding nodes and raw Gauss values. No projection or smoothing.
 X, U = results.nodal_values(u)
-if len(X) != (n + 1)**3:
-    raise ValueError("This comparison requires the complete nodal field on one rank.")
+if len(X) != np.prod(np.add(cells, 1)):
+    raise ValueError("Expected a complete single-rank nodal field for the declared cell counts.")
 minimum = (X[:, -1] + U[:, -1]).min()
 reaction = results.contact_resultant(result, name="floor")[-1]
 S = constitutive.elasticity.stress(u, elastic, study=study)
 # Reporting convention only: interpret S as second Piola for the push-forward.
 F = constitutive.hyperelasticity.deformation_gradient(u.value)
-positions, sigma = results.sample_quadrature(F * S * F.T / ufl.det(F), degree=2, flat=True)
-_, original = results.sample_quadrature(S, degree=2, flat=True)
+positions, stress = results.sample_quadrature(
+    {"reported": F * S * F.T / ufl.det(F), "linear": S}, degree=2, flat=True,
+)
+sigma, original = stress["reported"], stress["linear"]
 
 # The hard-contact solution follows the section and material, but the deck
 # stroke and free travel stay fixed: a wrong load or gap must fail.
@@ -109,7 +112,8 @@ guard = max(
     err_u + err_s + abs(minimum - floor - jeu) / deck_travel, abs(reaction / target_force - 1.0)
 )
 result.add_scientific_inputs(
-    dimensions=(width, depth, height), cells_per_axis=n, young=young, poisson=nu,
+    dimensions=(width, depth, height), cells_per_axis=cells, lower_corner=lower.tolist(),
+    young=young, poisson=nu,
     bottom=bottom, floor=floor, offset=jeu, travel=travel, penalty=penalty,
     contact="3D frictionless plane",
 )
@@ -127,6 +131,26 @@ result.check_quantity("err0", name="deck_error", expected=0., absolute_tolerance
                       reference="Contact3Djeu.dgibi: max(0,ERR1+ERR2+ERR3); signed ERR1 recorded in raw_err0",)
 result.check_quantity("guard", name="field_and_force", expected=0., absolute_tolerance=limit,
                       reference="Non-cancelling fields, effective floor and normal reaction at nominal travel")
+
+# Area alone cannot distinguish interchanged axes. Check both design corners.
+box_error = np.maximum(abs(X.min(axis=0) - lower), abs(X.max(axis=0) - upper)) / size
+result.add_quantity("box_error", box_error, unit="1")
+result.check_quantity("box_error", expected=0., absolute_tolerance=1.e-10,
+                      reference="Each end coordinate relative to its design span")
+
+# Block and penalty in series, at the applied stroke and actual design datum.
+# Compare signed displacements; free travel must not hide lateral strain errors.
+compression = max(travel - clearance, 0.) / (height + young / penalty)
+strains = compression * np.array((nu, nu, -1.))
+U_penalty = (X - lower) * strains
+U_penalty[:, -1] += compression * height - travel
+errors = abs(U - U_penalty).max(axis=0)
+tolerances = size * (1.e-12 + 1.e-7 * abs(strains))  # absolute floor even at nu = 0
+for axis, error, tol in zip("xyz", errors, tolerances, strict=True):
+    key = f"max_error_u{axis}"
+    result.add_quantity(key, error, unit="L")
+    result.check_quantity(key, expected=0., absolute_tolerance=tol,
+                          reference="Uniform compression with finite normal penalty")
 
 result.add_table("nodal_displacement", run.artifact("nodes.csv"), np.c_[X, U, Uref],
                  columns="x,y,z,ux,uy,uz,ux_ref,uy_ref,uz_ref", required=True)

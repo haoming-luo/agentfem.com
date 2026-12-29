@@ -27,7 +27,7 @@
  <dt>AgentFEM</dt><dd>2695584.6 N</dd><dt>Cast3M 2026 计算记录</dt><dd>2694907.43 N</dd>
 <dt>计算规模</dt><dd>20 × 2 网格，7 层，50 个增量</dd>
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>位移放大 38 倍。颜色表示沿厚度方向最大的等效塑性应变。脚本内另校核全塑性极限力。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-plas8.zip" href="/benchmarks/downloads/AgentFEM-plas8.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="dyna7" data-tags="L D m" data-terms="dyna7 dyna7 Fluid modes Sloshing in a narrow annulus Compare one and three crest–trough pairs at the same fraction of each period. 环形槽内液体的晃动频率 Fluid Mechanics 流体力学 Dynamics 动力学 振动 Modal 模态 环形槽内液体的晃动频率 环形槽内的液面起伏时，沿圆周可以出现一对或三对波峰和波谷。求这两种晃动的固有频率。 计算液面的振型及对应频率。动画按相同相位播放，便于比较液面形状。 两种振型的频率 环形槽内的液面起伏时，沿圆周可以出现一对或三对波峰和波谷。求这两种晃动的固有频率。 计算液面的振型及对应频率。动画按相同相位播放，便于比较液面形状。"><summary><img loading="lazy" src="/benchmarks/assets/dyna7/dyna7.png" alt="">
@@ -56,7 +56,7 @@
  <dt>AgentFEM</dt><dd>83.9182 Hz</dd><dt>Cast3M 题面参考值</dt><dd>84.6 Hz</dd>
 <dt>计算规模</dt><dd>16 × 8 个 MITC4 壳单元</dd>
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · 6bbc54bc</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>各振型振幅独立缩放，按相同相位播放。蓝、红表示横向位移的正负。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-dyna9.zip" href="/benchmarks/downloads/AgentFEM-dyna9.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="vibr13" data-tags="S D m code" data-terms="vibr13 vibr13 Beam dynamics Bending modes under axial tension A 150 N preload stiffens the cantilever tube   /   Timoshenko beam, 50 elements 轴向拉力下悬臂管的弯曲振动 Solid Mechanics 固体力学 Dynamics 动力学 振动 Modal 模态 Downloadable 可下载源码 轴向拉力下悬臂管的弯曲振动 将管子一端固定，在另一端沿轴向施加 150 N 的拉力，求管子横向振动的固有频率。 先计算管子受拉后的应力，再求前三阶弯曲振型和相应的频率。 一阶弯曲频率 将管子一端固定，在另一端沿轴向施加 150 N 的拉力，求管子横向振动的固有频率。 先计算管子受拉后的应力，再求前三阶弯曲振型和相应的频率。"><summary><img loading="lazy" src="/benchmarks/assets/vibr13/vibr13.png" alt="">
@@ -71,7 +71,7 @@
  <dt>AgentFEM</dt><dd>37.2297 Hz</dd><dt>Cast3M 题面参考值</dt><dd>37.24 Hz</dd>
 <dt>计算规模</dt><dd>50 个铁木辛柯梁单元</dd>
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · 6bbc54bc</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>前三阶振型分别归一化。共享相位，不按真实时间播放。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-vibr13.zip" href="/benchmarks/downloads/AgentFEM-vibr13.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="tran8" data-tags="H H t" data-terms="tran8 tran8 Heat transfer A thermal pulse in a bar The right end follows a half-sine temperature pulse. The interior responds later. 细杆的瞬态热传导 Heat Transfer 传热 Heat Transfer 传热 Transient 瞬态 细杆的瞬态热传导 细杆右端的温度先升后降，变化曲线为半个正弦波。求第 32 秒时杆内 C 点的温度。 逐步计算沿杆长的温度分布，记录 C 点的温度变化。 C 点温度 细杆右端的温度先升后降，变化曲线为半个正弦波。求第 32 秒时杆内 C 点的温度。 逐步计算沿杆长的温度分布，记录 C 点的温度变化。"><summary><img loading="lazy" src="/benchmarks/assets/tran8/tran8.png" alt="">
@@ -128,7 +128,7 @@
  <dt>AgentFEM</dt><dd>9.9999 力单位</dd><dt>均匀压缩解</dt><dd>10 力单位</dd>
 <dt>计算规模</dt><dd>7 × 7 × 7 个六面体单元</dd>
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · 6bbc54bc</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>刚性面罚法等效模型，并非两个可变形体。间隙与应变分别放大，颜色显示闭合后的压缩。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-Contact3Djeu.zip" href="/benchmarks/downloads/AgentFEM-Contact3Djeu.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="dyna_nl3_cea" data-tags="S D t" data-terms="dyna_nl3_cea dyna_nl3_cea Beam dynamics Follower pressure on a released cantilever CEA input: after release, pressure follows the changing orientation and area of the end patch. 随动压力下悬臂梁的振动 Solid Mechanics 固体力学 Dynamics 动力学 振动 Transient 瞬态 随动压力下悬臂梁的振动 梁端受到的压力始终垂直于端面。解除梁端约束后，求梁端竖向位移的最大绝对值。 用等效受压面模拟梁端。随梁端转动更新压力方向和受压面积，计算竖向位移随时间的变化。 梁端竖向位移的最大绝对值 梁端受到的压力始终垂直于端面。解除梁端约束后，求梁端竖向位移的最大绝对值。 用等效受压面模拟梁端。随梁端转动更新压力方向和受压面积，计算竖向位移随时间的变化。"><summary><img loading="lazy" src="/benchmarks/assets/dyna_nl3_cea/dyna_nl3_cea.png" alt="">
@@ -171,7 +171,7 @@
  <dt>AgentFEM</dt><dd>2 MPa</dd><dt>Cast3M 2026 计算记录</dt><dd>2 MPa</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>裂缝张开仅为示意。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-beton.zip" href="/benchmarks/downloads/AgentFEM-beton.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="comp1" data-tags="S E d3 code" data-terms="comp1 comp1 Composite shells Expansion of a laminated cylinder Internal pressure expands a two-ply cylinder with fibres at −45° and +45°. 内压下双层复合材料圆筒的变形 Solid Mechanics 固体力学 Elasticity 弹性 3D 三维 3d Downloadable 可下载源码 内压下双层复合材料圆筒的变形 圆筒两层纤维的铺设角度分别为正负 45°，内压使筒壁向外膨胀。 计算筒壁变形，读取 PA 点的径向位移。 圆筒两层纤维的铺设角度分别为正负 45°，内压使筒壁向外膨胀。 计算筒壁变形，读取 PA 点的径向位移。"><summary><img loading="lazy" src="/benchmarks/assets/comp1/comp1.png" alt="">
@@ -186,7 +186,7 @@
  <dt>AgentFEM</dt><dd>0.00000616128192 m</dd><dt>Cast3M 2026 计算记录</dt><dd>0.00000616128053 m</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>静力位移最多放大 3 万倍。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-comp1.zip" href="/benchmarks/downloads/AgentFEM-comp1.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="comp2" data-tags="S E d3 code" data-terms="comp2 comp2 Composite plates Bending of a two-ply square plate Uniform pressure bends a simply supported square with a −45° / +45° layup. 双层复合材料方板的弯曲 Solid Mechanics 固体力学 Elasticity 弹性 3D 三维 3d Downloadable 可下载源码 双层复合材料方板的弯曲 简支方板由 ±45° 两层纤维复合材料铺成，板面承受均布压力。 按两层各自的纤维方向计算板中心挠度。 简支方板由 ±45° 两层纤维复合材料铺成，板面承受均布压力。 按两层各自的纤维方向计算板中心挠度。"><summary><img loading="lazy" src="/benchmarks/assets/comp2/comp2.png" alt="">
@@ -201,7 +201,7 @@
  <dt>AgentFEM</dt><dd>23.125657 mm</dd><dt>Cast3M 2026 计算记录</dt><dd>23.125657 mm</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>静力变形最多放大 3 倍。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-comp2.zip" href="/benchmarks/downloads/AgentFEM-comp2.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="cube" data-tags="S P d3 code" data-terms="cube cube J2 plasticity Residual stress at zero strain A laterally restrained cube is stretched and unloaded along x. 受约束立方体卸载后的残余应力 Solid Mechanics 固体力学 Plasticity 塑性 塑形 3D 三维 3d Downloadable 可下载源码 受约束立方体卸载后的残余应力 限制立方体的侧向变形，沿轴向拉伸，再使其恢复原长。 比较四个加载阶段的应力，检查卸载后的残余应力。 限制立方体的侧向变形，沿轴向拉伸，再使其恢复原长。 比较四个加载阶段的应力，检查卸载后的残余应力。"><summary><img loading="lazy" src="/benchmarks/assets/cube/cube.png" alt="">
@@ -216,7 +216,7 @@
  <dt>AgentFEM</dt><dd>0.004 无量纲</dd><dt>题设误差上限</dt><dd>0.05 无量纲</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>与 plas4 采用同一材料问题。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-cube.zip" href="/benchmarks/downloads/AgentFEM-cube.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="ddi" data-tags="S v p" data-terms="ddi ddi Dual flow Two mechanisms in zirconium Under monotone tension at 200 °C, plastic and viscous strains evolve separately. 高温下锆的黏塑性变形 Solid Mechanics 固体力学 Viscous materials 黏性材料 viscosity viscous 粘性 黏性 Viscoplasticity 黏塑性 粘塑性 viscoplastic 高温下锆的黏塑性变形 在 200 °C 下持续拉伸锆试样。 分别跟踪塑性应变和黏性应变，计算最终的轴向应力。 在 200 °C 下持续拉伸锆试样。 分别跟踪塑性应变和黏性应变，计算最终的轴向应力。"><summary><img loading="lazy" src="/benchmarks/assets/ddi/ddi.png" alt="">
@@ -245,7 +245,7 @@
  <dt>AgentFEM</dt><dd>16.0141275 rad</dd><dt>Cast3M 2026 计算记录</dt><dd>16.0141275 rad</dd><dt>rot_2 · AgentFEM / Cast3M</dt><dd>16.063968 / 16.000032 rad</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>车轮为示意，转角来自显式计算。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-dy_devo3.zip" href="/benchmarks/downloads/AgentFEM-dy_devo3.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="dy_devo5" data-tags="S D t d3 code" data-terms="dy_devo5 dy_devo5 Modal dynamics A spring-supported beam after a pulse Two retained modes trace the beam's response as the distributed load is removed. 弹簧支承梁卸载后的振动 Solid Mechanics 固体力学 Dynamics 动力学 振动 Transient 瞬态 3D 三维 3d Downloadable 可下载源码 弹簧支承梁卸载后的振动 梁上短时施加分布载荷，随后撤去。 叠加两阶振型，计算梁的挠度随时间的变化。 梁上短时施加分布载荷，随后撤去。 叠加两阶振型，计算梁的挠度随时间的变化。"><summary><img loading="lazy" src="/benchmarks/assets/dy_devo5/dy_devo5.png" alt="">
@@ -260,7 +260,7 @@
  <dt>AgentFEM</dt><dd>0.235140859 m</dd><dt>Cast3M 2026 计算记录</dt><dd>0.233613822 m</dd><dt>w_2 · AgentFEM / Cast3M</dt><dd>-0.237441179 / -0.238499754 m</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>挠度相对跨度放大 16.6 倍。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-dy_devo5.zip" href="/benchmarks/downloads/AgentFEM-dy_devo5.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="dy_devo6" data-tags="S C D P t code" data-terms="dy_devo6 dy_devo6 Contact dynamics Two impacts on a yielding stop The second impact starts with the permanent indentation left by the first. 连续撞击下挡块的塑性变形 Solid Mechanics 固体力学 Contact &amp; interfaces 接触与界面 Dynamics 动力学 振动 Plasticity 塑性 塑形 Transient 瞬态 Downloadable 可下载源码 连续撞击下挡块的塑性变形 第一次撞击使挡块留下凹痕，第二次撞击从这一状态开始。 保留永久变形，分别计算两次撞击和回弹。 第一次撞击使挡块留下凹痕，第二次撞击从这一状态开始。 保留永久变形，分别计算两次撞击和回弹。"><summary><img loading="lazy" src="/benchmarks/assets/dy_devo6/dy_devo6.png" alt="">
@@ -275,7 +275,7 @@
  <dt>AgentFEM</dt><dd>0.00350193257 无量纲</dd><dt>Cast3M 2026 计算记录</dt><dd>0.00351228601 无量纲</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>接触为示意，红箭头表示永久变形。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-dy_devo6.zip" href="/benchmarks/downloads/AgentFEM-dy_devo6.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="dyna11" data-tags="S D t a" data-terms="dyna11 dyna11 Transient dynamics Pressure step inside a thick cylinder Three radial gauges track the first displacement peak and subsequent oscillation. 内压突增时厚壁圆筒的振动 Solid Mechanics 固体力学 Dynamics 动力学 振动 Transient 瞬态 Axisymmetric 轴对称 内压突增时厚壁圆筒的振动 圆筒内壁突然受到恒定压力。 在三个位置跟踪径向位移，比较首次峰值与静力位移。 圆筒内壁突然受到恒定压力。 在三个位置跟踪径向位移，比较首次峰值与静力位移。"><summary><img loading="lazy" src="/benchmarks/assets/dyna11/dyna11.png" alt="">
@@ -304,7 +304,7 @@
  <dt>AgentFEM</dt><dd>10.6601649 模型长度单位</dd><dt>Cast3M 2026 计算记录</dt><dd>10.6601649 模型长度单位</dd><dt>uy_2 · AgentFEM / Cast3M</dt><dd>11.2885863 / 11.2885863 original</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>振动相对整体运动放大。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-dyna12.zip" href="/benchmarks/downloads/AgentFEM-dyna12.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="dyna5" data-tags="S D m d3 code" data-terms="dyna5 dyna5 Structural vibration Two bending planes of a fixed beam The first two modes bend about different principal axes of a clamped beam. 两端固支梁在两个方向上的弯曲振动 Solid Mechanics 固体力学 Dynamics 动力学 振动 Modal 模态 3D 三维 3d Downloadable 可下载源码 两端固支梁在两个方向上的弯曲振动 梁的前两阶振动分别绕截面的两个主轴弯曲。 用降阶模型计算两端固支时的固有频率。 梁的前两阶振动分别绕截面的两个主轴弯曲。 用降阶模型计算两端固支时的固有频率。"><summary><img loading="lazy" src="/benchmarks/assets/dyna5/dyna5.png" alt="">
@@ -319,7 +319,7 @@
  <dt>AgentFEM</dt><dd>0.650830029 Hz</dd><dt>Cast3M 2026 计算记录</dt><dd>0.650866697 Hz</dd><dt>free_free_1 · AgentFEM / Cast3M</dt><dd>0.650334802 / 0.650715019 Hz</dd><dt>fixed_free_1 · AgentFEM / Cast3M</dt><dd>0.650582091 / 0.650790747 Hz</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>各振型单独缩放，不按实际时间播放。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-dyna5.zip" href="/benchmarks/downloads/AgentFEM-dyna5.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="dyna6" data-tags="S D m d3 code" data-terms="dyna6 dyna6 Structural vibration Bending modes of a cantilever A probe near 78.3% of the span barely moves in the second bending mode. 悬臂梁的弯曲振型与振动节点 Solid Mechanics 固体力学 Dynamics 动力学 振动 Modal 模态 3D 三维 3d Downloadable 可下载源码 悬臂梁的弯曲振型与振动节点 悬臂梁以第二阶振型振动时，靠近自由端有一点几乎不动。 计算弯曲振型，观察距固定端约 78% 梁长处的位移。 悬臂梁以第二阶振型振动时，靠近自由端有一点几乎不动。 计算弯曲振型，观察距固定端约 78% 梁长处的位移。"><summary><img loading="lazy" src="/benchmarks/assets/dyna6/dyna6.png" alt="">
@@ -334,7 +334,7 @@
  <dt>AgentFEM</dt><dd>17.7035752 Hz</dd><dt>Cast3M 2026 计算记录</dt><dd>17.7035752 Hz</dd><dt>interval_f2 · AgentFEM / Cast3M</dt><dd>110.706858 / 110.706858 Hz</dd><dt>proximity_f1 · AgentFEM / Cast3M</dt><dd>17.7035752 / 17.7035752 Hz</dd><dt>proximity_f2 · AgentFEM / Cast3M</dt><dd>110.706858 / 110.706858 Hz</dd><dt>lanczos_f1 · AgentFEM / Cast3M</dt><dd>17.7035752 / 17.7035752 Hz</dd><dt>lanczos_f2 · AgentFEM / Cast3M</dt><dd>110.706858 / 110.706858 Hz</dd><dt>arnoldi_f1 · AgentFEM / Cast3M</dt><dd>17.7035752 / 17.7035752 Hz</dd><dt>arnoldi_f2 · AgentFEM / Cast3M</dt><dd>110.706858 / 110.706858 Hz</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>各振型单独缩放，不按实际时间播放。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-dyna6.zip" href="/benchmarks/downloads/AgentFEM-dyna6.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="dyna_nl1" data-tags="S D t code" data-terms="dyna_nl1 dyna_nl1 Nonlinear dynamics Release of a prestretched bar A 250 kg tip mass oscillates after a 0.2 m transverse lift under 500 N of preload. 预拉杆端部重物的自由振动 Solid Mechanics 固体力学 Dynamics 动力学 振动 Transient 瞬态 Downloadable 可下载源码 预拉杆端部重物的自由振动 在杆上施加 500 N 预拉力，将端部重物横向移开 0.2 米后释放。 跟踪重物的横向位移，计算振动周期。 在杆上施加 500 N 预拉力，将端部重物横向移开 0.2 米后释放。 跟踪重物的横向位移，计算振动周期。"><summary><img loading="lazy" src="/benchmarks/assets/dyna_nl1/dyna_nl1.png" alt="">
@@ -349,7 +349,7 @@
  <dt>AgentFEM</dt><dd>0.266 s</dd><dt>Cast3M 2026 计算记录</dt><dd>0.266 s</dd><dt>amplitude · AgentFEM / Cast3M</dt><dd>0.199921822 / 0.199996933 m</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>抬升过程放慢，未显示轴向位移。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-dyna_nl1.zip" href="/benchmarks/downloads/AgentFEM-dyna_nl1.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="elas1" data-tags="S E a code" data-terms="elas1 elas1 Axisymmetric shells Expansion of a hemispherical shell Pressure, self-weight and a radial edge load act on a spherical shell. 半球壳在内压、自重和边缘力下的变形 Solid Mechanics 固体力学 Elasticity 弹性 Axisymmetric 轴对称 Downloadable 可下载源码 半球壳在内压、自重和边缘力下的变形 球壳同时承受压力、自重和边缘径向力。 叠加各项载荷，求 B 点的径向位移。 球壳同时承受压力、自重和边缘径向力。 叠加各项载荷，求 B 点的径向位移。"><summary><img loading="lazy" src="/benchmarks/assets/elas1/elas1.png" alt="">
@@ -364,7 +364,7 @@
  <dt>AgentFEM</dt><dd>4.66853728 µm</dd><dt>Cast3M 2026 计算记录</dt><dd>4.66853728 µm</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>静力变形最多放大 4 万倍。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-elas1.zip" href="/benchmarks/downloads/AgentFEM-elas1.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="elas11" data-tags="S H X E H a code" data-terms="elas11 elas11 Thermoelasticity Thermal expansion of a curved vessel NAFEMS LE11  ·  A prescribed temperature distribution loads an axisymmetric solid. 非均匀温度场下容器壁的热应力 Solid Mechanics 固体力学 Heat Transfer 传热 Multiphysics 多物理场 Elasticity 弹性 Heat Transfer 传热 Axisymmetric 轴对称 Downloadable 可下载源码 非均匀温度场下容器壁的热应力 容器壁各处温度不同，热膨胀受到相邻区域的约束。 按 NAFEMS LE11 给定的温度分布计算轴向应力。 容器壁各处温度不同，热膨胀受到相邻区域的约束。 按 NAFEMS LE11 给定的温度分布计算轴向应力。"><summary><img loading="lazy" src="/benchmarks/assets/elas11/elas11.png" alt="">
@@ -379,7 +379,7 @@
  <dt>AgentFEM</dt><dd>-104.643453 MPa</dd><dt>Cast3M 2026 计算记录</dt><dd>-103.435923 MPa</dd><dt>ur_B · AgentFEM / Cast3M</dt><dd>0.000766816718 / 0.000766757966 m</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>部分对照量偏差超过 1%。动画仅改变位移倍率。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-elas11.zip" href="/benchmarks/downloads/AgentFEM-elas11.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="elas13" data-tags="S E d3 code" data-terms="elas13 elas13 Beam bending Beam on an elastic foundation A pinned beam carries a distributed load, central force and opposing end moments. 弹性地基梁的挠度 Solid Mechanics 固体力学 Elasticity 弹性 3D 三维 3d Downloadable 可下载源码 弹性地基梁的挠度 铰支梁承受分布载荷、跨中集中力和方向相反的端弯矩。 考虑地基的弹性支承作用，计算 D 点的竖向位移。 铰支梁承受分布载荷、跨中集中力和方向相反的端弯矩。 考虑地基的弹性支承作用，计算 D 点的竖向位移。"><summary><img loading="lazy" src="/benchmarks/assets/elas13/elas13.png" alt="">
@@ -394,7 +394,7 @@
  <dt>AgentFEM</dt><dd>-0.00435679082 m</dd><dt>Cast3M 2026 计算记录</dt><dd>-0.00438084932 m</dd><dt>rz_A · AgentFEM / Cast3M</dt><dd>-0.00315602621 / -0.0031525036 rad</dd><dt>fy_A · AgentFEM / Cast3M</dt><dd>11586.4696 / 11558.8809 N</dd><dt>mz_D · AgentFEM / Cast3M</dt><dd>33452.8458 / 33407.1644 N m</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>变形最多放大 180 倍，图中省略端弯矩。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-elas13.zip" href="/benchmarks/downloads/AgentFEM-elas13.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="elas2" data-tags="S E d3 code" data-terms="elas2 elas2 Shell bending Pinching a long cylindrical shell A point force acts at the crown. The far end is clamped. 集中力作用下长圆柱壳的变形 Solid Mechanics 固体力学 Elasticity 弹性 3D 三维 3d Downloadable 可下载源码 集中力作用下长圆柱壳的变形 圆柱壳远端固定，顶部受到集中力。 计算壳体弯曲引起的顶部位移。 圆柱壳远端固定，顶部受到集中力。 计算壳体弯曲引起的顶部位移。"><summary><img loading="lazy" src="/benchmarks/assets/elas2/elas2.png" alt="">
@@ -409,7 +409,7 @@
  <dt>AgentFEM</dt><dd>-1.13942651 模型长度单位</dd><dt>Cast3M 2026 计算记录</dt><dd>-1.13942651 模型长度单位</dd><dt>ux_base · AgentFEM / Cast3M</dt><dd>-6.65836257e-20 / 0 original</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>静力变形最多放大 3 倍。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-elas2.zip" href="/benchmarks/downloads/AgentFEM-elas2.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="elas20" data-tags="S E d2 code" data-terms="elas20 elas20 Pipe mechanics Expansion of a pressurized elbow A 15 MPa internal pressure acts on a 90° elbow and both straight runs. 内压下直角弯管的变形 Solid Mechanics 固体力学 Elasticity 弹性 2D 二维 2d Downloadable 可下载源码 内压下直角弯管的变形 弯头与两侧直管同时承受 15 MPa 内压。 计算管道中心线的变形，读取 B 点水平位移。 弯头与两侧直管同时承受 15 MPa 内压。 计算管道中心线的变形，读取 B 点水平位移。"><summary><img loading="lazy" src="/benchmarks/assets/elas20/elas20.png" alt="">
@@ -424,7 +424,7 @@
  <dt>AgentFEM</dt><dd>0.000822691795 m</dd><dt>Cast3M 2026 计算记录</dt><dd>0.000822691795 m</dd><dt>uy_B · AgentFEM / Cast3M</dt><dd>0.000822691795 / 0.000822691795 m</dd><dt>ux_Bp · AgentFEM / Cast3M</dt><dd>0.000137543562 / 0.000137543562 m</dd><dt>uy_Bp · AgentFEM / Cast3M</dt><dd>0.000822691795 / 0.000822691795 m</dd><dt>uy_Ap · AgentFEM / Cast3M</dt><dd>0.000685148233 / 0.000685148233 m</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>中心线变形最多放大 820 倍，曲线为原值。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-elas20.zip" href="/benchmarks/downloads/AgentFEM-elas20.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="elas3" data-tags="S E d3 code" data-terms="elas3 elas3 Shell bending Pinching a short cylindrical shell The end is free to move under a concentrated crown load. 端部可自由移动的短圆柱壳受压变形 Solid Mechanics 固体力学 Elasticity 弹性 3D 三维 3d Downloadable 可下载源码 端部可自由移动的短圆柱壳受压变形 短圆柱壳顶部受集中力，端部可自由移动。 求顶部位移，观察壳体变形。 短圆柱壳顶部受集中力，端部可自由移动。 求顶部位移，观察壳体变形。"><summary><img loading="lazy" src="/benchmarks/assets/elas3/elas3.png" alt="">
@@ -439,7 +439,7 @@
  <dt>AgentFEM</dt><dd>-0.452142198 模型长度单位</dd><dt>Cast3M 2026 计算记录</dt><dd>-0.452137002 模型长度单位</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>静力变形最多放大 4 倍。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-elas3.zip" href="/benchmarks/downloads/AgentFEM-elas3.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="elas4" data-tags="S E d3 code" data-terms="elas4 elas4 Shell torsion Torsion of a folded Z-section Opposing flange forces twist a thin open section with restrained root translations. Z 形薄壁构件的扭转应力 Solid Mechanics 固体力学 Elasticity 弹性 3D 三维 3d Downloadable 可下载源码 Z 形薄壁构件的扭转应力 在上下翼缘施加方向相反的力，限制根部平移。 计算开口截面扭转时 A 点的正应力。 在上下翼缘施加方向相反的力，限制根部平移。 计算开口截面扭转时 A 点的正应力。"><summary><img loading="lazy" src="/benchmarks/assets/elas4/elas4.png" alt="">
@@ -454,7 +454,7 @@
  <dt>AgentFEM</dt><dd>-108.296552 MPa</dd><dt>Cast3M 2026 计算记录</dt><dd>-112.726944 MPa</dd><dt>uz_tip · AgentFEM / Cast3M</dt><dd>-0.0304426174 / -0.0316979331 m</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>部分对照量偏差超过 1%。变形最多放大 22 倍。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-elas4.zip" href="/benchmarks/downloads/AgentFEM-elas4.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="elas7" data-tags="S E a code" data-terms="elas7 elas7 Axisymmetric shells Cylinder and spherical cap junction A pressure of 1 MPa acts on the cap and upper cylinder. The base is fixed. 筒体与球形封头连接处的应力 Solid Mechanics 固体力学 Elasticity 弹性 Axisymmetric 轴对称 Downloadable 可下载源码 筒体与球形封头连接处的应力 固定筒底，在封头和筒体上部施加 1 MPa 压力。 计算连接区域的变形和轴向应力。 固定筒底，在封头和筒体上部施加 1 MPa 压力。 计算连接区域的变形和轴向应力。"><summary><img loading="lazy" src="/benchmarks/assets/elas7/elas7.png" alt="">
@@ -469,7 +469,7 @@
  <dt>AgentFEM</dt><dd>-312.207531 MPa</dd><dt>Cast3M 2026 计算记录</dt><dd>-312.207531 MPa</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>静力变形最多放大 330 倍。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-elas7.zip" href="/benchmarks/downloads/AgentFEM-elas7.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="elas8" data-tags="S E d2 code" data-terms="elas8 elas8 Plane stress Stress around an elliptical opening NAFEMS LE1  ·  Curved nine-node quadrilaterals resolve a quarter of the membrane. 椭圆孔边缘的应力集中 Solid Mechanics 固体力学 Elasticity 弹性 2D 二维 2d Downloadable 可下载源码 椭圆孔边缘的应力集中 带椭圆孔的薄板在面内受力，孔边应力分布不均。 利用对称性建立四分之一模型，用九节点单元计算孔边应力。 带椭圆孔的薄板在面内受力，孔边应力分布不均。 利用对称性建立四分之一模型，用九节点单元计算孔边应力。"><summary><img loading="lazy" src="/benchmarks/assets/elas8/elas8.png" alt="">
@@ -484,7 +484,7 @@
  <dt>AgentFEM</dt><dd>92.9429568 MPa</dd><dt>Cast3M 2026 计算记录</dt><dd>93.5476481 MPa</dd><dt>uy_B · AgentFEM / Cast3M</dt><dd>0.000545495645 / 0.000545846122 m</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>NAFEMS LE1，动画只改变位移倍率。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-elas8.zip" href="/benchmarks/downloads/AgentFEM-elas8.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="endoaxi1" data-tags="S F a code" data-terms="endoaxi1 endoaxi1 Axial tension A cylinder below damage onset Three tensile states in an axisymmetric cylinder show yielding without damage. 圆柱拉伸时的屈服与损伤起点 Solid Mechanics 固体力学 Fracture &amp; damage 断裂与损伤 Axisymmetric 轴对称 Downloadable 可下载源码 圆柱拉伸时的屈服与损伤起点 圆柱受拉后出现塑性变形，材料是否已经损伤？ 比较三个加载阶段的应力和损伤变量。 圆柱受拉后出现塑性变形，材料是否已经损伤？ 比较三个加载阶段的应力和损伤变量。"><summary><img loading="lazy" src="/benchmarks/assets/endoaxi1/endoaxi1.png" alt="">
@@ -499,7 +499,7 @@
  <dt>AgentFEM</dt><dd>407674894 Pa</dd><dt>Cast3M 2026 计算记录</dt><dd>407675045 Pa</dd><dt>p_1 · AgentFEM / Cast3M</dt><dd>0.000546420804 / 0.000546419766 1</dd><dt>p_2 · AgentFEM / Cast3M</dt><dd>0.0111590351 / 0.011159033 1</dd><dt>s_1 · AgentFEM / Cast3M</dt><dd>354327265 / 354327342 Pa</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>本次加载未达到损伤起点。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-endoaxi1.zip" href="/benchmarks/downloads/AgentFEM-endoaxi1.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="endoaxi2" data-tags="S F d3 code" data-terms="endoaxi2 endoaxi2 Lemaitre damage Damage during heated extension A quarter-cylinder model follows the rise of scalar damage under axial extension. 加热拉伸时圆柱的损伤演化 Solid Mechanics 固体力学 Fracture &amp; damage 断裂与损伤 3D 三维 3d Downloadable 可下载源码 加热拉伸时圆柱的损伤演化 圆柱在高温下沿轴向拉长。 用四分之一模型计算拉伸过程中损伤变量的变化。 圆柱在高温下沿轴向拉长。 用四分之一模型计算拉伸过程中损伤变量的变化。"><summary><img loading="lazy" src="/benchmarks/assets/endoaxi2/endoaxi2.png" alt="">
@@ -514,7 +514,7 @@
  <dt>AgentFEM</dt><dd>0.0814433818 无量纲</dd><dt>Cast3M 2026 计算记录</dt><dd>0.082329792 无量纲</dd><dt>p_4 · AgentFEM / Cast3M</dt><dd>0.114134451 / 0.114298612 1</dd><dt>s_4 · AgentFEM / Cast3M</dt><dd>389062378 / 388185406 Pa</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>部分偏差超过 1%。损伤变量不代表裂纹面积。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-endoaxi2.zip" href="/benchmarks/downloads/AgentFEM-endoaxi2.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="endoaxi3" data-tags="S F d3 code" data-terms="endoaxi3 endoaxi3 Lemaitre damage Damage during heated compression The heated cylinder shortens while its sides remain free to expand. 受热圆柱轴向压缩时的材料损伤 Solid Mechanics 固体力学 Fracture &amp; damage 断裂与损伤 3D 三维 3d Downloadable 可下载源码 受热圆柱轴向压缩时的材料损伤 压缩加热后的圆柱，允许侧面自由膨胀。 沿加载过程计算材料损伤。 压缩加热后的圆柱，允许侧面自由膨胀。 沿加载过程计算材料损伤。"><summary><img loading="lazy" src="/benchmarks/assets/endoaxi3/endoaxi3.png" alt="">
@@ -529,7 +529,7 @@
  <dt>AgentFEM</dt><dd>0.0123721286 无量纲</dd><dt>Cast3M 2026 计算记录</dt><dd>0.0124415994 无量纲</dd><dt>p_2 · AgentFEM / Cast3M</dt><dd>0.0197269211 / 0.019737897 1</dd><dt>s_2 · AgentFEM / Cast3M</dt><dd>-357842393 / -357792315 Pa</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>损伤变量不代表裂纹面积。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-endoaxi3.zip" href="/benchmarks/downloads/AgentFEM-endoaxi3.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="endocp1" data-tags="S F d2 code" data-terms="endocp1 endocp1 Plane stress A thin strip below damage onset A plane-stress coupon stretches to 0.5 mm. Plastic strain accumulates while D stays zero. 薄板拉伸时的塑性变形与损伤 Solid Mechanics 固体力学 Fracture &amp; damage 断裂与损伤 2D 二维 2d Downloadable 可下载源码 薄板拉伸时的塑性变形与损伤 薄板试样伸长 0.5 毫米后已发生塑性变形。 按平面应力条件计算应力，检查损伤变量是否仍为零。 薄板试样伸长 0.5 毫米后已发生塑性变形。 按平面应力条件计算应力，检查损伤变量是否仍为零。"><summary><img loading="lazy" src="/benchmarks/assets/endocp1/endocp1.png" alt="">
@@ -544,7 +544,7 @@
  <dt>AgentFEM</dt><dd>407674893 Pa</dd><dt>Cast3M 2026 计算记录</dt><dd>407983528 Pa</dd><dt>p_1 · AgentFEM / Cast3M</dt><dd>0.000546420804 / 0.00054653029 1</dd><dt>p_2 · AgentFEM / Cast3M</dt><dd>0.011159035 / 0.0112693643 1</dd><dt>s_1 · AgentFEM / Cast3M</dt><dd>354327265 / 354328218 Pa</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>图中各点为保存的计算结果。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-endocp1.zip" href="/benchmarks/downloads/AgentFEM-endocp1.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="flam1" data-tags="S E b d2 code" data-terms="flam1 flam1 Structural stability Buckling of a compressed strip A static end load supplies the axial force for the first stability eigenmode. 薄板受轴向压力时的屈曲 Solid Mechanics 固体力学 Elasticity 弹性 Buckling 屈曲 2D 二维 2d Downloadable 可下载源码 薄板受轴向压力时的屈曲 从端部压缩薄板，求开始失稳时的载荷。 先求轴向内力，再计算第一阶屈曲载荷系数。 从端部压缩薄板，求开始失稳时的载荷。 先求轴向内力，再计算第一阶屈曲载荷系数。"><summary><img loading="lazy" src="/benchmarks/assets/flam1/flam1.png" alt="">
@@ -559,7 +559,7 @@
  <dt>AgentFEM</dt><dd>41.1233864 无量纲</dd><dt>Cast3M 2026 计算记录</dt><dd>41.1233864 无量纲</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>展示放大的屈曲模态，并非倒塌过程。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-flam1.zip" href="/benchmarks/downloads/AgentFEM-flam1.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="four1" data-tags="S E b a code" data-terms="four1 four1 Shell stability Pressure buckling of a thin cylinder Allowing the pressure direction to follow the wall lowers the critical load. 压力方向对薄壁圆筒屈曲的影响 Solid Mechanics 固体力学 Elasticity 弹性 Buckling 屈曲 Axisymmetric 轴对称 Downloadable 可下载源码 压力方向对薄壁圆筒屈曲的影响 筒壁变形后，压力方向是否随之改变会影响临界载荷。 比较两种压力方向假设下圆截面变成椭圆的临界条件。 筒壁变形后，压力方向是否随之改变会影响临界载荷。 比较两种压力方向假设下圆截面变成椭圆的临界条件。"><summary><img loading="lazy" src="/benchmarks/assets/four1/four1.png" alt="">
@@ -574,7 +574,7 @@
  <dt>AgentFEM</dt><dd>0.00000666666667 无量纲</dd><dt>Cast3M 2026 计算记录</dt><dd>0.00000666666637 无量纲</dd><dt>lambda_2 · AgentFEM / Cast3M</dt><dd>0.00000499999958 / 0.00000499999935 1</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>仅显示失稳模态，不含屈曲后过程。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-four1.zip" href="/benchmarks/downloads/AgentFEM-four1.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="fsi4" data-tags="S L X D m code" data-terms="fsi4 fsi4 Fluid–structure modes Water between two flexible shells Water inertia couples two spring-supported cylinders in the first angular harmonic. 水与双层圆柱壳的耦合振动 Solid Mechanics 固体力学 Fluid Mechanics 流体力学 Multiphysics 多物理场 Dynamics 动力学 振动 Modal 模态 Downloadable 可下载源码 水与双层圆柱壳的耦合振动 两个弹簧支承的圆柱壳之间充满水，一侧振动会带动另一侧。 考虑水的惯性，计算耦合系统的最低固有频率。 两个弹簧支承的圆柱壳之间充满水，一侧振动会带动另一侧。 考虑水的惯性，计算耦合系统的最低固有频率。"><summary><img loading="lazy" src="/benchmarks/assets/fsi4/fsi4.png" alt="">
@@ -589,7 +589,7 @@
  <dt>AgentFEM</dt><dd>18.6468991 Hz</dd><dt>Cast3M 2026 计算记录</dt><dd>18.6466262 Hz</dd><dt>f2 · AgentFEM / Cast3M</dt><dd>56.0469329 / 56.0832448 Hz</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>俯视图中两壳的振幅分别放大。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-fsi4.zip" href="/benchmarks/downloads/AgentFEM-fsi4.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="guionnet_tra" data-tags="S d2 d3 v p" data-terms="guionnet_tra guionnet_tra Viscoplasticity Solid and membrane in tension Guionnet flow under monotone loading: a free solid and a plane-stress reduction. 单轴拉伸中实体与薄膜模型的反力 Solid Mechanics 固体力学 2D 二维 2d 3D 三维 3d Viscous materials 黏性材料 viscosity viscous 粘性 黏性 Viscoplasticity 黏塑性 粘塑性 viscoplastic 单轴拉伸中实体与薄膜模型的反力 用实体和薄膜两种模型模拟同一种黏塑性材料的拉伸。 采用 Guionnet 模型，比较两种计算得到的拉伸反力。 用实体和薄膜两种模型模拟同一种黏塑性材料的拉伸。 采用 Guionnet 模型，比较两种计算得到的拉伸反力。"><summary><img loading="lazy" src="/benchmarks/assets/guionnet_tra/guionnet_tra.png" alt="">
@@ -618,7 +618,7 @@
  <dt>AgentFEM</dt><dd>0.00000119047619 m</dd><dt>Cast3M 2026 计算记录</dt><dd>0.00000119047619 m</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>张开量最多放大 50 万倍。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-joi22.zip" href="/benchmarks/downloads/AgentFEM-joi22.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="joi41" data-tags="S C" data-terms="joi41 joi41 Elastic interfaces Tension across a stiff joint A continuous block and a joined pair carry the same tensile force. 高刚度接缝对拉伸变形的影响 Solid Mechanics 固体力学 Contact &amp; interfaces 接触与界面 高刚度接缝对拉伸变形的影响 整体试块与带接缝的试块受到相同拉力。 比较两者沿拉伸方向的位移。 整体试块与带接缝的试块受到相同拉力。 比较两者沿拉伸方向的位移。"><summary><img loading="lazy" src="/benchmarks/assets/joi41/joi41.png" alt="">
@@ -647,7 +647,7 @@
  <dt>AgentFEM</dt><dd>1.05e+24 Pa</dd><dt>Cast3M 2026 计算记录</dt><dd>1.05e+24 Pa</dd><dt>THET_mesh · AgentFEM / Cast3M</dt><dd>1.05e+24 / 1.05e+24 Pa</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>等效热载荷不是残余应力。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-joi44.zip" href="/benchmarks/downloads/AgentFEM-joi44.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="joi45" data-tags="S C d3 code" data-terms="joi45 joi45 Elastic interfaces Shear of an orthotropic joint An in-plane force acts on one face of a rotated square. The other face is fixed. 正交各向异性界面的剪切滑移 Solid Mechanics 固体力学 Contact &amp; interfaces 接触与界面 3D 三维 3d Downloadable 可下载源码 正交各向异性界面的剪切滑移 方形界面一侧固定，另一侧承受面内剪力。 考虑材料主方向与载荷方向的夹角，求水平位移。 方形界面一侧固定，另一侧承受面内剪力。 考虑材料主方向与载荷方向的夹角，求水平位移。"><summary><img loading="lazy" src="/benchmarks/assets/joi45/joi45.png" alt="">
@@ -662,7 +662,7 @@
  <dt>AgentFEM</dt><dd>3.4161418e-7 m</dd><dt>Cast3M 2026 计算记录</dt><dd>3.4161418e-7 m</dd><dt>uy_IA1 · AgentFEM / Cast3M</dt><dd>4.87450985e-7 / 4.87450985e-7 m</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>滑移最多放大 130 万倍。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-joi45.zip" href="/benchmarks/downloads/AgentFEM-joi45.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="norton_cis1" data-tags="S d2 t v c code" data-terms="norton_cis1 norton_cis1 Norton–Bailey creep Creep under steady shear A constant shear stress drives time-dependent slip in a plane-strain element. 恒定剪应力下的蠕变 Solid Mechanics 固体力学 2D 二维 2d Transient 瞬态 Viscous materials 黏性材料 viscosity viscous 粘性 黏性 Creep 蠕变 Downloadable 可下载源码 恒定剪应力下的蠕变 保持剪应力不变，材料仍会随时间发生剪切变形。 在平面应变条件下用 Norton–Bailey 模型计算蠕变。 保持剪应力不变，材料仍会随时间发生剪切变形。 在平面应变条件下用 Norton–Bailey 模型计算蠕变。"><summary><img loading="lazy" src="/benchmarks/assets/norton_cis1/norton_cis1.png" alt="">
@@ -677,7 +677,7 @@
  <dt>AgentFEM</dt><dd>0.00165230402 无量纲</dd><dt>Cast3M 2026 计算记录</dt><dd>0.0016524091 无量纲</dd><dt>sxy_end · AgentFEM / Cast3M</dt><dd>70000000 / 69985827 Pa</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>示意图放大了滑移量。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-norton_cis1.zip" href="/benchmarks/downloads/AgentFEM-norton_cis1.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="norton_tra1" data-tags="S t d3 v c code" data-terms="norton_tra1 norton_tra1 Norton creep Axial creep at constant force A 500 kN pull on a 100 mm square section holds the axial stress at 50 MPa. 恒定拉力下的轴向蠕变 Solid Mechanics 固体力学 Transient 瞬态 3D 三维 3d Viscous materials 黏性材料 viscosity viscous 粘性 黏性 Creep 蠕变 Downloadable 可下载源码 恒定拉力下的轴向蠕变 方形截面杆承受 500 kN 拉力，轴向应力应保持在 50 MPa。 用 Norton 模型计算伸长过程，核对各时刻的应力。 方形截面杆承受 500 kN 拉力，轴向应力应保持在 50 MPa。 用 Norton 模型计算伸长过程，核对各时刻的应力。"><summary><img loading="lazy" src="/benchmarks/assets/norton_tra1/norton_tra1.png" alt="">
@@ -692,7 +692,7 @@
  <dt>AgentFEM</dt><dd>1.43995926e-13 无量纲</dd><dt>题设误差上限</dt><dd>0.0012 无量纲</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>伸长为示意，曲线包含 59 个状态。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-norton_tra1.zip" href="/benchmarks/downloads/AgentFEM-norton_tra1.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="ohno2" data-tags="S E a code" data-terms="ohno2 ohno2 Model comparison Shell and solid under a ring load A short elastic loading path compares the radial tip motion of two cylinder models. 环形载荷下圆筒的径向变形 Solid Mechanics 固体力学 Elasticity 弹性 Axisymmetric 轴对称 Downloadable 可下载源码 环形载荷下圆筒的径向变形 同一圆筒分别采用壳单元和实体单元建模。 逐步施加环形载荷，比较端部径向位移。 同一圆筒分别采用壳单元和实体单元建模。 逐步施加环形载荷，比较端部径向位移。"><summary><img loading="lazy" src="/benchmarks/assets/ohno2/ohno2.png" alt="">
@@ -707,7 +707,7 @@
  <dt>AgentFEM</dt><dd>0.0000222273811 m</dd><dt>Cast3M 2026 计算记录</dt><dd>0.0000222273811 m</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>仅比较弹性阶段。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-ohno2.zip" href="/benchmarks/downloads/AgentFEM-ohno2.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="orth6" data-tags="S E d2 code" data-terms="orth6 orth6 Orthotropy Off-axis tension in a single ply A clamped square lamina carries an edge traction at 30° to its material axis. 单层复合材料板的偏轴拉伸 Solid Mechanics 固体力学 Elasticity 弹性 2D 二维 2d Downloadable 可下载源码 单层复合材料板的偏轴拉伸 方板一边固定，拉力方向与材料主轴成 30°。 按正交各向异性材料计算板的变形，核对最大相对误差。 方板一边固定，拉力方向与材料主轴成 30°。 按正交各向异性材料计算板的变形，核对最大相对误差。"><summary><img loading="lazy" src="/benchmarks/assets/orth6/orth6.png" alt="">
@@ -722,7 +722,7 @@
  <dt>AgentFEM</dt><dd>0.00911011828 无量纲</dd><dt>题设误差上限</dt><dd>0.01 无量纲</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>动画仅改变变形倍率。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-orth6.zip" href="/benchmarks/downloads/AgentFEM-orth6.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="plas1" data-tags="S P d2 code" data-terms="plas1 plas1 Plane stress A strip in plastic bending Eight quadrilateral cells resolve the final stress profile through a 100 mm strip. 薄板塑性弯曲时的截面应力 Solid Mechanics 固体力学 Plasticity 塑性 塑形 2D 二维 2d Downloadable 可下载源码 薄板塑性弯曲时的截面应力 薄板逐渐弯曲，截面各处先后屈服。 沿厚度划分八个单元，根据截面应力计算单位宽度弯矩。 薄板逐渐弯曲，截面各处先后屈服。 沿厚度划分八个单元，根据截面应力计算单位宽度弯矩。"><summary><img loading="lazy" src="/benchmarks/assets/plas1/plas1.png" alt="">
@@ -737,7 +737,7 @@
  <dt>AgentFEM</dt><dd>1085.05394 kN</dd><dt>Cast3M 2026 计算记录</dt><dd>1085.05205 kN</dd><dt>M1 · AgentFEM / Cast3M</dt><dd>811.081731 / 811.081731 kN</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>动画扫描最终截面。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-plas1.zip" href="/benchmarks/downloads/AgentFEM-plas1.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="plas10" data-tags="S P d3 code" data-terms="plas10 plas10 Modified Cam-Clay Isotropic compaction of clay Equal shortening in all three directions drives a single hexahedron past first yield. 黏土在等向压缩下的屈服 Solid Mechanics 固体力学 Plasticity 塑性 塑形 3D 三维 3d Downloadable 可下载源码 黏土在等向压缩下的屈服 从三个方向等量压缩黏土试样。 采用修正剑桥模型计算屈服前后的正应力。 从三个方向等量压缩黏土试样。 采用修正剑桥模型计算屈服前后的正应力。"><summary><img loading="lazy" src="/benchmarks/assets/plas10/plas10.png" alt="">
@@ -752,7 +752,7 @@
  <dt>AgentFEM</dt><dd>-6.49039878 MPa</dd><dt>Cast3M 2026 计算记录</dt><dd>-6.49039878 MPa</dd><dt>evp_200 · AgentFEM / Cast3M</dt><dd>-0.00719368538 / -0.00719368538 1</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>图中压缩为正，变形放大。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-plas10.zip" href="/benchmarks/downloads/AgentFEM-plas10.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="plas11" data-tags="S P code" data-terms="plas11 plas11 Section mechanics Moment sharing in a built-up section A solid core, two strips and four fibers bend at the same prescribed curvature. 组合截面的弯矩分配 Solid Mechanics 固体力学 Plasticity 塑性 塑形 Downloadable 可下载源码 组合截面的弯矩分配 芯材、两块板和四根纤维按相同曲率弯曲。 分别计算各部分承担的弯矩，再求截面总弯矩。 芯材、两块板和四根纤维按相同曲率弯曲。 分别计算各部分承担的弯矩，再求截面总弯矩。"><summary><img loading="lazy" src="/benchmarks/assets/plas11/plas11.png" alt="">
@@ -767,7 +767,7 @@
  <dt>AgentFEM</dt><dd>3851528740 N·m</dd><dt>Cast3M 2026 计算记录</dt><dd>3850657400 N·m</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>仅展示保存的加载点。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-plas11.zip" href="/benchmarks/downloads/AgentFEM-plas11.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="plas12" data-tags="S H X P H a code" data-terms="plas12 plas12 Thermoplasticity A heated pipe under axial restraint An axisymmetric continuum tracks the compressive stress as the material heats up. 轴向受限管道升温时的热应力 Solid Mechanics 固体力学 Heat Transfer 传热 Multiphysics 多物理场 Plasticity 塑性 塑形 Heat Transfer 传热 Axisymmetric 轴对称 Downloadable 可下载源码 轴向受限管道升温时的热应力 管道受热后不能沿轴向自由伸长，管壁产生压应力。 分八步升温，计算应力与应变曲线下的面积。 管道受热后不能沿轴向自由伸长，管壁产生压应力。 分八步升温，计算应力与应变曲线下的面积。"><summary><img loading="lazy" src="/benchmarks/assets/plas12/plas12.png" alt="">
@@ -782,7 +782,7 @@
  <dt>AgentFEM</dt><dd>32.9336419 MPa</dd><dt>Cast3M 2026 计算记录</dt><dd>32.7557673 MPa</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>管壁为示意。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-plas12.zip" href="/benchmarks/downloads/AgentFEM-plas12.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="plas13" data-tags="S P d3 code" data-terms="plas13 plas13 Plastic hinge A column with a yielding base A lateral tip force bends the column and turns the nonlinear hinge at its base. 柱底塑性铰对柱弯曲的影响 Solid Mechanics 固体力学 Plasticity 塑性 塑形 3D 三维 3d Downloadable 可下载源码 柱底塑性铰对柱弯曲的影响 柱顶受到水平力，柱底逐渐发生塑性转动。 计算柱底转角和弯矩，确定最大弯矩。 柱顶受到水平力，柱底逐渐发生塑性转动。 计算柱底转角和弯矩，确定最大弯矩。"><summary><img loading="lazy" src="/benchmarks/assets/plas13/plas13.png" alt="">
@@ -797,7 +797,7 @@
  <dt>AgentFEM</dt><dd>21399 N·m</dd><dt>Cast3M 2026 计算记录</dt><dd>21399 N·m</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>塑性铰转动为示意。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-plas13.zip" href="/benchmarks/downloads/AgentFEM-plas13.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="plas2" data-tags="S P a code" data-terms="plas2 plas2 Plasticity Yielding of a hollow sphere Axisymmetric meridian at 358.9 MPa internal pressure. Coons mesh, ideal plasticity. 内压下空心球的塑性变形 Solid Mechanics 固体力学 Plasticity 塑性 塑形 Axisymmetric 轴对称 Downloadable 可下载源码 内压下空心球的塑性变形 球壳内压升至 358.9 MPa，内壁向外移动。 采用轴对称模型计算理想塑性材料的径向位移。 球壳内压升至 358.9 MPa，内壁向外移动。 采用轴对称模型计算理想塑性材料的径向位移。"><summary><img loading="lazy" src="/benchmarks/assets/plas2/plas2.png" alt="">
@@ -812,7 +812,7 @@
  <dt>AgentFEM</dt><dd>2.74063488 µm</dd><dt>Cast3M 2026 计算记录</dt><dd>2.7406645 µm</dd><dt>ur_A_1 · AgentFEM / Cast3M</dt><dd>0.398211506 / 0.398211506 um</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>仅改变位移倍率。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-plas2.zip" href="/benchmarks/downloads/AgentFEM-plas2.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="plas4" data-tags="S P d3 code" data-terms="plas4 plas4 J2 plasticity Stress reversal in a confined cube Four strain-controlled states trace the change in axial and lateral stress. 侧向受限立方体卸载时的应力反向 Solid Mechanics 固体力学 Plasticity 塑性 塑形 3D 三维 3d Downloadable 可下载源码 侧向受限立方体卸载时的应力反向 沿一个方向拉伸立方体，再逐步卸载，侧向变形始终受限。 比较四个阶段的轴向和横向应力。 沿一个方向拉伸立方体，再逐步卸载，侧向变形始终受限。 比较四个阶段的轴向和横向应力。"><summary><img loading="lazy" src="/benchmarks/assets/plas4/plas4.png" alt="">
@@ -827,7 +827,7 @@
  <dt>AgentFEM</dt><dd>-3333333.33 Pa</dd><dt>Cast3M 2026 计算记录</dt><dd>-3333333.33 Pa</dd><dt>sxx_1 · AgentFEM / Cast3M</dt><dd>7500000 / 7500000 Pa</dd><dt>syy_1 · AgentFEM / Cast3M</dt><dd>2500000 / 2500000 Pa</dd><dt>szz_1 · AgentFEM / Cast3M</dt><dd>2500000 / 2500000 Pa</dd><dt>sxx_2 · AgentFEM / Cast3M</dt><dd>11666666.7 / 11666666.7 Pa</dd><dt>syy_2 · AgentFEM / Cast3M</dt><dd>6666666.67 / 6666666.67 Pa</dd><dt>szz_2 · AgentFEM / Cast3M</dt><dd>6666666.67 / 6666666.67 Pa</dd><dt>sxx_3 · AgentFEM / Cast3M</dt><dd>4166666.67 / 4166666.67 Pa</dd><dt>syy_3 · AgentFEM / Cast3M</dt><dd>4166666.67 / 4166666.67 Pa</dd><dt>szz_3 · AgentFEM / Cast3M</dt><dd>4166666.67 / 4166666.67 Pa</dd><dt>syy_4 · AgentFEM / Cast3M</dt><dd>1666666.67 / 1666666.67 Pa</dd><dt>szz_4 · AgentFEM / Cast3M</dt><dd>1666666.67 / 1666666.67 Pa</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>箭头表示轴向应力方向。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-plas4.zip" href="/benchmarks/downloads/AgentFEM-plas4.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="plas5" data-tags="S P d2 code" data-terms="plas5 plas5 Drucker–Prager Equal biaxial stretch after yield The square carries equal normal stresses in both directions at both load levels. 屈服后的等双轴拉伸 Solid Mechanics 固体力学 Plasticity 塑性 塑形 2D 二维 2d Downloadable 可下载源码 屈服后的等双轴拉伸 方形试样沿两个方向同时受拉。 比较两个加载阶段的正应力，检查两个方向是否一致。 方形试样沿两个方向同时受拉。 比较两个加载阶段的正应力，检查两个方向是否一致。"><summary><img loading="lazy" src="/benchmarks/assets/plas5/plas5.png" alt="">
@@ -842,7 +842,7 @@
  <dt>AgentFEM</dt><dd>1.87171399 MPa</dd><dt>Cast3M 2026 计算记录</dt><dd>1.87171399 MPa</dd><dt>syy · AgentFEM / Cast3M</dt><dd>1.87171399 / 1.87171399 MPa</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>虚线表示初始边界。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-plas5.zip" href="/benchmarks/downloads/AgentFEM-plas5.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="plas6" data-tags="S P d2 code" data-terms="plas6 plas6 Plane stress Approaching the plastic moment The edge stress profile and virtual work give independent moments per unit width. 薄板弯曲时的塑性极限弯矩 Solid Mechanics 固体力学 Plasticity 塑性 塑形 2D 二维 2d Downloadable 可下载源码 薄板弯曲时的塑性极限弯矩 逐步增大端部转角，观察弯矩如何接近塑性极限。 分别用截面应力积分和虚功法计算单位宽度弯矩。 逐步增大端部转角，观察弯矩如何接近塑性极限。 分别用截面应力积分和虚功法计算单位宽度弯矩。"><summary><img loading="lazy" src="/benchmarks/assets/plas6/plas6.png" alt="">
@@ -857,7 +857,7 @@
  <dt>AgentFEM</dt><dd>1210.37878 kN</dd><dt>Cast3M 2026 计算记录</dt><dd>1210.37409 kN</dd><dt>M_1 · AgentFEM / Cast3M</dt><dd>806.805514 / 806.805514 kN</dd><dt>M_2 · AgentFEM / Cast3M</dt><dd>1076.6049 / 1076.56774 kN</dd><dt>M_3 · AgentFEM / Cast3M</dt><dd>1176.56995 / 1176.95756 kN</dd><dt>M_4 · AgentFEM / Cast3M</dt><dd>1195.2566 / 1195.33741 kN</dd><dt>M_5 · AgentFEM / Cast3M</dt><dd>1201.91474 / 1201.91608 kN</dd><dt>M_6 · AgentFEM / Cast3M</dt><dd>1206.65573 / 1206.65425 kN</dd><dt>M_7 · AgentFEM / Cast3M</dt><dd>1208.40973 / 1208.41573 kN</dd><dt>M_8 · AgentFEM / Cast3M</dt><dd>1209.52118 / 1209.52792 kN</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>转角放大，空心圆表示虚功法结果。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-plas6.zip" href="/benchmarks/downloads/AgentFEM-plas6.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="plas7" data-tags="S P d2 code" data-terms="plas7 plas7 Plane strain Bending stress across the thickness Seven end rotations reveal the effect of stress recovery at the two outer surfaces. 弯曲应力沿板厚的分布 Solid Mechanics 固体力学 Plasticity 塑性 塑形 2D 二维 2d Downloadable 可下载源码 弯曲应力沿板厚的分布 改变端部转角，观察上下表面的弯曲应力。 比较七个加载阶段的截面应力，外推得到表面应力。 改变端部转角，观察上下表面的弯曲应力。 比较七个加载阶段的截面应力，外推得到表面应力。"><summary><img loading="lazy" src="/benchmarks/assets/plas7/plas7.png" alt="">
@@ -872,7 +872,7 @@
  <dt>AgentFEM</dt><dd>547.236274 MPa</dd><dt>Cast3M 2026 计算记录</dt><dd>547.236274 MPa</dd><dt>M_1 · AgentFEM / Cast3M</dt><dd>908058.252 / 908058.252 N</dd><dt>M_2 · AgentFEM / Cast3M</dt><dd>1352607.8 / 1352363.44 N</dd><dt>M_3 · AgentFEM / Cast3M</dt><dd>1396364.9 / 1396661.5 N</dd><dt>M_4 · AgentFEM / Cast3M</dt><dd>1410076.42 / 1410155.8 N</dd><dt>M_5 · AgentFEM / Cast3M</dt><dd>1419175.38 / 1419210.19 N</dd><dt>M_6 · AgentFEM / Cast3M</dt><dd>1427092.92 / 1427118.45 N</dd><dt>M_7 · AgentFEM / Cast3M</dt><dd>1462766.64 / 1462888.09 N</dd><dt>sxx_A2 · AgentFEM / Cast3M</dt><dd>557.737557 / 557.744922 MPa</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>各条曲线对应不同加载阶段。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-plas7.zip" href="/benchmarks/downloads/AgentFEM-plas7.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="plas9" data-tags="S P d3 code" data-terms="plas9 plas9 Drucker–Prager Softening under uniaxial tension The pressure-sensitive branch loses strength. A weak elastic branch remains in parallel. 单轴拉伸中的材料软化 Solid Mechanics 固体力学 Plasticity 塑性 塑形 3D 三维 3d Downloadable 可下载源码 单轴拉伸中的材料软化 试样继续伸长，承载能力却逐渐下降。 将压力敏感材料与低刚度弹簧并联，计算拉伸曲线。 试样继续伸长，承载能力却逐渐下降。 将压力敏感材料与低刚度弹簧并联，计算拉伸曲线。"><summary><img loading="lazy" src="/benchmarks/assets/plas9/plas9.png" alt="">
@@ -887,7 +887,7 @@
  <dt>AgentFEM</dt><dd>2.64599986e-9 无量纲</dd><dt>Cast3M 2026 计算记录</dt><dd>2.64599997e-9 无量纲</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>剩余载荷由并联弹簧承担。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-plas9.zip" href="/benchmarks/downloads/AgentFEM-plas9.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="pore1" data-tags="S L X E a pore code" data-terms="pore1 pore1 Poromechanics Pore pressure after excavation Pressure release unloads the cylindrical wall under undrained conditions. 开挖卸压后圆形洞室的收敛变形 Solid Mechanics 固体力学 Fluid Mechanics 流体力学 Multiphysics 多物理场 Elasticity 弹性 Axisymmetric 轴对称 Poromechanics 多孔介质 孔隙水压力 Downloadable 可下载源码 开挖卸压后圆形洞室的收敛变形 在不排水条件下减小洞壁压力，洞壁向内移动。 计算孔隙水压力分布和洞壁收敛量。 在不排水条件下减小洞壁压力，洞壁向内移动。 计算孔隙水压力分布和洞壁收敛量。"><summary><img loading="lazy" src="/benchmarks/assets/pore1/pore1.png" alt="">
@@ -902,7 +902,7 @@
  <dt>AgentFEM</dt><dd>-0.265862274 m</dd><dt>Cast3M 2026 计算记录</dt><dd>-0.265485874 m</dd><dt>stt · AgentFEM / Cast3M</dt><dd>-3466668.53 / -3467764.46 Pa</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>动画沿半径扫描，不表示时间变化。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-pore1.zip" href="/benchmarks/downloads/AgentFEM-pore1.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="pore2" data-tags="S L H X E H a pore" data-terms="pore2 pore2 Poromechanics Heating an unloaded cavity The bore warms by 15 K with the mechanical load held at its final value. 洞壁升温引起的孔隙水压力变化 Solid Mechanics 固体力学 Fluid Mechanics 流体力学 Heat Transfer 传热 Multiphysics 多物理场 Elasticity 弹性 Heat Transfer 传热 Axisymmetric 轴对称 Poromechanics 多孔介质 孔隙水压力 洞壁升温引起的孔隙水压力变化 保持外力不变，将洞壁温度提高 15 K。 沿半径计算孔隙水压力，比较两种计算的误差指标。 保持外力不变，将洞壁温度提高 15 K。 沿半径计算孔隙水压力，比较两种计算的误差指标。"><summary><img loading="lazy" src="/benchmarks/assets/pore2/pore2.png" alt="">
@@ -945,7 +945,7 @@
  <dt>AgentFEM</dt><dd>2.01837911e-11 %</dd><dt>Cast3M 2026 计算记录</dt><dd>0.0358752021 %</dd><dt>strain_gap_max · AgentFEM / Cast3M</dt><dd>1.40204141e-12 / 0.000264592918 %</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>比较的是误差指标，不是应力本身。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-preston1.zip" href="/benchmarks/downloads/AgentFEM-preston1.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="rupt1" data-tags="S F a code" data-terms="rupt1 rupt1 Fracture mechanics Circumferential crack in a tube Axial tension opens a fixed crack in the tube wall. Upper meridian shown. 轴向拉伸下管壁环向裂纹的张开 Solid Mechanics 固体力学 Fracture &amp; damage 断裂与损伤 Axisymmetric 轴对称 Downloadable 可下载源码 轴向拉伸下管壁环向裂纹的张开 管道受到轴向拉力，管壁上的环向裂纹被拉开。 计算裂纹尖端的Ⅰ型应力强度因子。 管道受到轴向拉力，管壁上的环向裂纹被拉开。 计算裂纹尖端的Ⅰ型应力强度因子。"><summary><img loading="lazy" src="/benchmarks/assets/rupt1/rupt1.png" alt="">
@@ -960,7 +960,7 @@
  <dt>AgentFEM</dt><dd>1.08434758 MPa·√m</dd><dt>Cast3M 2026 计算记录</dt><dd>1.08378463 MPa·√m</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>裂纹长度不变，镜头沿截面移动。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-rupt1.zip" href="/benchmarks/downloads/AgentFEM-rupt1.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="rupt2" data-tags="S F H d2 code" data-terms="rupt2 rupt2 Fracture mechanics Thermally loaded edge crack A prescribed temperature field loads a constrained plate. Symmetry plane below. 温度变化下受约束平板的边缘裂纹 Solid Mechanics 固体力学 Fracture &amp; damage 断裂与损伤 Heat Transfer 传热 2D 二维 2d Downloadable 可下载源码 温度变化下受约束平板的边缘裂纹 温度分布不均，平板受约束，边缘裂纹发生张开。 施加给定温度场，计算裂纹尖端的应力强度因子。 温度分布不均，平板受约束，边缘裂纹发生张开。 施加给定温度场，计算裂纹尖端的应力强度因子。"><summary><img loading="lazy" src="/benchmarks/assets/rupt2/rupt2.png" alt="">
@@ -975,7 +975,7 @@
  <dt>AgentFEM</dt><dd>125.814609 daN/mm¹·⁵</dd><dt>Cast3M 2026 计算记录</dt><dd>125.857978 daN/mm¹·⁵</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>裂纹不扩展。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-rupt2.zip" href="/benchmarks/downloads/AgentFEM-rupt2.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="rupt3" data-tags="S F d2 code" data-terms="rupt3 rupt3 Fracture mechanics Opening under remote tension A free crack face under remote tension. The model covers one quarter of the plate. 远场拉伸下平板裂纹的张开 Solid Mechanics 固体力学 Fracture &amp; damage 断裂与损伤 2D 二维 2d Downloadable 可下载源码 远场拉伸下平板裂纹的张开 在远离裂纹的板边施加拉力，裂纹面不受外力。 利用对称性计算四分之一平板，求裂纹尖端的应力强度因子。 在远离裂纹的板边施加拉力，裂纹面不受外力。 利用对称性计算四分之一平板，求裂纹尖端的应力强度因子。"><summary><img loading="lazy" src="/benchmarks/assets/rupt3/rupt3.png" alt="">
@@ -990,7 +990,7 @@
  <dt>AgentFEM</dt><dd>21.0243625 daN/mm¹·⁵</dd><dt>Cast3M 2026 计算记录</dt><dd>21.0192788 daN/mm¹·⁵</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>裂纹不扩展。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-rupt3.zip" href="/benchmarks/downloads/AgentFEM-rupt3.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="rupt5" data-tags="S F a code" data-terms="rupt5 rupt5 Fracture mechanics Pressure inside a penny crack The pressure decreases linearly toward the circular crack front. Upper meridian shown. 非均匀内压下的圆盘形裂纹 Solid Mechanics 固体力学 Fracture &amp; damage 断裂与损伤 Axisymmetric 轴对称 Downloadable 可下载源码 非均匀内压下的圆盘形裂纹 圆形裂纹面上的压力向边缘线性减小。 沿轴向剖面计算裂纹前缘的应力强度因子。 圆形裂纹面上的压力向边缘线性减小。 沿轴向剖面计算裂纹前缘的应力强度因子。"><summary><img loading="lazy" src="/benchmarks/assets/rupt5/rupt5.png" alt="">
@@ -1005,7 +1005,7 @@
  <dt>AgentFEM</dt><dd>2.40685807 daN/mm¹·⁵</dd><dt>Cast3M 2026 计算记录</dt><dd>2.40960971 daN/mm¹·⁵</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>仅展示上半截面，裂纹不扩展。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-rupt5.zip" href="/benchmarks/downloads/AgentFEM-rupt5.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="rupt6" data-tags="S F d3 code" data-terms="rupt6 rupt6 Fracture mechanics Three-dimensional penny crack A cut along y = 0 exposes the radial section of the quarter cylinder. 圆盘形裂纹的三维应力分析 Solid Mechanics 固体力学 Fracture &amp; damage 断裂与损伤 3D 三维 3d Downloadable 可下载源码 圆盘形裂纹的三维应力分析 圆柱内部有一道圆盘形裂纹，求裂纹前缘的应力强度因子。 建立四分之一圆柱模型，提取前缘中点的结果。 圆柱内部有一道圆盘形裂纹，求裂纹前缘的应力强度因子。 建立四分之一圆柱模型，提取前缘中点的结果。"><summary><img loading="lazy" src="/benchmarks/assets/rupt6/rupt6.png" alt="">
@@ -1020,7 +1020,7 @@
  <dt>AgentFEM</dt><dd>637.265185 daN/mm¹·⁵</dd><dt>Cast3M 2026 计算记录</dt><dd>633.426884 daN/mm¹·⁵</dd><dt>K1_corner · AgentFEM / Cast3M</dt><dd>637.231701 / 633.088505 daN/mm^1.5</dd><dt>SIF_corner · AgentFEM / Cast3M</dt><dd>633.036176 / 633.088505 daN/mm^1.5</dd><dt>SIF_mid · AgentFEM / Cast3M</dt><dd>633.074821 / 633.426884 daN/mm^1.5</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>剖面用于观察内部，裂纹不扩展。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-rupt6.zip" href="/benchmarks/downloads/AgentFEM-rupt6.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="rupt7" data-tags="S F d2 code" data-terms="rupt7 rupt7 Fracture mechanics Mixed-mode loading of an inclined slit Horizontal tension loads both crack tips. The detail tracks the upper tip. 水平拉力下斜裂纹的张开与滑移 Solid Mechanics 固体力学 Fracture &amp; damage 断裂与损伤 2D 二维 2d Downloadable 可下载源码 水平拉力下斜裂纹的张开与滑移 水平拉伸带斜裂纹的平板，裂纹面既张开又错动。 分别计算张开型和滑移型应力强度因子。 水平拉伸带斜裂纹的平板，裂纹面既张开又错动。 分别计算张开型和滑移型应力强度因子。"><summary><img loading="lazy" src="/benchmarks/assets/rupt7/rupt7.png" alt="">
@@ -1035,7 +1035,7 @@
  <dt>AgentFEM</dt><dd>2.39591095 Pa·√m</dd><dt>Cast3M 2026 计算记录</dt><dd>2.39347316 Pa·√m</dd><dt>K2 · AgentFEM / Cast3M</dt><dd>-2.27822175 / -2.27463601 original</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>特写为上端裂纹尖端，裂纹不扩展。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-rupt7.zip" href="/benchmarks/downloads/AgentFEM-rupt7.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="rupt8" data-tags="S F d3 code" data-terms="rupt8 rupt8 Fracture mechanics A cracked laminate in tension A 41-layer shell under membrane loading. The reported intensity is global. 层合板受拉时的裂纹尖端应力 Solid Mechanics 固体力学 Fracture &amp; damage 断裂与损伤 3D 三维 3d Downloadable 可下载源码 层合板受拉时的裂纹尖端应力 含裂纹的 41 层层合板承受面内拉力。 用壳模型计算整个层合板的应力强度因子。 含裂纹的 41 层层合板承受面内拉力。 用壳模型计算整个层合板的应力强度因子。"><summary><img loading="lazy" src="/benchmarks/assets/rupt8/rupt8.png" alt="">
@@ -1050,7 +1050,7 @@
  <dt>AgentFEM</dt><dd>5084214.74 Pa·√m</dd><dt>Cast3M 2026 计算记录</dt><dd>5087210.38 Pa·√m</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>取第七圈积分结果，不代表单层，裂纹不扩展。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-rupt8.zip" href="/benchmarks/downloads/AgentFEM-rupt8.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="stru2" data-tags="S E d2 code" data-terms="stru2 stru2 Orthotropy Anisotropy and lateral drift The material axes are rotated 30° relative to the applied traction. 各向异性材料受拉时的侧向偏移 Solid Mechanics 固体力学 Elasticity 弹性 2D 二维 2d Downloadable 可下载源码 各向异性材料受拉时的侧向偏移 材料主方向与拉力方向成 30°，试样受拉后还会向侧面偏移。 按材料主方向计算刚度，提取 A 点水平位移。 材料主方向与拉力方向成 30°，试样受拉后还会向侧面偏移。 按材料主方向计算刚度，提取 A 点水平位移。"><summary><img loading="lazy" src="/benchmarks/assets/stru2/stru2.png" alt="">
@@ -1065,7 +1065,7 @@
  <dt>AgentFEM</dt><dd>0.000109960774 m</dd><dt>Cast3M 2026 计算记录</dt><dd>0.000109960774 m</dd><dt>uy_A · AgentFEM / Cast3M</dt><dd>-0.000131276341 / -0.000131276341 m</dd><dt>ux_D · AgentFEM / Cast3M</dt><dd>0.0000995082407 / 0.0000995082407 m</dd><dt>uy_D · AgentFEM / Cast3M</dt><dd>-0.0000717063928 / -0.0000717063928 m</dd><dt>ux_E · AgentFEM / Cast3M</dt><dd>0.0000476679729 / 0.0000476679729 m</dd><dt>uy_E · AgentFEM / Cast3M</dt><dd>-0.0000498122459 / -0.0000498122459 m</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>仅改变位移倍率。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-stru2.zip" href="/benchmarks/downloads/AgentFEM-stru2.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="stru4" data-tags="S E d2 code" data-terms="stru4 stru4 Curved beams Curved tube under an end load A force and a moment act at the free end of a quarter-circle cantilever. 端部受力和弯矩作用下的弯管变形 Solid Mechanics 固体力学 Elasticity 弹性 2D 二维 2d Downloadable 可下载源码 端部受力和弯矩作用下的弯管变形 四分之一圆弧形弯管一端固定，另一端同时受到力和弯矩。 计算中心线变形和 B 点水平位移。 四分之一圆弧形弯管一端固定，另一端同时受到力和弯矩。 计算中心线变形和 B 点水平位移。"><summary><img loading="lazy" src="/benchmarks/assets/stru4/stru4.png" alt="">
@@ -1080,7 +1080,7 @@
  <dt>AgentFEM</dt><dd>0.378560134 m</dd><dt>Cast3M 2026 计算记录</dt><dd>0.378707867 m</dd><dt>uy_B · AgentFEM / Cast3M</dt><dd>0.241616356 / 0.24174377 m</dd><dt>rz_B · AgentFEM / Cast3M</dt><dd>0.165325322 / 0.165325322 rad</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>中心线变形最多放大 2 倍。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-stru4.zip" href="/benchmarks/downloads/AgentFEM-stru4.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="testICQ4" data-tags="S E d2 code" data-terms="testICQ4 testICQ4 Plane strain Nearly incompressible elasticity Mean dilatation on four-node quadrilaterals at a Poisson ratio of 0.499. 近似不可压缩材料的平面应变分析 Solid Mechanics 固体力学 Elasticity 弹性 2D 二维 2d Downloadable 可下载源码 近似不可压缩材料的平面应变分析 材料泊松比为 0.499，变形时体积几乎不变。 用四节点单元计算平均体积应变，核对角点位移。 材料泊松比为 0.499，变形时体积几乎不变。 用四节点单元计算平均体积应变，核对角点位移。"><summary><img loading="lazy" src="/benchmarks/assets/testICQ4/testICQ4.png" alt="">
@@ -1095,7 +1095,7 @@
  <dt>AgentFEM</dt><dd>0.0000148593876 m</dd><dt>Cast3M 2026 计算记录</dt><dd>0.0000148593876 m</dd><dt>mean_stress_max · AgentFEM / Cast3M</dt><dd>-99748.2366 / -99748.2366 Pa</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>只改变变形倍率。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-testICQ4.zip" href="/benchmarks/downloads/AgentFEM-testICQ4.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="ther-perm" data-tags="H H d2 code" data-terms="ther-perm ther-perm Heat transfer A wall with variable conductivity Heat flows through a 5 mm wall whose conductivity depends on temperature. 导热系数随温度变化时的平壁传热 Heat Transfer 传热 Heat Transfer 传热 2D 二维 2d Downloadable 可下载源码 导热系数随温度变化时的平壁传热 热量穿过厚 5 毫米的墙体，导热系数随温度改变。 计算稳态温度分布，求高温侧壁温。 热量穿过厚 5 毫米的墙体，导热系数随温度改变。 计算稳态温度分布，求高温侧壁温。"><summary><img loading="lazy" src="/benchmarks/assets/ther-perm/ther-perm.png" alt="">
@@ -1110,7 +1110,7 @@
  <dt>AgentFEM</dt><dd>141.240384 °C</dd><dt>Cast3M 2026 计算记录</dt><dd>141.24036 °C</dd><dt>gap_max · AgentFEM / Cast3M</dt><dd>3.91082722e-14 / 3.88762151e-7 1</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>曲线表示空间分布。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-ther-perm.zip" href="/benchmarks/downloads/AgentFEM-ther-perm.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="ther1bis" data-tags="H H d2 code" data-terms="ther1bis ther1bis Heat transfer Internal heating in a wall A volumetric source heats the upper 2 m of a 6 m section. The base stays at 10 °C. 局部内热源作用下的墙体温度 Heat Transfer 传热 Heat Transfer 传热 2D 二维 2d Downloadable 可下载源码 局部内热源作用下的墙体温度 墙高 6 米，上部 2 米持续发热，底面保持 10 °C。 求稳态温度分布，用解析解核对顶部温度。 墙高 6 米，上部 2 米持续发热，底面保持 10 °C。 求稳态温度分布，用解析解核对顶部温度。"><summary><img loading="lazy" src="/benchmarks/assets/ther1bis/ther1bis.png" alt="">
@@ -1125,7 +1125,7 @@
  <dt>AgentFEM</dt><dd>110 °C</dd><dt>解析解</dt><dd>110 °C</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>曲线表示空间分布。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-ther1bis.zip" href="/benchmarks/downloads/AgentFEM-ther1bis.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="ther2" data-tags="H H" data-terms="ther2 ther2 Heat transfer Three ways to heat a cylinder Three independent steady solutions. Each row spans its own inner and outer radii. 三种加热方式下的圆筒传热 Heat Transfer 传热 Heat Transfer 传热 三种加热方式下的圆筒传热 分别施加三种热载荷，求圆筒内外壁之间的温度分布。 独立计算三个稳态工况，核对表面热流作用下的外壁温度。 分别施加三种热载荷，求圆筒内外壁之间的温度分布。 独立计算三个稳态工况，核对表面热流作用下的外壁温度。"><summary><img loading="lazy" src="/benchmarks/assets/ther2/ther2.png" alt="">
@@ -1154,7 +1154,7 @@
  <dt>AgentFEM</dt><dd>0.0302352941 无量纲</dd><dt>Cast3M 2026 计算记录</dt><dd>0.030141449 无量纲</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>比较误差指标，曲线表示空间分布。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-ther7or.zip" href="/benchmarks/downloads/AgentFEM-ther7or.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="thme1" data-tags="S H X H E t d2 code" data-terms="thme1 thme1 Thermoelasticity Expansion during transient heating A probe 80 mm from the cold end tracks the temperature and displacement of a heated strip. 薄板加热过程中的温度与热变形 Solid Mechanics 固体力学 Heat Transfer 传热 Multiphysics 多物理场 Heat Transfer 传热 Elasticity 弹性 Transient 瞬态 2D 二维 2d Downloadable 可下载源码 薄板加热过程中的温度与热变形 薄板一端受热，观察距冷端 80 毫米处的温度和位移。 逐步计算温度场，再求每个时刻的准静态变形。 薄板一端受热，观察距冷端 80 毫米处的温度和位移。 逐步计算温度场，再求每个时刻的准静态变形。"><summary><img loading="lazy" src="/benchmarks/assets/thme1/thme1.png" alt="">
@@ -1169,7 +1169,7 @@
  <dt>AgentFEM</dt><dd>290.088916 °C</dd><dt>Cast3M 2026 计算记录</dt><dd>290.088916 °C</dd><dt>T_80 · AgentFEM / Cast3M</dt><dd>223.804303 / 223.804303 degC</dd><dt>T_100 · AgentFEM / Cast3M</dt><dd>248.660054 / 248.660054 degC</dd><dt>u_80 · AgentFEM / Cast3M</dt><dd>0.0000300680578 / 0.0000300680578 m</dd><dt>u_100 · AgentFEM / Cast3M</dt><dd>0.0000387249469 / 0.0000387249469 m</dd><dt>u_150 · AgentFEM / Cast3M</dt><dd>0.0000582924679 / 0.0000582924679 m</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>各点为保存的计算结果。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-thme1.zip" href="/benchmarks/downloads/AgentFEM-thme1.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="thpl1" data-tags="S H X H P a code" data-terms="thpl1 thpl1 Thermoplasticity Radial growth between fixed ends The final state at 500 °C shows axial compression and expansion at the rim. 两端固定时的热膨胀与轴向压应力 Solid Mechanics 固体力学 Heat Transfer 传热 Multiphysics 多物理场 Heat Transfer 传热 Plasticity 塑性 塑形 Axisymmetric 轴对称 Downloadable 可下载源码 两端固定时的热膨胀与轴向压应力 温度升至 500 °C，两端固定使构件只能向外膨胀。 计算边缘的径向位移和轴向压应力。 温度升至 500 °C，两端固定使构件只能向外膨胀。 计算边缘的径向位移和轴向压应力。"><summary><img loading="lazy" src="/benchmarks/assets/thpl1/thpl1.png" alt="">
@@ -1184,7 +1184,7 @@
  <dt>AgentFEM</dt><dd>-308.910891 MPa</dd><dt>Cast3M 2026 计算记录</dt><dd>-308.910891 MPa</dd><dt>epzz · AgentFEM / Cast3M</dt><dd>-0.00445544554 / -0.00445544554 1</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>只显示最终状态，侧视图沿轴向缩短。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-thpl1.zip" href="/benchmarks/downloads/AgentFEM-thpl1.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="vibr10" data-tags="S D code" data-terms="vibr10 vibr10 Harmonic response Rotor response to an unbalanced load Two undamped transverse responses in quadrature produce a circular orbit. 转子不平衡引起的轴心轨迹 Solid Mechanics 固体力学 Dynamics 动力学 振动 Downloadable 可下载源码 转子不平衡引起的轴心轨迹 旋转的不平衡载荷使转子沿两个互相垂直的方向振动。 合成相位相差四分之一周期的两项响应，绘出 P1 点轨迹。 旋转的不平衡载荷使转子沿两个互相垂直的方向振动。 合成相位相差四分之一周期的两项响应，绘出 P1 点轨迹。"><summary><img loading="lazy" src="/benchmarks/assets/vibr10/vibr10.png" alt="">
@@ -1199,7 +1199,7 @@
  <dt>AgentFEM</dt><dd>9.46402025e-8 m</dd><dt>Cast3M 2026 计算记录</dt><dd>9.46402025e-8 m</dd><dt>ZR1 · AgentFEM / Cast3M</dt><dd>-9.46402025e-8 / -9.46402025e-8 m</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>轨迹表示位移，不是轴的外径。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-vibr10.zip" href="/benchmarks/downloads/AgentFEM-vibr10.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="vibr2" data-tags="S D m a code" data-terms="vibr2 vibr2 Structural vibration Radial modes of a hollow sphere Five pressure-free modes of a curved, constrained axisymmetric sector. 空心球的径向振动 Solid Mechanics 固体力学 Dynamics 动力学 振动 Modal 模态 Axisymmetric 轴对称 Downloadable 可下载源码 空心球的径向振动 空心球不受外压，求其径向振动的固有频率。 采用轴对称模型计算前五阶振型。 空心球不受外压，求其径向振动的固有频率。 采用轴对称模型计算前五阶振型。"><summary><img loading="lazy" src="/benchmarks/assets/vibr2/vibr2.png" alt="">
@@ -1214,7 +1214,7 @@
  <dt>AgentFEM</dt><dd>368.617012 Hz</dd><dt>Cast3M 2026 计算记录</dt><dd>368.616988 Hz</dd><dt>f2 · AgentFEM / Cast3M</dt><dd>834.919363 / 834.919191 Hz</dd><dt>f3 · AgentFEM / Cast3M</dt><dd>1447.54554 / 1447.53876 Hz</dd><dt>f4 · AgentFEM / Cast3M</dt><dd>2123.6941 / 2123.64141 Hz</dd><dt>f5 · AgentFEM / Cast3M</dt><dd>2841.97844 / 2841.77667 Hz</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>各阶振型分别缩放。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-vibr2.zip" href="/benchmarks/downloads/AgentFEM-vibr2.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="vibr6" data-tags="S L X D b d3 code" data-terms="vibr6 vibr6 Flow instability Onset of divergence in axial flow The lowest oscillation frequency vanishes between 24 and 25 m/s. 轴向流动引起的杆件失稳 Solid Mechanics 固体力学 Fluid Mechanics 流体力学 Multiphysics 多物理场 Dynamics 动力学 振动 Buckling 屈曲 3D 三维 3d Downloadable 可下载源码 轴向流动引起的杆件失稳 流速逐渐增大，杆件的最低振动频率逐渐降至零。 逐步提高流速，求杆件开始失稳的临界流速。 流速逐渐增大，杆件的最低振动频率逐渐降至零。 逐步提高流速，求杆件开始失稳的临界流速。"><summary><img loading="lazy" src="/benchmarks/assets/vibr6/vibr6.png" alt="">
@@ -1229,7 +1229,7 @@
  <dt>AgentFEM</dt><dd>24.5 m/s</dd><dt>Cast3M 2026 计算记录</dt><dd>24.5 m/s</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>图示流速范围为 0 至 40 米每秒，杆件为示意。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-vibr6.zip" href="/benchmarks/downloads/AgentFEM-vibr6.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="vsur1" data-tags="G code" data-terms="vsur1 vsur1 Geometry checks Normals on a discretized arc Ten straight chords approximate a circular meridian. Each inward normal has unit length. 圆弧网格的单位法向量校核 Geometry 几何 Downloadable 可下载源码 圆弧网格的单位法向量校核 用十条直线段近似圆弧，检查每一段的内法向量。 逐段计算向量长度，检查最小值是否为 1。 用十条直线段近似圆弧，检查每一段的内法向量。 逐段计算向量长度，检查最小值是否为 1。"><summary><img loading="lazy" src="/benchmarks/assets/vsur1/vsur1.png" alt="">
@@ -1244,7 +1244,7 @@
  <dt>AgentFEM</dt><dd>1 无量纲</dd><dt>Cast3M 2026 计算记录</dt><dd>1 无量纲</dd><dt>norm_minus_jacobian · AgentFEM / Cast3M</dt><dd>4.4408921e-16 / 1.11022302e-16 </dd><dt>normal_max · AgentFEM / Cast3M</dt><dd>1 / 1 </dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>仅核对网格几何，不涉及力学求解。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-vsur1.zip" href="/benchmarks/downloads/AgentFEM-vsur1.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="zeril1" data-tags="S P d3 code" data-terms="zeril1 zeril1 Metal plasticity Hardening in a BCC metal A uniaxial test isolates the zero-rate branch of the Zerilli–Armstrong law. 体心立方金属的拉伸硬化 Solid Mechanics 固体力学 Plasticity 塑性 塑形 3D 三维 3d Downloadable 可下载源码 体心立方金属的拉伸硬化 通过单轴拉伸研究金属的静态硬化。 采用 Zerilli–Armstrong 模型，计算不计应变率影响时的应力。 通过单轴拉伸研究金属的静态硬化。 采用 Zerilli–Armstrong 模型，计算不计应变率影响时的应力。"><summary><img loading="lazy" src="/benchmarks/assets/zeril1/zeril1.png" alt="">
@@ -1259,7 +1259,7 @@
  <dt>AgentFEM</dt><dd>137425797 Pa</dd><dt>Cast3M 2026 计算记录</dt><dd>137426580 Pa</dd><dt>epsp_end · AgentFEM / Cast3M</dt><dd>0.00934559144 / 0.00934558771 1</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · b8c04b5a</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>仅考察静态部分。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-zeril1.zip" href="/benchmarks/downloads/AgentFEM-zeril1.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="NeoHookeen_Traction3D" data-tags="S d3 u" data-terms="NeoHookeen_Traction3D NeoHookeen_Traction3D Hyperelasticity Large stretch of a neo-Hookean solid A unit cube lengthens under axial displacement while its lateral faces contract. Neo-Hookean 材料的大变形拉伸 Solid Mechanics 固体力学 3D 三维 3d Hyperelasticity 超弹性 Neo-Hookean 材料的大变形拉伸 沿一个方向拉伸立方体，侧面可自由收缩。 计算轴向应力，与理论峰值应力比较。 沿一个方向拉伸立方体，侧面可自由收缩。 计算轴向应力，与理论峰值应力比较。"><summary><img loading="lazy" src="/benchmarks/assets/NeoHookeen_Traction3D/NeoHookeen_Traction3D.png" alt="">
@@ -1400,7 +1400,7 @@
  <dt>AgentFEM</dt><dd>0.199998 力单位</dd><dt>均匀压缩解</dt><dd>0.2 力单位</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · 6bbc54bc</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>刚性面不变形。间隙与压缩量分别放大。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-Contact2D.zip" href="/benchmarks/downloads/AgentFEM-Contact2D.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="Contact2Djeu" data-tags="S C d2 code" data-terms="Contact2Djeu Contact2Djeu Contact Square against a rigid plane Prescribed clearance   /   7 × 7 plane-stress cells   /   Frictionless compression 方形试块压紧时的反力（预设间隙） Solid Mechanics 固体力学 Contact &amp; interfaces 接触与界面 2D 二维 2d Downloadable 可下载源码 方形试块压紧时的反力（预设间隙） 给定试块与刚性面之间的间隙，逐步压下试块。 计算间隙闭合后的无摩擦接触力。 给定试块与刚性面之间的间隙，逐步压下试块。 计算间隙闭合后的无摩擦接触力。"><summary><img loading="lazy" src="/benchmarks/assets/Contact2Djeu/Contact2Djeu.png" alt="">
@@ -1415,7 +1415,7 @@
  <dt>AgentFEM</dt><dd>0.099999 力单位</dd><dt>均匀压缩解</dt><dd>0.1 力单位</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · 6bbc54bc</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>刚性面等效模型，间隙与压缩量分别放大。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-Contact2Djeu.zip" href="/benchmarks/downloads/AgentFEM-Contact2Djeu.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="Contact2Djeufaible" data-tags="S C d2 code" data-terms="Contact2Djeufaible Contact2Djeufaible Contact Square against a rigid plane Edge-averaged gap   /   7 × 7 plane-stress cells   /   Frictionless compression 按边界平均间隙计算平面接触力 Solid Mechanics 固体力学 Contact &amp; interfaces 接触与界面 2D 二维 2d Downloadable 可下载源码 按边界平均间隙计算平面接触力 试块压向刚性面，用接触边上的平均间隙判断接触。 采用平面应力模型和罚法计算最终反力。 试块压向刚性面，用接触边上的平均间隙判断接触。 采用平面应力模型和罚法计算最终反力。"><summary><img loading="lazy" src="/benchmarks/assets/Contact2Djeufaible/Contact2Djeufaible.png" alt="">
@@ -1430,7 +1430,7 @@
  <dt>AgentFEM</dt><dd>0.099999 力单位</dd><dt>均匀压缩解</dt><dd>0.1 力单位</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · 6bbc54bc</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>仅试块发生变形，间隙与压缩量分别放大。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-Contact2Djeufaible.zip" href="/benchmarks/downloads/AgentFEM-Contact2Djeufaible.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="Contact3D" data-tags="S C d3 code" data-terms="Contact3D Contact3D Contact Cube against a rigid plane Initial separation   /   7 × 7 × 7 bricks   /   Frictionless compression 立方体压向刚性平面时的反力（初始分离） Solid Mechanics 固体力学 Contact &amp; interfaces 接触与界面 3D 三维 3d Downloadable 可下载源码 立方体压向刚性平面时的反力（初始分离） 立方体与刚性面起初分开，随后受压接触。 用六面体单元和罚法计算无摩擦接触反力。 立方体与刚性面起初分开，随后受压接触。 用六面体单元和罚法计算无摩擦接触反力。"><summary><img loading="lazy" src="/benchmarks/assets/Contact3D/Contact3D.png" alt="">
@@ -1445,7 +1445,7 @@
  <dt>AgentFEM</dt><dd>9.9999 力单位</dd><dt>均匀压缩解</dt><dd>10 力单位</dd>
 
  <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · 6bbc54bc</dd>
-<dt>下载包复算版本</dt><dd>7c4d34d8</dd>
+<dt>下载包复算版本</dt><dd>27044715</dd>
  <dt>适用范围与显示方式</dt><dd>刚性面不变形。间隙与压缩量分别放大。</dd></dl></details>
  <a class="project-zip" download="AgentFEM-Contact3D.zip" href="/benchmarks/downloads/AgentFEM-Contact3D.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
 <details id="test_pres_cham" data-tags="S E" data-terms="test_pres_cham test_pres_cham Solid mechanics Two pressure fields, one deflection T-section cantilever   /   Nodal and cell data   /   Top flange centerline 节点压力与单元压力对悬臂梁挠度的影响 Solid Mechanics 固体力学 Elasticity 弹性 节点压力与单元压力对悬臂梁挠度的影响 同一压力分别施加在 T 形梁的节点和单元上。 比较两种输入方式得到的梁端挠度。 同一压力分别施加在 T 形梁的节点和单元上。 比较两种输入方式得到的梁端挠度。"><summary><img loading="lazy" src="/benchmarks/assets/test_pres_cham/test_pres_cham.png" alt="">
