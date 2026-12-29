@@ -47,8 +47,7 @@ result.check_quantity(
     name="rim_displacement",
     expected=4.677,
     absolute_tolerance=0.05 * 4.677,
+    strict=True,
     reference="elas1: COQ2, radial rim displacement, SI",
 )
-if not abs(ur - 4.677) < 0.05 * 4.677:
-    raise ValueError("Radial displacement exceeds the reference tolerance.")
 run.publish(result)

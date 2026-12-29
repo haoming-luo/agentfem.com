@@ -17,9 +17,10 @@ from agentfem import (
 # Three planes of symmetry; the opposite three move by the same amount.
 # val is the signed travel of each moving face in mm per unit load parameter.
 size, end, count, val = (1.0, 1.0, 1.0), 200.0, 20, -2.664328e-5
-# Reference labels sxx_200 and evp_200 are defined for this unit cube only.
-if size != (1.0, 1.0, 1.0) or end != 200.0 or val >= 0.0:
-    raise ValueError("Use a unit cube, compressive displacement and final load parameter 200.")
+# Equal travel gives hydrostatic strain only on a cube. Keep the deck's end station.
+if not (size[0] == size[1] == size[2] > 0.0 and end == 200.0 and val < 0.0):
+    raise ValueError("Use a cube, compressive displacement and final load parameter 200.")
+strain_rate = val / size[0]
 law = c.ModifiedCamClay(
     void_ratio=2.0,
     preconsolidation_pressure=5.0,
@@ -79,36 +80,39 @@ e = result.histories["gp.E"].values
 np.testing.assert_allclose(time, np.arange(1, count + 1) * end / count, atol=1.0e-12, rtol=0.0)
 result.add_quantity("tangent_relative_error", float(tangent.relative_error), unit="1")
 evp = result.histories["gp.TRAP"].values.ravel()
-np.testing.assert_allclose(e, val * time[:, None, None] * np.eye(3), atol=1.0e-13)
+np.testing.assert_allclose(e, strain_rate * time[:, None, None] * np.eye(3), atol=1.0e-13)
 np.testing.assert_allclose(s, s[:, :1, :1] * np.eye(3), atol=1.0e-10)
 
-# Independent analytical endpoint from plas10.dgibi:133-155.
-# With tension positive, eps_v=3*t*val. The initial shifted pressure is
-# c exp[-(1+e0) eps_v/kappa]; yield starts at p0+c near t=100.
+# Hydrostatic solution at each station for the material and travel actually used.
+# Before yield, shifted pressure follows kappa. After yield it follows lambda.
 e0, c0, p0 = law.void_ratio, law.cohesion, law.preconsolidation_pressure
 lam, kappa = law.compression_index, law.swelling_index
-yield_time = -kappa * np.log((p0 + c0) / c0) / ((1 + e0) * 3 * val)
-np.testing.assert_allclose(
-    yield_time,
-    100.0,
-    rtol=1.0e-6,
-    err_msg="The original rounded reference requires yield at station 100; check val and material.",
-)
-# Keep the original rounded reference station: 300 = 3*(200-100),
-# the post-yield volumetric increment per unit prescribed displacement.
-after_yield = 3 * (end - 100.0) * val
-ref_stress = c0 - (c0 + p0) * np.exp(-after_yield * (1 + e0) / lam)
-ref_trace = after_yield * (lam - kappa) / lam
+yield_time = -kappa * np.log1p(p0 / c0) / ((1 + e0) * 3 * strain_rate)
+elastic = 3 * strain_rate * np.minimum(time, yield_time)
+post = 3 * strain_rate * np.maximum(time - yield_time, 0.0)
+sxx = -c0 * np.expm1(-(1 + e0) * (elastic / kappa + post / lam))
+plastic_volume = post * (lam - kappa) / lam
 for key, actual, target, unit in [
-    ("sxx_200", s[-1, 0, 0], ref_stress, "MPa"),
-    ("evp_200", evp[-1], ref_trace, "1"),
+    ("sxx_path", s[:, 0, 0], sxx, "MPa"),
+    ("evp_path", evp, plastic_volume, "1"),
+]:
+    result.add_quantity(key, actual, unit=unit)
+    result.check_quantity(
+        key, expected=target, relative_tolerance=1.0e-9, absolute_tolerance=1.0e-13,
+        reference="Isotropic compression, elastic and virgin compression branches",
+    )
+
+# Separately retain the original rounded station and BOTH endpoint tests.
+# The reference cube travels -2.664328e-5 mm per load unit, even in a variant.
+post_ref = 3 * (200.0 - 100.0) * -2.664328e-5
+for key, actual, target, unit in [
+    ("yield_station", yield_time, 100.0, "1"),
+    ("sxx_200", s[-1, 0, 0], 0.5 - 5.5 * np.exp(-post_ref * 3.0 / 0.1), "MPa"),
+    ("evp_200", evp[-1], post_ref * (0.1 - 0.01) / 0.1, "1"),
 ]:
     result.add_quantity(key, float(actual), unit=unit)
     result.check_quantity(
-        key,
-        expected=float(target),
-        relative_tolerance=1.0e-6,
-        reference="plas10.dgibi:133-155",
+        key, expected=float(target), relative_tolerance=1.0e-6, reference="plas10.dgibi:133-155"
     )
 result.add_table(
     "history",

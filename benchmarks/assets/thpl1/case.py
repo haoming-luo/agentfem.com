@@ -78,6 +78,12 @@ for name, field, scale, target, unit in [
         absolute_tolerance=tolerance,
         reference="thpl1.dgibi: PA nodal recovery, 0.03 percent",
     )
-    if not (np.max(abs(data - target)) <= tolerance):
-        raise ValueError("Thermal response exceeds the reference tolerance.")
+    error = name + "_max_gauss_error"
+    result.add_quantity(error, float(np.max(abs(data - target))), unit=unit)
+    result.check_quantity(
+        error,
+        expected=0.0,
+        absolute_tolerance=tolerance,
+        reference="thpl1: largest error over all integration points at 500 °C",
+    )
 run.publish(result)
