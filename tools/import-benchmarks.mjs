@@ -6,7 +6,16 @@ import assert from 'node:assert/strict'
 assert(process.argv[2])
 const source=realpathSync(process.argv[2]), file='tools/benchmarks.json'
 const read=f=>JSON.parse(readFileSync(f))
-const old=read(file), rows=read(resolve(source,'cards.json'))
+const old=read(file), published=read(resolve(source,'cards.json'))
+const rows=process.argv.includes('--sources-only')?old.map(row=>{
+ const approved=published.find(r=>r.id===row.id)
+ assert(approved && (!row.code||approved.code))
+ if(row.code||!approved.code)return row
+ assert(/^[0-9a-f]{40}$/.test(approved.source_verified_commit))
+ const {code,manifest,source_verified_commit,...model}=approved
+ for(const key of Object.keys(model))assert.deepEqual(row[key],model[key],row.id+': '+key)
+ return {...row,code,manifest,source_verified_commit}
+}):published
 const digest=b=>createHash('sha256').update(b).digest('hex')
 const files=new Map()
 for(const r of rows){

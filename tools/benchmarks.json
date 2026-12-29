@@ -134,8 +134,8 @@
     "deck_url": "https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/dyna9.dgibi",
     "poster": "assets/dyna9/dyna9.png",
     "animation": "assets/dyna9/dyna9.gif",
-    "code": null,
-    "manifest": null,
+    "code": "assets/dyna9/case.py",
+    "manifest": "assets/dyna9/agentfem.toml",
     "zh": [
       "悬臂板的四种振型",
       "一边固定的薄板沿横向振动，橙色标出固定边。",
@@ -143,7 +143,10 @@
       "各振型振幅独立缩放，按相同相位播放。蓝、红表示横向位移的正负。",
       "16 × 8 MITC4 shells",
       "16 × 8 个 MITC4 壳单元"
-    ]
+    ],
+    "source_verified_commit": "59aaded22fe6ddef3a7c3b15d29a824ed4f06cd7",
+    "code_sha256": "9dbade88675cbd7280a202072df1e6191920d75ecf0216549e639c49cb973d0c",
+    "manifest_sha256": "859b81f0821564a2530447bacdef8a865c14606cb5257e23a245d695bd278fdc"
   },
   {
     "id": "vibr13",
@@ -173,8 +176,8 @@
     "deck_url": "https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/vibr13.dgibi",
     "poster": "assets/vibr13/vibr13.png",
     "animation": "assets/vibr13/vibr13.gif",
-    "code": null,
-    "manifest": null,
+    "code": "assets/vibr13/case.py",
+    "manifest": "assets/vibr13/agentfem.toml",
     "zh": [
       "轴向拉力下的弯曲振型",
       "给悬臂管施加 150 N 预拉力，提高横向抗弯能力。",
@@ -182,7 +185,10 @@
       "前三阶振型分别归一化。共享相位，不按真实时间播放。",
       "50 Timoshenko beam elements",
       "50 个铁木辛柯梁单元"
-    ]
+    ],
+    "source_verified_commit": "59aaded22fe6ddef3a7c3b15d29a824ed4f06cd7",
+    "code_sha256": "a1e562ad4ee2bf796abd857a4492f00c446eedc326c9d77f264aa8ec1cb90bd6",
+    "manifest_sha256": "22751c10499d057a5e146aa169f170c0ea0a5a2a8409b500c075d1fa502af142"
   },
   {
     "id": "tran8",
@@ -325,8 +331,8 @@
     "deck_url": "https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/Contact3Djeu.dgibi",
     "poster": "assets/Contact3Djeu/Contact3Djeu.png",
     "animation": "assets/Contact3Djeu/Contact3Djeu.gif",
-    "code": null,
-    "manifest": null,
+    "code": "assets/Contact3Djeu/case.py",
+    "manifest": "assets/Contact3Djeu/agentfem.toml",
     "zh": [
       "立方体与刚性平面接触",
       "无摩擦压缩使初始间隙逐渐闭合。",
@@ -334,7 +340,10 @@
       "刚性面罚法等效模型，并非两个可变形体。间隙与应变分别放大，颜色显示闭合后的压缩。",
       "7 × 7 × 7 bricks",
       "7 × 7 × 7 个六面体单元"
-    ]
+    ],
+    "source_verified_commit": "59aaded22fe6ddef3a7c3b15d29a824ed4f06cd7",
+    "code_sha256": "03f28b3a4bd1cdaac2181b55c53a98bae87e136aad62a5c34d4bad0f032469bc",
+    "manifest_sha256": "ab8ed4b717ba4f7794a12e2f2c1262d86549ab329463c7314588f90e0217ba46"
   },
   {
     "id": "dyna_nl3_cea",
@@ -5016,8 +5025,11 @@
     "deck_url": "https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/Contact2D.dgibi",
     "poster": "assets/Contact2D/Contact2D.png",
     "animation": "assets/Contact2D/Contact2D.gif",
-    "code": null,
-    "manifest": null
+    "code": "assets/Contact2D/case.py",
+    "manifest": "assets/Contact2D/agentfem.toml",
+    "source_verified_commit": "59aaded22fe6ddef3a7c3b15d29a824ed4f06cd7",
+    "code_sha256": "5c23eb3edb443395b96c31f51433f400de0aa0e530131126797837cd234af675",
+    "manifest_sha256": "ec410ce28943cf7e74104ab656d5e001c3b6458c4709de9d5224dc6ea1229c7f"
   },
   {
     "id": "Contact2Djeu",
@@ -5047,8 +5059,11 @@
     "deck_url": "https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/Contact2Djeu.dgibi",
     "poster": "assets/Contact2Djeu/Contact2Djeu.png",
     "animation": "assets/Contact2Djeu/Contact2Djeu.gif",
-    "code": null,
-    "manifest": null
+    "code": "assets/Contact2Djeu/case.py",
+    "manifest": "assets/Contact2Djeu/agentfem.toml",
+    "source_verified_commit": "59aaded22fe6ddef3a7c3b15d29a824ed4f06cd7",
+    "code_sha256": "73172c352e2e6d8a53642793022a370797929f5cdc2d401a7d13f1a5ff42d9f3",
+    "manifest_sha256": "01301555e285d23a60fed8f612fef4c4dc9affd2b3129a76e2e6a1a9bb266acf"
   },
   {
     "id": "Contact2Djeufaible",
@@ -5078,8 +5093,11 @@
     "deck_url": "https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/Contact2Djeufaible.dgibi",
     "poster": "assets/Contact2Djeufaible/Contact2Djeufaible.png",
     "animation": "assets/Contact2Djeufaible/Contact2Djeufaible.gif",
-    "code": null,
-    "manifest": null
+    "code": "assets/Contact2Djeufaible/case.py",
+    "manifest": "assets/Contact2Djeufaible/agentfem.toml",
+    "source_verified_commit": "59aaded22fe6ddef3a7c3b15d29a824ed4f06cd7",
+    "code_sha256": "0409c29776e1b4de2a1b34911ebaa5c9969c8606c0616d259f4482b8c30f2957",
+    "manifest_sha256": "2c2df61b51049a351367e2b7aa659ccd9186ece24fb58f259ec790a9f3ac5ba9"
   },
   {
     "id": "Contact3D",
@@ -5109,8 +5127,11 @@
     "deck_url": "https://github.com/cast3m/cast3m/blob/66c53ced90cd00ae9cda59f99693a7b8d7daca39/dgibi/Contact3D.dgibi",
     "poster": "assets/Contact3D/Contact3D.png",
     "animation": "assets/Contact3D/Contact3D.gif",
-    "code": null,
-    "manifest": null
+    "code": "assets/Contact3D/case.py",
+    "manifest": "assets/Contact3D/agentfem.toml",
+    "source_verified_commit": "59aaded22fe6ddef3a7c3b15d29a824ed4f06cd7",
+    "code_sha256": "2b5388942bcfb8dbcc1804ccc79910329b4774a7c909579243f325aa2d5872a7",
+    "manifest_sha256": "a6ef15aa4ad3109ab216784f9d29b5604cb4e0dd157fe560c9f0f30ae33bf08a"
   },
   {
     "id": "test_pres_cham",

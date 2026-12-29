@@ -83,7 +83,9 @@ for(const zh of [false,true]){
    '## 运行 / Run','',
    '本包包含案例脚本与项目配置，不含求解器。请使用已配置 FEniCSx 的 AgentFEM 环境。',
    'This project includes the script and configuration, not the solver. Use an AgentFEM environment with FEniCSx.',
-   '验证版本 / Tested build: AgentFEM '+r.version+' ('+r.commit+').',
+   '验证版本 / Tested build: AgentFEM '+r.version+' ('+(r.source_verified_commit||r.commit)+').',
+   ...(r.source_verified_commit?['图示结果版本 / Original results: '+r.commit+'.']:[]),
+   ...(r.id.startsWith('Contact')?['接触案例的场输出需要 XDMF/HDF5 支持。 / Contact field output requires XDMF/HDF5 support.']:[]),
    '开发版接口可能与正式版不同。 / Development APIs may differ from stable releases.',
    'https://github.com/haoming-luo/agentfem','',
    '解压后，在包含 agentfem.toml 的目录中运行以下命令，结果保存在 outputs/。',
@@ -111,7 +113,7 @@ for(const zh of [false,true]){
  ${entry('AgentFEM',fmt(c.measured)+' '+unit)}${entry(label,fmt(c.reference)+' '+unit)}${extra}
 ${enSize?entry(tr('Model size','计算规模'),tr(enSize,cnSize)):''}
  ${entry(tr('Build','计算版本'),r.version+' · '+tr('development','开发版')+' · '+r.commit.slice(0,8))}
- ${entry(tr('Scope and display','适用范围与显示方式'),tr([r.scope,r.note].filter(Boolean).join(' '),note))}</dl></details>
+${r.source_verified_commit?entry(tr('Download tested on','下载包复算版本'),r.source_verified_commit.slice(0,8))+'\n':''} ${entry(tr('Scope and display','适用范围与显示方式'),tr([r.scope,r.note].filter(Boolean).join(' '),note))}</dl></details>
  ${r.code?'<a class="project-zip" download="'+zip+'" href="/benchmarks/downloads/'+zip+'"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>'+tr('Download Example','下载完整案例')+' <small>ZIP</small></a>':''}</div></div></details>`
  }).join('\n');
  const html=`<!doctype html>
