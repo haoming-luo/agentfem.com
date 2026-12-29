@@ -64,11 +64,10 @@ for i, load in enumerate(loads):
     )
     # Read the assembled reactions independently of the interpolated envelope.
     reactions = station.step.reaction_field()
-    last = float(results.probe(reactions, at=A0)[RX])
+    ends = results.sample_points({"U": q, "RF": reactions}, [A0, B0])
+    base, tip = ends["U"]
+    last, top_moment = ends["RF"][:, RX]
     np.testing.assert_allclose(last, station.moment, atol=1.0e-7)
-    base = results.probe(q, at=A0)
-    tip = results.probe(q, at=B0)
-    top_moment = results.probe(reactions, at=B0)[RX]
     # A +Y force at height H has moment −Fy H about global x.
     # Its support reaction is positive; the beam turns toward +Y (negative Rx).
     history.append([load, station.branch, last, -base[RX], tip[UY], tip[RX], top_moment])

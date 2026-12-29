@@ -32,7 +32,8 @@ x = fields.scalar_unknown(domain, name="Ux")
 Kx = operators.from_ufl(E * A * x.trial.dx(0) * x.test.dx(0) * dx, name="axial_stiffness")
 Fx = operators.from_ufl(preload * x.test * tip.measure, name="preload")
 ux = problems.linear_system(Kx, Fx, unknown=x, constraints=[constraints.fixed(x, on=root)]).solve()
-N0 = E * A * results.probe(ux, at=(L,)) / L
+axial_extension = results.probe(ux, at=(L,))
+N0 = E * A * axial_extension / L
 result.add_quantity("initial_tension", float(N0), unit="N")
 
 # Stage 2. Both axial coordinates now fixed. All transverse DOFs prescribed; no unknowns.
@@ -77,7 +78,7 @@ if samples[0] < t1 or samples[-1] > times[-1]:
     raise ValueError("The release history must span the specified observation window.")
 observed = np.interp(samples, times, values)
 peak = int(np.argmax(observed))
-result.add_quantity("fixed_axial_extension", float(results.probe(ux, at=(L,))), unit="m")
+result.add_quantity("fixed_axial_extension", axial_extension, unit="m")
 result.add_histories(times, {"UY": values}, units={"UY": "m"})
 for key, value, unit, target, tol in [
     ("amplitude", observed[peak], "m", 0.2, 0.001),

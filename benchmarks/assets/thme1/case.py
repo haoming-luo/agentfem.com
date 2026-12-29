@@ -76,8 +76,9 @@ for time_s, index in zip(stations_s, heat_steps, strict=True):
         result = mechanics.solve_result(output=run.artifact("final.xdmf"), strict_output=True)
     else:
         mechanics.solve()
-    temperature = results.probe(T, at=gauge) - 273.15
-    ux = results.probe(u, at=gauge)[0]
+    at_gauge = results.sample_points({"T": T, "U": u}, [gauge])
+    temperature = float(at_gauge["T"][0]) - 273.15
+    ux = at_gauge["U"][0, 0]
     history.append((time_s, temperature, ux))
 diffusion.close()
 

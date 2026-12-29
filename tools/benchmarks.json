@@ -1143,7 +1143,7 @@
     "code": "assets/dyna_nl1/case.py",
     "manifest": "assets/dyna_nl1/agentfem.toml",
     "source_verified_commit": "7c4d34d8c3d72160281b890c74c242ae7edaaec9",
-    "code_sha256": "5ee7bd3c6e10ce0c85b6a76f0bd624859b67e3e73c8cb59f10524ad580ceba8a",
+    "code_sha256": "1e79d914ce41b8bbb2ff60c2938036d307d302ba7d67d64995a9237089b03537",
     "manifest_sha256": "52c72d24c91dcc8604285e17b3f1bb86934ab40428a156b131d25a56ca48b74c"
   },
   {
@@ -1364,7 +1364,7 @@
     "code": "assets/elas2/case.py",
     "manifest": "assets/elas2/agentfem.toml",
     "source_verified_commit": "7c4d34d8c3d72160281b890c74c242ae7edaaec9",
-    "code_sha256": "a11c6e1f08905095711816182b7e68f1bf7a5ee165758ef24779d358081bda62",
+    "code_sha256": "23941cea5b1b183cfbc5160249d3d5c74f36a37d5778e83c97139c1973aac726",
     "manifest_sha256": "f95432c44a3155f83a0c76f0196eba57db6ebac169e9db21d8dc95b83a4e5105"
   },
   {
@@ -2698,7 +2698,7 @@
     "code": "assets/plas13/case.py",
     "manifest": "assets/plas13/agentfem.toml",
     "source_verified_commit": "7c4d34d8c3d72160281b890c74c242ae7edaaec9",
-    "code_sha256": "6707395c577148be45b56153eda5797d747e926ac7bcc455ddb82aac2ec53a6b",
+    "code_sha256": "ee361beca95902c207a6f72a486d4e97beccf3b88bd3c66d9b116bfdc4a6d569",
     "manifest_sha256": "0011d9bbda725c7c7843ac3ef8cd96c9f5de81cac2a7cbedd7baec3ce63da634"
   },
   {
@@ -4265,7 +4265,7 @@
     "code": "assets/thme1/case.py",
     "manifest": "assets/thme1/agentfem.toml",
     "source_verified_commit": "7c4d34d8c3d72160281b890c74c242ae7edaaec9",
-    "code_sha256": "8d096094a22fdde127d3c8b4c0930b7f626f3eff6158a826df3916a18f8db684",
+    "code_sha256": "3fab4793033cc9912254ad575c124009d3438b30140241d304c27cfb5125eb4b",
     "manifest_sha256": "5f09b26fafae7a8026284401bb5d5e297b52031962eaaabac8a22b5e43be8c0f"
   },
   {

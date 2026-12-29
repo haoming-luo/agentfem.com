@@ -59,11 +59,12 @@ result.metadata["mesh_policy"] = {
 
 # The work of the single pinching load is twice the elastic energy.
 u = result.field("U")
-uz = float(results.probe(u, at=load_point)[2])
+loaded, base = results.sample_points(u, [load_point, (R, 0.0, 0.0)])
+uz = float(loaded[2])
 if not np.isclose(2 * result.quantity("strain_energy"), -P * uz, rtol=1.0e-6):
     raise ValueError("Work and strain energy disagree.")
 result.add_quantity("uz", uz, unit="original")
-result.add_quantity("ux_base", float(results.probe(u, at=(R, 0.0, 0.0))[0]), unit="original")
+result.add_quantity("ux_base", float(base[0]), unit="original")
 # Fixed linear DKT target, not a large-motion prediction even though |uz| > h.
 ref, tol = -1.140, 6.0e-4
 result.check_quantity(
