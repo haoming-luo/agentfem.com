@@ -9,7 +9,6 @@ from agentfem import (
     steps,
     studies,
     units,
-    verification,
 )
 
 run = project.current_run()
@@ -51,23 +50,18 @@ step = model.step(
     target=u, material=law, incrementation=steps.fixed(2), quadrature_degree=2, progress=False
 )
 step.solve(until=0.5)
-first = step.response.cauchy_stress.values.copy()
+first = step.response.cauchy_stress.values[0].copy()
 result = step.solve_result(output=run.artifact("final.xdmf"), strict_output=True)
 ref = KL / (2.0 * eta + mu)
-checks = []
-for i, key in enumerate(["sxx", "syy"]):
-    obs = float(step.response.cauchy_stress.values[0, i, i])
+final = step.response.cauchy_stress.values[0]
+for i, key in enumerate(("sxx", "syy")):
+    obs = float(final[i, i])
     result.add_quantity(key, obs / 1.0e6, unit="MPa")
-    result.add_quantity(key + "_1", float(first[0, i, i]) / 1.0e6, unit="MPa")
-    checks.append(
-        verification.VerificationClaim.compare(
-            name=key,
-            observable=key,
-            actual=obs / 1.0e6,
-            expected=ref / 1.0e6,
-            absolute_tolerance=1.0e-12 * ref / 1.0e6,
-            reference="Ultimate surface; original final stress, 1e-10 percent",
-        )
+    result.add_quantity(key + "_1", float(first[i, i]) / 1.0e6, unit="MPa")
+    result.check_quantity(
+        key,
+        expected=ref / 1.0e6,
+        absolute_tolerance=1.0e-12 * ref / 1.0e6,
+        reference="Ultimate surface; original final stress, 1e-10 percent",
     )
-result.add_verification(verification.report(*checks))
 run.publish(result)

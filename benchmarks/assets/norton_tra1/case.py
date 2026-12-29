@@ -13,7 +13,6 @@ from agentfem import (
     steps,
     studies,
     units,
-    verification,
 )
 
 run = project.current_run()
@@ -62,9 +61,9 @@ step = model.step(
 history = []
 for t in times:
     step.solve(until=float(t))
-    creep = step.state.creep_strain.values.reshape(-1, 3, 3)[:, 2, 2]
-    stress = step.state.stress.values.reshape(-1, 3, 3)[:, 2, 2]
-    total = results.sample_points(u, [[0.0, 0.0, L]], component=2).item() / L
+    creep = step.state.creep_strain.owned_values[:, 2, 2]
+    stress = step.state.stress.owned_values[:, 2, 2]
+    total = results.probe(u, at=(0.0, 0.0, L))[2] / L
 
     # Original check, with the computed strain and stress in the denominators.
     ref = A * sigma0**n * t**m
@@ -111,29 +110,24 @@ result.add_histories(
 )
 result.add_quantity("creep_ezz_end", float(ec[-1]), unit="1")
 result.add_quantity("szz_end", float(sz[-1]), unit="Pa")
-result.add_quantity("creep_samples_checked", int(np.sum(ec > 0.1 * et)), unit="1")
-checks = []
+active = int(np.count_nonzero(ec > 0.1 * et))
+result.add_quantity("creep_samples_checked", active, unit="1")
+# A zero error is meaningless if the comparison was never active.
+if not active or not np.all(sz > 0.0):
+    raise ValueError("Expected positive axial stress and at least one active creep comparison.")
 for name, values in (("max_creep_error", e_err), ("max_stress_error", s_err)):
     error = float(values.max())
     result.add_quantity(name, error, unit="1")
-    checks.append(
-        verification.VerificationClaim.compare(
-            name=name,
-            observable=name,
-            actual=error,
-            expected=0.0,
-            absolute_tolerance=0.0012,
-            reference="norton_tra1.dgibi:152-188, each active comparison <= 0.12 percent",
-        )
+    result.check_quantity(
+        name,
+        expected=0.0,
+        absolute_tolerance=0.0012,
+        reference="norton_tra1.dgibi:152-188, each active comparison <= 0.12 percent",
     )
-result.add_verification(verification.report(*checks))
-path = run.artifact("history.csv")
-np.savetxt(
-    path,
+result.add_table(
+    "history",
+    run.artifact("history.csv"),
     history,
-    delimiter=",",
-    comments="",
-    header="s,ezz,creep_ezz,szz_Pa,ec_ref,s_ref_Pa,ec_error_gated,s_error,ec_range,szz_range_Pa",
+    columns="s,ezz,creep_ezz,szz_Pa,ec_ref,s_ref_Pa,ec_error_gated,s_error,ec_range,szz_range_Pa",
 )
-result.add_artifact("history", path)
 run.publish(result)

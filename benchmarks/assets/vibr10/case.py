@@ -1,7 +1,7 @@
 """vibr10: two degenerate transverse rotor modes under quadrature unbalance forces."""
 
 import numpy as np
-from agentfem import dynamics, project, verification
+from agentfem import dynamics, project
 
 run = project.current_run()
 # Point P1, physical coordinates (UY, UZ). SI.
@@ -16,7 +16,8 @@ result.add_quantity("omega", omega, unit="rad/s")
 
 # Cast3M stores sine in Re, cosine in Im. Project each real load, solve both
 # modal impedances, then recover physical (UY, UZ). Undamped, no phase lag.
-force = imbalance * omega**2 * np.array([[1.0, 1.0], [-1.0, 1.0]])
+sine, cosine = (1.0, -1.0), (1.0, 1.0)
+force = imbalance * omega**2 * np.column_stack((sine, cosine))
 f_hz = omega / (2 * np.pi)
 response = []
 for load in force.T:
@@ -31,34 +32,28 @@ if not (residual < 1.0e-12):
 
 # Reference used *only* for verification. Preserve the deck's strict inequality.
 reference = imbalance * omega**2 / (stiffness - omega**2 * mass)
-checks = []
-for i, (name, sign) in enumerate([("YR1", 1.0), ("ZR1", -1.0)]):
-    observed = float(motion[i, 0])
-    result.add_quantity(name, observed, unit="m")
-    result.add_quantity(("YI1", "ZI1")[i], float(motion[i, 1]), unit="m")
-    checks.append(
-        verification.VerificationClaim.compare(
-            name=name,
-            observable=name,
-            actual=observed,
-            expected=sign * reference,
-            absolute_tolerance=float(np.nextafter(0.001 * reference, 0.0)),
-            reference="vibr10.dgibi: sine response amplitude at P1",
-        )
+for (real, imag, sign), (sin_value, cos_value) in zip(
+    [("YR1", "YI1", 1.0), ("ZR1", "ZI1", -1.0)],
+    motion,
+    strict=True,
+):
+    result.add_quantity(real, float(sin_value), unit="m")
+    result.add_quantity(imag, float(cos_value), unit="m")
+    result.check_quantity(
+        real,
+        expected=sign * reference,
+        absolute_tolerance=float(np.nextafter(0.001 * reference, 0.0)),
+        reference="vibr10.dgibi: sine response amplitude at P1",
     )
-result.add_verification(verification.report(*checks))
 
 # One reconstructed period at the single point. No solid shaft mesh is present.
 phase = np.linspace(0.0, 2 * np.pi, 129)
 y, z = motion @ np.array([np.sin(phase), np.cos(phase)])
 result.add_histories(phase / omega, {"UY": y, "UZ": z}, units={"UY": "m", "UZ": "m"})
-path = run.artifact("orbit.csv")
-np.savetxt(
-    path,
+result.add_table(
+    "orbit",
+    run.artifact("orbit.csv"),
     np.column_stack((phase / omega, y, z)),
-    delimiter=",",
-    header="time_s,UY_m,UZ_m",
-    comments="",
+    columns="time_s,UY_m,UZ_m",
 )
-result.add_artifact("orbit", path)
 run.publish(result)

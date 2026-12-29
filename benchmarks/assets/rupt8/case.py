@@ -14,7 +14,6 @@ from agentfem import (
     project,
     results,
     studies,
-    verification,
 )
 from scipy.spatial import Delaunay
 
@@ -94,17 +93,10 @@ for ring, value in J.items():
 K7 = result.quantity("K_ring_7")
 result.add_quantity("J_ring_7", J[7], unit="J/m^2")
 target = 5.01e6  # strict 5% limit; retain the solved fields on failure
-result.add_verification(
-    verification.report(
-        verification.VerificationClaim.compare(
-            name="seven_rings",
-            observable="K_ring_7",
-            actual=K7,
-            expected=target,
-            absolute_tolerance=float(np.nextafter(0.05 * target, 0.0)),
-            reference="rupt8: DKT, 41 layers, global J, seven rings",
-        )
-    )
+result.check_quantity(
+    "K_ring_7", name="seven_rings", expected=target,
+    absolute_tolerance=float(np.nextafter(0.05 * target, 0.0)),
+    reference="rupt8: DKT, 41 layers, global J, seven rings",
 )
 
 # Coordinates of the three original probe-cell centroids relative to the tip [m].
@@ -139,7 +131,5 @@ for index, strain in zip(offsets, results.sample_points(membrane, probes)):
     for i in (stations[0], stations[10], stations[-1]):
         p = section.section_points[i]
         data.append([index, p.point.ply_index + 1, p.point.z, *p.stress])
-path = run.artifact("layers.csv")
-np.savetxt(path, data, delimiter=",", header="anchor,ply,z,S11,S22,S12", comments="")
-result.add_artifact("through_thickness", path)
+result.add_table("through_thickness", run.artifact("layers.csv"), data, columns="anchor,ply,z,S11,S22,S12")
 run.publish(result)

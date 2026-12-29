@@ -14,7 +14,6 @@ from agentfem import (
     results,
     studies,
     units,
-    verification,
 )
 
 run = project.current_run()
@@ -28,11 +27,8 @@ n = 12 * int(os.environ.get("CRACK_REFINE", "1"))
 if n < 12:
     raise ValueError("CRACK_REFINE must be a positive integer.")
 # Structured Q2 mesh graded towards (a,0); a is exactly a boundary vertex.
-x_stations = np.r_[
-    a * (1.0 - np.linspace(1.0, 0.0, n + 1) ** 2),
-    a + (W - a) * np.linspace(0.0, 1.0, 2 * n + 1)[1:] ** 2,
-]
-y_stations = H * np.linspace(0.0, 1.0, 3 * n + 1) ** 2
+x_stations = mesh.graded_axis([0, a, W], [n, 2*n], bias=["end", "start"])
+y_stations = mesh.graded_axis([0, H], [3*n], bias=["start"])
 # Keep the original rectangle's y-fast station order for field comparisons.
 # The physical coordinates and displacement components are always (x,y).
 domain = mesh.mapped_grid(
@@ -71,46 +67,25 @@ paths = fracture.dolfinx_j_integral_paths(
 )
 if not (all(station.face_work == 0.0 for station in paths)):
     raise ValueError("Expected traction-free crack faces.")
-rows = []
-for station in paths:
-    J = station.total
-    if not (J > 0):
-        raise ValueError("Expected positive energy release.")
-    K = np.sqrt(E * J / (1 - nu**2)) * (0.001**1.5) / 10
-    rows.append((station.radius, station.bulk, station.correction, station.face_work, J, K))
-aK = np.array(rows)[:, -1]
-path = run.artifact("J.csv")
-np.savetxt(
-    path,
-    rows,
-    delimiter=",",
-    header="R_m,bulk,axis_term,lip_term,J_N_per_m,K_original",
-    comments="",
-)
-result.add_artifact("contours", path)
-target = 20.8426
-result.add_quantity("K1", float(aK.mean()), unit="daN/mm^1.5")
-# K1 is the summary mean. Each check points to its own physical contour.
-for i, row in enumerate(rows):
-    result.add_quantity(f"K1_ring{i}", float(row[-1]), unit="daN/mm^1.5")
-result.add_quantity("spread", float(np.ptp(aK) / aK.mean()), unit="1")
+# Positive mode-I opening. Keep each signed term and each ring.
+rings = fracture.j_integral_summary(paths)
+J = np.asarray(rings["J"])
+if np.any(J <= 0):
+    raise ValueError("Expected positive energy release.")
+K = np.sqrt(E * J / (1 - nu**2)) * (0.001**1.5) / 10
+result.add_table("contours", run.artifact("J.csv"),
+    np.c_[rings["integration_radii"], rings["bulk"], rings["correction"], rings["face_work"], J, K],
+    columns="R_m,bulk,axis_term,lip_term,J_N_per_m,K_original")
+ref, tol, unit = 20.8426, 0.05, "daN/mm^1.5"
+reference = "rupt3.dgibi: domain J on Q9 mesh"
+result.add_quantity("K1", K.mean(), unit=unit)
+result.metadata["fixed_reference_applicable"] = da == 0.0
+for i, value in enumerate(K):
+    result.add_quantity(f"K1_ring{i}", value, unit=unit)
+    if da == 0.0:
+        result.check_quantity(f"K1_ring{i}", name=f"ring{i}", expected=ref,
+                              absolute_tolerance=tol * ref, reference=reference)
+result.add_quantity("spread", float(np.ptp(K) / K.mean()), unit="1")
 result.add_quantity("a_m", a, unit="m")
 result.add_quantity("energy_per_thickness", float(results.integral(energy, measure=dx)), unit="J/m")
-result.metadata["fixed_reference_applicable"] = da == 0.0
-if da == 0.0:
-    result.add_verification(
-        verification.report(
-            *[
-                verification.VerificationClaim.compare(
-                    name=f"ring{i}",
-                    observable=f"K1_ring{i}",
-                    actual=float(k),
-                    expected=target,
-                    absolute_tolerance=0.05 * target,
-                    reference="rupt3.dgibi: domain J on Q9 mesh",
-                )
-                for i, k in enumerate(aK)
-            ]
-        )
-    )
 run.publish(result)

@@ -4,7 +4,6 @@ import numpy as np
 import ufl
 from agentfem import (
     boundary_models,
-    dynamics,
     fields,
     mesh,
     models,
@@ -13,18 +12,14 @@ from agentfem import (
     results,
     studies,
     units,
-    verification,
 )
 
 run = project.current_run()
 H, area, inertia, polar = 1.5, 0.0289, 7.137e-5, 1.178e-4
 E, nu, rho, gravity = 35510.0e6, 0.2, 2516.0, 9.81
 rigidities = (E * area, E / (2 * (1 + nu)) * polar, E * inertia, E * inertia)
-domain = mesh.from_arrays(
-    coordinates=np.array([[0.0, 0.0, 0.0], [0.0, 0.0, H]]),
-    cells=np.array([[0, 1]]),
-    cell_type="interval",
-)
+A0, B0 = (0.0, 0.0, 0.0), (0.0, 0.0, H)
+domain = mesh.polyline([A0, B0])
 foot = mesh.face(domain, axis="z", value=0.0, tag=1, name="A0")
 head = mesh.face(domain, axis="z", value=H, tag=2, name="B0")
 
@@ -57,11 +52,7 @@ beam = operators.euler_bernoulli_beam_operator(
 loads = 1.0e4 * np.array([0.0, 0.05, 0.1, 0.1, 0.6, 1.1, 1.4266])
 history = []
 last = 0.0
-# Same component order [Ux, Uy, Uz, Rx, Ry, Rz] for displacement and conjugate loads.
-A0, B0 = (0.0, 0.0, 0.0), (0.0, 0.0, H)
-base_rx = dynamics.nodal_projection(q, A0, np.eye(6)[RX])
-head_rx = dynamics.nodal_projection(q, B0, np.eye(6)[RX])
-head_uy = dynamics.nodal_projection(q, B0, np.eye(6)[UY])
+# The beam uses [Ux, Uy, Uz, Rx, Ry, Rz] for displacements and conjugate loads.
 for i, load in enumerate(loads):
     F = operators.from_ufl(
         -rho * area * gravity * q.test[UZ] * ufl.dx + load * q.test[UY] * head.measure,
@@ -72,21 +63,13 @@ for i, load in enumerate(loads):
         output=run.artifact("fields.xdmf") if i == len(loads) - 1 else None, strict_output=True
     )
     # Read the assembled reactions independently of the interpolated envelope.
-    reactions = station.step.reaction_field().x.array
-    motion = q.value.x.array
-    last = float(base_rx @ reactions)
+    reactions = station.step.reaction_field()
+    last = float(results.probe(reactions, at=A0)[RX])
     np.testing.assert_allclose(last, station.moment, atol=1.0e-7)
-    history.append(
-        [
-            load,
-            station.branch,
-            last,
-            -base_rx @ motion,
-            head_uy @ motion,
-            head_rx @ motion,
-            head_rx @ reactions,
-        ]
-    )
+    base = results.probe(q, at=A0)
+    tip = results.probe(q, at=B0)
+    top_moment = results.probe(reactions, at=B0)[RX]
+    history.append([load, station.branch, last, -base[RX], tip[UY], tip[RX], top_moment])
 
 load, branch, moment, rotation, tip, slope, top_moment = np.asarray(history).T
 np.testing.assert_allclose(moment, load * H, atol=1.0e-7, rtol=1.0e-10)
@@ -112,34 +95,25 @@ for key, values, unit in (
     ("rotation_pl", rotation, "rad"),
 ):
     result.add_quantity(key, float(values[-1]), unit=unit)
-path = run.artifact("history.csv")
-np.savetxt(
-    path,
+result.add_table(
+    "history",
+    run.artifact("history.csv"),
     history,
-    delimiter=",",
-    header="Fy_N,branch,Mx_Nm,plastic_rad,Uy_m,Rx_rad,Mtip_Nm",
-    comments="",
+    columns="Fy_N,branch,Mx_Nm,plastic_rad,Uy_m,Rx_rad,Mtip_Nm",
 )
-result.add_artifact("history", path)
 # The original reaction measures equilibrium; rotation tests the hinge itself.
-result.add_verification(
-    verification.report(
-        verification.VerificationClaim.compare(
-            name="base_reaction",
-            observable="Mx_max",
-            actual=float(moment[-1]),
-            expected=21401.0,
-            relative_tolerance=1.0e-3,
-            reference="plas13.dgibi:162-170",
-        ),
-        verification.VerificationClaim.compare(
-            name="hinge_response",
-            observable="rotation_pl",
-            actual=float(rotation[-1]),
-            expected=float(plastic_ref[-1]),
-            absolute_tolerance=1.0e-12,
-            reference="Tabulated total rotation less initial elastic rotation at Fy × H",
-        ),
-    )
+result.check_quantity(
+    "Mx_max",
+    name="base_reaction",
+    expected=21401.0,
+    relative_tolerance=1.0e-3,
+    reference="plas13.dgibi:162-170",
+)
+result.check_quantity(
+    "rotation_pl",
+    name="hinge_response",
+    expected=float(plastic_ref[-1]),
+    absolute_tolerance=1.0e-12,
+    reference="Tabulated total rotation less initial elastic rotation at Fy × H",
 )
 run.publish(result)

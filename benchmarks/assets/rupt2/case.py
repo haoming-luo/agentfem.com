@@ -26,13 +26,8 @@ tol, reference = 0.05, "rupt2: shape factor F=0.514"
 da = float(os.getenv("DA", "0"))
 tip = a + da
 n = 16 * int(os.getenv("REFINE", "1"))
-xx = np.r_[
-    tip * (1 - np.linspace(1.0, 0.0, n + 1) ** 2),
-    tip + (W - tip) * np.linspace(0.0, 1.0, 2 * n + 1)[1:] ** 2,
-]
-yy = np.r_[
-    a * np.linspace(0.0, 1.0, n + 1) ** 2, a + (H - a) * np.linspace(0.0, 1.0, 2 * n + 1)[1:] ** 2
-]
+xx = mesh.graded_axis([0, tip, W], [n, 2*n], bias=["end", "start"])
+yy = mesh.graded_axis([0, a, H], [n, 2*n], bias=["start", "start"])
 domain = mesh.mapped_grid(axes=(xx, yy), cell_type="quadrilateral")
 model = models.create(
     study=studies.static_solid(dimension=2, assumption="plane_strain"), mesh=domain
@@ -77,31 +72,31 @@ paths = fracture.dolfinx_j_integral_paths(
     strain_energy_density=energy,
     source_density=trace3 * alpha * (100.0 / a),
 )
-rows = []
-for station in paths:
-    J = station.total
-    if not (J > 0):
-        raise ValueError("Expected positive energy release.")
-    rows.append((station.radius, station.bulk, station.correction, J, np.sqrt(Eprime * J)))
-csv = run.artifact("rings.csv")
-np.savetxt(csv, rows, delimiter=",", header="R,bulk,thermal,J,K", comments="")
-result.add_artifact("rings", csv)
-result.add_quantity("K1", float(np.mean(np.array(rows)[:, -1])), unit=unit)
+rings = fracture.j_integral_summary(paths)
+J = np.asarray(rings["J"])
+if np.any(J <= 0):
+    raise ValueError("Expected positive energy release.")
+K = np.sqrt(Eprime * J)
+result.add_table("rings", run.artifact("rings.csv"),
+                 np.c_[rings["integration_radii"], rings["bulk"], rings["correction"], J, K],
+                 columns="R,bulk,thermal,J,K")
+result.add_quantity("K1", K.mean(), unit=unit)
 result.add_quantity("half_energy", float(results.integral(energy, measure=dx)), unit=eunit)
 result.add_quantity("front_radius", tip)
 if da == 0.0:
+    # The printed K1 is the mean, but the deck gate applies to EVERY ring.
     result.add_verification(
         verification.report(
             *[
                 verification.VerificationClaim.compare(
                     name=f"ring{i}",
                     observable="K1",
-                    actual=float(row[-1]),
+                    actual=float(value),
                     expected=ref,
                     absolute_tolerance=tol * ref,
                     reference=reference,
                 )
-                for i, row in enumerate(rows)
+                for i, value in enumerate(K)
             ]
         )
     )

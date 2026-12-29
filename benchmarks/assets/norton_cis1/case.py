@@ -10,17 +10,19 @@ from agentfem import (
     mesh,
     models,
     project,
+    results,
     solvers,
     steps,
     studies,
     units,
-    verification,
 )
 
 run = project.current_run()
 domain = mesh.rectangle((0.0, 0.0), (1.0, 1.0), (1, 1), cell_type="quadrilateral")
 model = models.create(
-    study=studies.creep_solid(dimension=2, assumption="plane_strain"), mesh=domain, units=units.si()
+    study=studies.creep_solid(dimension=2, assumption="plane_strain"),
+    mesh=domain,
+    units=units.si(),
 )
 u = model.field(fields.displacement(domain, degree=1))
 E, nu, S = 2.1e11, 0.3, 7.0e7
@@ -38,10 +40,12 @@ metal = model.material(
         time_integration=os.getenv("TIME_RULE", "integrated"),
     )
 )
-model.fix(u, location=lambda x: np.full(x.shape[1], True), component=1)
+model.fix(u, location=mesh.everywhere(), component="y")
 lower = mesh.face(domain, axis="y", value=0.0, tag=1)
 upper = mesh.face(domain, axis="y", value=1.0, tag=2)
 model.fix(u, on=lower, component=0)
+# At the restrained edge the balancing traction changes the support
+# reaction, not the displacement or the stress measured by this test.
 if os.getenv("SPLIT_LOADS", "1") == "1":
     model.traction((-S, 0.0), on=lower)
 model.traction((S, 0.0), on=upper)
@@ -70,7 +74,9 @@ for t in times:
     step.solve(until=float(t))
     gp = 2 * step.state.creep_strain.values[:, 0, 1].mean()
     shear = step.state.stress.values[:, 0, 1].mean()
-    total = u.value.x.array.reshape(-1, 2)[:, 0].max()
+    # Unit height: the maximum horizontal travel is total engineering shear.
+    _, displacement = results.nodal_values(u)
+    total = displacement[:, 0].max()
     exact = np.sqrt(3.0) * A * (np.sqrt(3.0) * S) ** n * t**m
     internal = E / (2 * (1 + nu)) * (total - exact)
     history.append(
@@ -91,25 +97,17 @@ result.add_quantity("gamma_p_end", float(gp), unit="1")
 result.add_quantity("sxy_end", float(shear), unit="Pa")
 err = float(np.max(np.array(history)[:, 6:]))
 result.add_quantity("max_history_error", err, unit="1")
-result.add_verification(
-    verification.report(
-        verification.VerificationClaim.compare(
-            name="all_times",
-            observable="max_history_error",
-            actual=err,
-            expected=0.0,
-            absolute_tolerance=0.0025,
-            reference="norton_cis1.dgibi: strain only after creep exceeds 10% of total; stress from total shear",
-        )
-    )
+result.check_quantity(
+    "max_history_error",
+    name="all_times",
+    expected=0.0,
+    absolute_tolerance=0.0025,
+    reference="norton_cis1.dgibi: strain only after creep exceeds 10% of total; stress from total shear",
 )
-path = run.artifact("history.csv")
-np.savetxt(
-    path,
+result.add_table(
+    "history",
+    run.artifact("history.csv"),
     history,
-    delimiter=",",
-    comments="",
-    header="t,gamma_p,tau,gamma_total,exact_p,tau_check,gap_p_gated,gap_tau",
+    columns="t,gamma_p,tau,gamma_total,exact_p,tau_check,gap_p_gated,gap_tau",
 )
-result.add_artifact("history", path)
 run.publish(result)

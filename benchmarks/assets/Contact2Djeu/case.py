@@ -20,39 +20,36 @@ from agentfem import (
     solvers,
     steps,
     studies,
-    verification,
 )
 
 run = project.current_run()
-dim = 2
 side, n = 10.0, 7
 young, nu = 1000.0, 0.3
 bottom, floor, jeu = 1.0, 0.9998, 1.0e-4
 deck_travel = 0.0002
+# Only travel beyond the initial clearance compresses the block.
+# AF_PRESS_SCALE multiplies the prescribed travel, not the pressure.
 travel = deck_travel * float(os.getenv("AF_PRESS_SCALE", "1"))
-if not np.isfinite(travel) or not 0.0 < travel < 0.02 * side:
-    raise ValueError("Use a finite positive travel compatible with small strain.")
+penalty = float(os.getenv("AF_K_RATIO", "1e5")) * young / side
+if not 0 < travel < 0.02 * side or not 0 < penalty < np.inf:
+    raise ValueError("Require small positive travel and a finite positive penalty.")
 
-# 49 QUA4 elements, unit thickness, horizontal roller on the left.
-study = studies.static_solid(dimension=dim, assumption="plane_stress", nonlinear=True)
-axes = (np.linspace(-5.0, 5.0, n + 1), np.linspace(bottom, bottom + side, n + 1))
-domain = mesh.mapped_grid(axes=axes, cell_type="quadrilateral")
+# 49 bilinear elements, unit thickness; roller at the left.
+study = studies.static_solid(dimension=2, assumption="plane_stress", nonlinear=True)
+x = np.linspace(-side / 2, side / 2, n + 1)
+y = np.linspace(bottom, bottom + side, n + 1)
+domain = mesh.mapped_grid(axes=(x, y), cell_type="quadrilateral")
 model = models.create(study=study, mesh=domain, name="Contact2Djeu")
 u = model.field(fields.displacement(domain, degree=1))
-elastic = constitutive.elasticity.isotropic_elastic(young=young, poisson=nu, density=1.0)
-model.material(elastic)  # density unused in this static problem
-left = mesh.face(domain, axis=0, value=-5.0, name="left", tag=1)
-model.prescribe(u, 0.0, on=left, component=0, name="guide_x")
-top = mesh.face(domain, axis=dim - 1, value=bottom + side, name="top", tag=3)
-base = mesh.face(domain, axis=dim - 1, value=bottom, name="base", tag=4)
-model.prescribe(u, -travel, on=top, component=dim - 1, name="crosshead")
+elastic = model.material(constitutive.isotropic_elastic(young=young, poisson=nu, density=1.0))
+left = mesh.face(domain, axis="x", value=x[0], name="left", tag=1)
+top = mesh.face(domain, axis="y", value=bottom+side, name="top", tag=3)
+base = mesh.face(domain, axis="y", value=bottom, name="base", tag=4)
+model.fix(u, on=left, component="x", name="guide_x")
+model.prescribe(u, -travel, on=top, component="y", name="crosshead")
 
-# Only the upper face is driven. The lower face can separate from the tool.
+# JEU shifts the obstacle; the lower face can still lift off.
 plane = boundary_models.rigid_plane(point=(0.0, floor + jeu), normal=(0.0, 1.0))
-# Default K/(E/H) = 10^5, estimated compliance error < 1e-5.
-penalty = float(os.getenv("AF_K_RATIO", "1e5")) * young / side
-if not np.isfinite(penalty) or penalty <= 0:
-    raise ValueError("A finite, positive normal penalty is required.")
 model.rigid_obstacle_contact(on=base, surface=plane, penalty=penalty, name="floor")
 step = model.step(
     target=u,
@@ -63,85 +60,49 @@ step = model.step(
     ),
 )
 result = step.solve_result(output=run.artifact("compression.xdmf"), strict_output=True)
-reaction = float(results.contact_resultant(result, name="floor")[-1])
-X = u.space.tabulate_dof_coordinates()[:, :dim]
-U = u.value.x.array.reshape(-1, dim)
-if not (len(X) == len(U) == (n + 1) ** dim):
-    raise ValueError("Unexpected contact grid or displacement count.")
-minimum = float(np.min(X[:, -1] + U[:, -1]))
 
-# Unsmeared stresses at all tensor-product Gauss points in the undeformed mesh.
+# Read corresponding nodes and raw Gauss values. No projection or smoothing.
+X, U = results.nodal_values(u)
+if len(X) != (n + 1)**2:
+    raise ValueError("This comparison requires the complete nodal field on one rank.")
+minimum = (X[:, -1] + U[:, -1]).min()
+reaction = results.contact_resultant(result, name="floor")[-1]
 S = constitutive.elasticity.stress(u, elastic, study=study)
-stress = S
-Xg, Sg = results.sample_quadrature(stress, degree=2)
-positions, sigma = Xg.reshape(-1, dim), Sg.reshape(-1, dim, dim)
+positions, sigma = results.sample_quadrature(S, degree=2, flat=True)
 
-# Original analytical target remains fixed under off-deck perturbations.
+# Independent nominal uniaxial solution (unchanged under altered loads).
 free_travel = 1.0e-4
 strain = (deck_travel - free_travel) / side
 Uref = nu * strain * (X - X.min(axis=0))
 Uref[:, 1] = -free_travel - strain * (X[:, 1] - 1.0)
 target = -young * strain
-ref_stress = np.zeros((dim, dim))
+ref_stress = np.zeros((2, 2))
 ref_stress[-1, -1] = target
-err_u = float(abs(U - Uref).max() / abs(Uref).max())
-err_s = float(abs(sigma - ref_stress).max() / abs(target))
+err_u = abs(U - Uref).max() / abs(Uref).max()
+err_s = abs(sigma - ref_stress).max() / abs(target)
 err0 = max(err_u, err_s)
 limit = 1.0e-3
-penetration = max(0.0, floor + jeu - minimum)
-target_force = young * strain * side ** (dim - 1)
+
+# A signed gap must not compensate an error in the fields or force.
+target_force = young * strain * side
 guard = max(
     err_u + err_s + abs(minimum - floor - jeu) / deck_travel, abs(reaction / target_force - 1.0)
 )
-for name, value in dict(
-    press_travel=travel,
-    effective_gap=bottom - floor - jeu,
-    normal_reaction=reaction,
-    penetration=penetration,
-    min_height=minimum,
-    penalty=penalty,
-    mean_normal_stress=sigma[:, -1, -1].mean(),
-    err_u=err_u,
-    err_s=err_s,
-    err0=err0,
-    guard=guard,
-).items():
-    result.add_quantity(name, float(value))
-result.metadata["scope"] = (
-    "Q1 bulk, analytical rigid plane plus JEU, unilateral penalty; no discrete strong IMPO MAIL coupling."
-)
-result.add_verification(
-    verification.report(
-        verification.VerificationClaim.compare(
-            name="deck_error",
-            observable="err0",
-            actual=err0,
-            expected=0.0,
-            absolute_tolerance=limit,
-            reference="Contact2Djeu.dgibi: max(ERR1,ERR2)",
-        ),
-        verification.VerificationClaim.compare(
-            name="field_and_force",
-            observable="guard",
-            actual=guard,
-            expected=0.0,
-            absolute_tolerance=limit,
-            reference="Non-cancelling fields, effective floor and normal reaction at nominal travel",
-        ),
-    )
-)
+result.add_quantities({
+    "press_travel": travel, "effective_gap": bottom-floor-jeu, "normal_reaction": reaction,
+    "penetration": max(0., floor+jeu-minimum), "min_height": minimum, "penalty": penalty,
+    "mean_normal_stress": sigma[:, -1, -1].mean(), "err_u": err_u, "err_s": err_s, "err0": err0, "guard": guard,
+})
+result.metadata["scope"] = "Q1 bulk, analytical rigid plane plus JEU, unilateral penalty; no discrete strong IMPO MAIL coupling."
+result.check_quantity("err0", name="deck_error", expected=0., absolute_tolerance=limit,
+                      reference="Contact2Djeu.dgibi: max(ERR1,ERR2)",)
+result.check_quantity("guard", name="field_and_force", expected=0., absolute_tolerance=limit,
+                      reference="Non-cancelling fields, effective floor and normal reaction at nominal travel")
 
-# The same correspondence is used for the exported fields and error norms.
-path = run.artifact("nodes.csv")
-np.savetxt(path, np.c_[X, U, Uref], delimiter=",", comments="", header="x,y,ux,uy,ux_ref,uy_ref")
-result.add_artifact("nodal_displacement", path, required=True)
-path = run.artifact("gauss.csv")
-np.savetxt(
-    path,
-    np.c_[positions, sigma[:, 0, 0], sigma[:, 1, 1], sigma[:, 0, 1]],
-    delimiter=",",
-    comments="",
-    header="x,y,sxx,syy,sxy",
-)
-result.add_artifact("integration_stress", path, required=True)
+result.add_table("nodal_displacement", run.artifact("nodes.csv"), np.c_[X, U, Uref],
+                 columns="x,y,ux,uy,ux_ref,uy_ref", required=True)
+values = results.stress_components(sigma, "XX", "YY", "XY")
+result.add_table("integration_stress", run.artifact("gauss.csv"),
+                 np.c_[positions, values],
+                 columns="x,y,sxx,syy,sxy", required=True)
 run.publish(result)

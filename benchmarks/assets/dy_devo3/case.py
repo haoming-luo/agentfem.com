@@ -9,7 +9,6 @@ from agentfem import (
     project,
     results,
     solvers,
-    verification,
 )
 from mpi4py import MPI
 
@@ -20,6 +19,7 @@ kn, mu = 4.0e6, 0.4
 kt = 10 * kn / radius**2
 ct = np.sqrt(kt)
 law = boundary_models.PenaltyCoulombFrictionLaw(mu, kt)
+UX, UY, RZ = range(3)
 mass = np.ones(3)  # kg, kg, kg m² for UX, UY and RZ
 dt, blocks, stride = 4.0e-5, (5000, 5000), 20
 
@@ -39,7 +39,7 @@ stops = [
 
 
 def history(method, step_size, block_lengths, solver_options=None):
-    track = dynamics.generalized_response(
+    return dynamics.generalized_response(
         mass=mass,
         force=(0.0, 0.0, torque),
         stops=stops,
@@ -47,16 +47,6 @@ def history(method, step_size, block_lengths, solver_options=None):
         dt=step_size,
         steps=block_lengths,
         solver_options=solver_options,
-    )
-    return np.column_stack(
-        (
-            track.times,
-            track.displacement,
-            track.velocity[:, 2],
-            track.acceleration[:, 2],
-            track.shear_force,
-            track.normal_force,
-        )
     )
 
 
@@ -70,23 +60,33 @@ implicit = history(
     tuple(n // 10 for n in blocks),
     solvers.NewtonSolverOptions(absolute_tolerance=1.0e-7, relative_tolerance=1.0e-10),
 )
-for tag, data in [("explicit", explicit), ("implicit", implicit)]:
-    path = run.artifact(tag + ".csv")
-    np.savetxt(
-        path,
-        data,
-        delimiter=",",
-        comments="",
-        header="time,x,y,rz,omega,alpha,shear_bottom,shear_top,normal_bottom,normal_top",
+for tag, track in [("explicit", explicit), ("implicit", implicit)]:
+    result.add_table(
+        tag,
+        run.artifact(tag + ".csv"),
+        np.column_stack(
+            (
+                track.times,
+                track.displacement,
+                track.velocity[:, RZ],
+                track.acceleration[:, RZ],
+                track.shear_force,
+                track.normal_force,
+            )
+        ),
+        columns="time,x,y,rz,omega,alpha,shear_bottom,shear_top,normal_bottom,normal_top",
     )
-    result.add_artifact(tag, path)
-clock = explicit[::stride, 0]
-implicit_rotations = np.array(
-    [dynamics.at_station(implicit[:, 0], implicit[:, 3], t) for t in clock]
-)
+
+# Compare on the same accepted stations. Do not interpolate across a contact event.
+clock = explicit.times[::stride]
+rotation = implicit.displacement[:, RZ]
+implicit_rotations = [dynamics.at_station(implicit.times, rotation, t) for t in clock]
 result.add_histories(
     clock,
-    {"RZ_explicit": explicit[::stride, 3], "RZ_implicit": implicit_rotations},
+    {
+        "RZ_explicit": explicit.displacement[::stride, RZ],
+        "RZ_implicit": np.array(implicit_rotations),
+    },
     units={"RZ_explicit": "rad", "RZ_implicit": "rad"},
 )
 
@@ -103,12 +103,11 @@ rim = mesh.from_arrays(
 )
 U = fields.vector_unknown(rim, dim=3, name="U").value
 with results.UnifiedXDMFTimeSeries(run.artifact("wheel.xdmf")) as writer:
-    for t, x, y, r in explicit[::stride, :4]:
+    for t, (x, y, r) in zip(clock, explicit.displacement[::stride], strict=True):
         dynamics.rigid_displacement(U, translation=(x, y, 0.0), rotation=(0.0, 0.0, r))
         writer.write_fields(t, U)
 writer.attach_to(result, units={"U": "m", "UMAG": "m"})
 
-checks = []
 check_time = 0.4  # seconds, independently of field or CSV cadence
 # Sustained sliding: both contacts oppose the torque with mu × kn × |gap| × R.
 # From rest the reference rotation is 0.5 × net torque / inertia × time².
@@ -116,19 +115,11 @@ check_time = 0.4  # seconds, independently of field or CSV cadence
 net_torque = torque - 2 * mu * kn * abs(gap) * radius
 if net_torque <= 0.0 or gap >= 0.0:
     raise ValueError("This reference requires two preloaded contacts and positive sliding.")
-reference_angle = 0.5 * net_torque / mass[2] * check_time**2
+reference_angle = 0.5 * net_torque / mass[RZ] * check_time**2
 for key, track in [("rot_1", explicit), ("rot_2", implicit)]:
-    row = dynamics.at_station(track[:, 0], track, check_time)
-    result.add_quantity(key, float(row[3]), unit="rad")
-    checks.append(
-        verification.VerificationClaim.compare(
-            name=key,
-            observable=key,
-            actual=float(row[3]),
-            expected=reference_angle,
-            relative_tolerance=0.01,
-            reference="dy_devo3.dgibi:332-361",
-        )
+    angle = dynamics.at_station(track.times, track.displacement[:, RZ], check_time)
+    result.add_quantity(key, float(angle), unit="rad")
+    result.check_quantity(
+        key, expected=reference_angle, relative_tolerance=0.01, reference="dy_devo3.dgibi:332-361"
     )
-result.add_verification(verification.report(*checks))
 run.publish(result)

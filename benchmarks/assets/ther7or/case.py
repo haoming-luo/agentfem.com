@@ -33,9 +33,15 @@ n = np.cross(b, s)
 frame = materials.material_frame(b, s)
 conductivity = (1000.0, 100.0, 100.0)  # b, s, n respectively
 
-# Use three-dimensional quadratic bricks in place of the mixed thermal shells.
-plate = mesh.cuboid((-thickness / 2, 0.0, 0.0), (thickness / 2, width, length), (2, 2, 12))
-plate.geometry.x[:] = plate.geometry.x @ np.column_stack((n, b, s)).T
+# The brick and shell use the same in-plane stations, but independent unknowns.
+across = np.linspace(0.0, width, 3)
+along = np.linspace(0.0, length, 13)
+through = np.linspace(-thickness / 2, thickness / 2, 3)
+plate = mesh.mapped_grid(
+    axes=(through, across, along),
+    mapping=lambda x: np.column_stack((n, b, s)) @ x,
+    cell_type="hexahedron",
+)
 base = mesh.boundary(plate, lambda x: np.isclose(s @ x, 0.0), name="L_INF")
 patch = mesh.boundary(
     plate,
@@ -45,14 +51,18 @@ patch = mesh.boundary(
 )
 heated = mesh.cells(plate, name="QSOUR", where=lambda x: s @ x >= 4.0 - 1.0e-10)
 # SOURCE is specified at the original coarse Q2 nodes, not per heated cell.
-source_data = dict(
-    direction=s,
-    stations=np.arange(7.0),
-    degree=2,
-    values=[0.0, 0.0, 0.0, 0.0, source, source, source],
-)
+source_data = {
+    "direction": s,
+    "stations": np.arange(7.0),
+    "degree": 2,
+    "values": [0.0, 0.0, 0.0, 0.0, source, source, source],
+}
+
+# AB1–AB5 lie on the top face at half width. Only the shell needs the
+# corresponding midsurface addresses to evaluate its top temperature field.
 distance = np.array([0.0, 2.0, 3.0, 4.0, 6.0])
 probes = thickness / 2 * n + width / 2 * b + distance[:, None] * s
+shell_probes = probes - thickness / 2 * n
 study = studies.steady_heat_transfer(dimension=3)
 temperatures = {}
 for mode in (*load_cases, "volume_control"):
@@ -80,8 +90,7 @@ for mode in (*load_cases, "volume_control"):
         result.add_field(T.value.name, T.value, unit="K")
     result.add_quantity(f"{mode}_power", operators.heat_power(step), unit="W")
 
-# Official acceptance uses the computed temperature as denominator; station
-# AB3 (s=3) is plotted but not included. Use the numeric test, not the plot.
+# Original numeric targets at AB1, AB2, AB4 and AB5, in that order.
 references = {
     "convection": [10.0, 71.44, 132.03, 158.86],
     "flux": [10.0, 26.58, 42.878, 50.984],
@@ -90,13 +99,12 @@ references = {
 
 
 def top_gap(samples, reference):
-    # AB3 is not scored. The original script divides by computed temperature.
+    # Record all five temperatures but score four, dividing by the computed value.
     points = samples[[0, 1, 3, 4]]
     return float(np.max(np.abs((points - reference) / points)))
 
 
 gaps = []
-checks = []
 for mode, temperature in temperatures.items():
     values = results.sample_points(temperature, probes)
     for i, value in enumerate(values, start=1):
@@ -105,29 +113,26 @@ for mode, temperature in temperatures.items():
         expected = inlet + source / 100.0 * (
             2.0 * distance - 0.5 * np.maximum(0.0, distance - 4.0) ** 2
         )
-        checks.append(
-            verification.VerificationClaim.compare(
-                name="volume_control",
-                observable="T_volume_control",
-                actual=values,
-                expected=expected,
-                absolute_tolerance=1.0e-7,
-                reference="1D heat equation, QH04 only",
-            )
+        # This independent profile is an array, not one of the stored scalar gaps.
+        profile = verification.VerificationClaim.compare(
+            name="volume_control",
+            observable="T_volume_control",
+            actual=values,
+            expected=expected,
+            absolute_tolerance=1.0e-7,
+            reference="1D heat equation, QH04 only",
         )
+        result.add_verification(verification.report(profile))
         continue
     err = top_gap(values, references[mode])
     result.add_quantity(f"gap_{mode}", err, unit="1")
     gaps.append(err)
-    checks.append(
-        verification.VerificationClaim.compare(
-            name=mode,
-            observable=f"gap_{mode}",
-            actual=err,
-            expected=0.0,
-            absolute_tolerance=0.05,
-            reference="ther7or.dgibi:235-266 |T - Tref| / |T|",
-        )
+    result.check_quantity(
+        f"gap_{mode}",
+        name=mode,
+        expected=0.0,
+        absolute_tolerance=0.05,
+        reference="ther7or.dgibi:235-266 |T - Tref| / |T|",
     )
 result.add_quantity("gap_max", max(gaps), unit="1")
 files = results.write_result_fields(result, run.artifact("thermal.xdmf"))
@@ -138,7 +143,7 @@ result.metadata["field_output"] = files.summary()
 # Independent 2D thermal shell. No volume cells: bottom/middle/top are the
 # three temperature unknowns on the same rotated midsurface.
 surface = mesh.mapped_grid(
-    axes=(np.linspace(0.0, width, 3), np.linspace(0.0, length, 13)),
+    axes=(across, along),
     mapping=lambda x: frame.basis[:, :2] @ x,
     cell_type="quadrilateral",
 )
@@ -168,36 +173,32 @@ for mode, reference in references.items():
     step = model.step(target=layers, K=K, F=Q)
     resolved = step.solve_result()
     result.add_quantity(f"shell_{mode}_power", operators.heat_power(step), unit="W")
-    for label, field in resolved.fields.items():
-        name = f"{mode}_{label}"
-        field.field.name = name
-        shell_fields.add_field(name, field.field, unit="K")
-    values = results.sample_points(resolved.fields["top"].field, probes - thickness / 2 * n)
+    for layer in ("bottom", "middle", "top"):
+        field = resolved.field(layer)
+        field.name = f"{mode}_{layer}"
+        shell_fields.add_field(field.name, field, unit="K")
+    values = results.sample_points(resolved.field("top"), shell_probes)
     for i, value in enumerate(values, start=1):
         result.add_quantity(f"shell_{mode}_AB{i}", float(value), unit="K")
     gap = top_gap(values, reference)
     shell_gaps.append(gap)
     result.add_quantity(f"shell_gap_{mode}", gap, unit="1")
-    checks.append(
-        verification.VerificationClaim.compare(
-            name=f"shell_{mode}",
-            observable=f"shell_gap_{mode}",
-            actual=gap,
-            expected=0.0,
-            absolute_tolerance=0.05,
-            reference="ther7or.dgibi:235-266, thermal shell",
-        )
+    result.check_quantity(
+        f"shell_gap_{mode}",
+        name=f"shell_{mode}",
+        expected=0.0,
+        absolute_tolerance=0.05,
+        reference="ther7or.dgibi:235-266, thermal shell",
     )
 result.add_quantity("shell_gap_max", max(shell_gaps), unit="1")
 shell_files = results.write_result_fields(shell_fields, run.artifact("thermal_shell.xdmf"))
 result.add_artifact("shell_xdmf", shell_files.xdmf, required=True)
 result.add_artifact("shell_hdf5", shell_files.hdf5, required=True)
-result.metadata["thermal_checks"] = dict(
-    solid="thermal.xdmf: 3 top temperature profiles and volume control",
-    shell="thermal_shell.xdmf: independent bottom/middle/top fields per load",
-    stations_m=distance.tolist(),
-    scored=["AB1", "AB2", "AB4", "AB5"],
-    power="Surface flux, nodal source and restricted uniform source (W): independent readback",
-)
-result.add_verification(verification.report(*checks))
+result.metadata["thermal_checks"] = {
+    "solid": "thermal.xdmf: 3 top temperature profiles and volume control",
+    "shell": "thermal_shell.xdmf: independent bottom/middle/top fields per load",
+    "stations_m": distance.tolist(),
+    "scored": ["AB1", "AB2", "AB4", "AB5"],
+    "power": "Surface flux, nodal source and restricted uniform source (W): independent readback",
+}
 run.publish(result)

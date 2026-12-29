@@ -1,7 +1,7 @@
 """Generalized plane strain of a rectangular section in bending — SI units."""
 
 import numpy as np
-from agentfem import constitutive, mesh, project, solvers, verification
+from agentfem import constitutive, mesh, project, solvers
 from agentfem.mechanics import generalized_section as section
 
 run = project.current_run()
@@ -61,27 +61,23 @@ result.add_quantity(
 
 # The official post-processing adds both imposed rotations. For clarity
 # also publish the analytical moment at a single physical curvature.
-M_PG = result.histories["control_PG_Mx"].latest
-M_PG1 = result.histories["control_PG1_Mx"].latest
+controls = result.histories
+M_PG = controls["control_PG_Mx"].latest
+M_PG1 = controls["control_PG1_Mx"].latest
 result.add_quantity("Mx_PG_final", M_PG, unit="N*m")
 result.add_quantity("Mx_PG1_final", M_PG1, unit="N*m")
 np.testing.assert_equal(result.quantity("Mx_final"), M_PG + M_PG1)
-k = result.histories["curvature_PG"].latest
-summed = k + result.histories["curvature_PG1"].latest
+k = controls["curvature_PG"].latest
+summed = k + controls["curvature_PG1"].latest
 limit = 8 * sy
-target = limit * (1.0 - ((sy / E) / (2 * summed)) ** 2 / 3.0)
-single = limit * (1.0 - ((sy / E) / (2 * k)) ** 2 / 3.0)
+curvatures = np.array([summed, k])
+target, single = limit * (1.0 - ((sy / E) / (2 * curvatures)) ** 2 / 3.0)
 result.add_quantity("single_curvature_ref", single, unit="N*m")
-result.add_verification(
-    verification.report(
-        verification.VerificationClaim.compare(
-            name="sum_of_controls",
-            observable="Mx_final",
-            actual=result.quantity("Mx_final"),
-            expected=target,
-            absolute_tolerance=0.005 * target,
-            reference="plas11.dgibi PG+PG1 controls",
-        )
-    )
+result.check_quantity(
+    "Mx_final",
+    name="sum_of_controls",
+    expected=target,
+    absolute_tolerance=0.005 * target,
+    reference="plas11.dgibi PG+PG1 controls",
 )
 run.publish(result)

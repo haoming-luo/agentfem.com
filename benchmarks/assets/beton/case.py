@@ -1,6 +1,5 @@
 """Unit cube in monotone tension. N, mm, MPa. Fixed crack normal along z."""
 
-import numpy as np
 from agentfem import (
     fields,
     mesh,
@@ -11,7 +10,6 @@ from agentfem import (
     steps,
     studies,
     units,
-    verification,
 )
 from agentfem.constitutive import FixedPlaneTension
 
@@ -53,42 +51,19 @@ step = model.step(
 result = step.solve_result(output=run.artifact("final.xdmf"), strict_output=True)
 # Extrapolate Szz to B3 using the trilinear basis on the eight Gauss points.
 nodes = results.extrapolate_element_nodes(result.fields["S"])
-at_corner = np.all(np.isclose(nodes.owned_coordinates, (1.0, 1.0, 1.0)), axis=-1)
-corner = float(nodes.owned_values[at_corner][0, 2, 2])
-result.add_quantity("szz_B3", corner, unit="MPa")
+corner = results.probe(nodes.field, at=(1.0, 1.0, 1.0))
+result.add_quantity("szz_B3", float(corner[2, 2]), unit="MPa")
 result.add_quantity("szz_step1", float(result.histories["gp.S"].values[0, 2, 2]), unit="MPa")
-result.add_quantity(
-    "crack_strain", float(result.histories["gp.OPENING_STRAIN"].values[-1]), unit="1"
-)
-first = float(result.histories["gp.S"].values[0, 2, 2])
-opening = float(result.histories["gp.OPENING_STRAIN"].values[-1])
-checks = []
-for key, x, expected, tol, ref in (
-    ("szz_B3", corner, 2.0, 1.0e-6, "beton.dgibi:129-151, top corner B3"),
-    (
-        "szz_step1",
-        first,
-        4.0,
-        1.0e-6,
-        "Additional guard: first station must reach LTR1",
-    ),
-    (
-        "crack_strain",
-        opening,
-        1.5e-4,
-        1.0e-10,
-        "Additional guard: imposed strain minus elastic part",
-    ),
+result.add_quantity("crack_strain", float(result.histories["gp.OPENING_STRAIN"].latest), unit="1")
+for key, expected, tol, ref in (
+    ("szz_B3", 2.0, 1.0e-6, "beton.dgibi:129-151, top corner B3"),
+    ("szz_step1", 4.0, 1.0e-6, "Additional guard: first station must reach LTR1"),
+    ("crack_strain", 1.5e-4, 1.0e-10, "Additional guard: imposed strain minus elastic part"),
 ):
-    checks.append(
-        verification.VerificationClaim.compare(
-            name=key,
-            observable=key,
-            actual=x,
-            expected=expected,
-            absolute_tolerance=tol,
-            reference=ref,
-        )
+    result.check_quantity(
+        key,
+        expected=expected,
+        absolute_tolerance=tol,
+        reference=ref,
     )
-result.add_verification(verification.report(*checks))
 run.publish(result)

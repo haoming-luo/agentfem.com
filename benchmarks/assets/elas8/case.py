@@ -12,7 +12,6 @@ from agentfem import (
     results,
     studies,
     units,
-    verification,
 )
 from mpi4py import MPI
 
@@ -23,10 +22,13 @@ E, nu, pressure = 210.0e9, 0.30, -10.0e6
 
 
 # Elliptical boundaries and the intervening control ellipse, in metres.
+outer_a, outer_b = 3.25, 2.75
+
+
 def ellipse(rt):
     r, theta = rt
-    a = np.interp(r, [0.0, 0.5, 1.0], [2.0, 2.417, 3.25])
-    b = np.interp(r, [0.0, 0.5, 1.0], [1.0, 1.583, 2.75])
+    a = np.interp(r, [0.0, 0.5, 1.0], [2.0, 2.417, outer_a])
+    b = np.interp(r, [0.0, 0.5, 1.0], [1.0, 1.583, outer_b])
     return np.array([a * np.cos(theta), b * np.sin(theta)])
 
 
@@ -44,31 +46,29 @@ model = models.create(
 )
 u = model.field(fields.displacement(domain, degree=2))
 elastic = model.material(constitutive.isotropic_elastic(young=E, poisson=nu, density=1.0))
+
+# Symmetry planes block only normal motion. Negative pressure pulls outwards.
 model.fix(u, on=mesh.face(domain, axis="x", value=0.0, tag=1), component=0)
 model.fix(u, on=mesh.face(domain, axis="y", value=0.0, tag=2), component=1)
 outer = mesh.boundary(
-    domain, lambda x: np.isclose((x[0] / 3.25) ** 2 + (x[1] / 2.75) ** 2, 1.0), tag=3
+    domain, lambda x: np.isclose((x[0] / outer_a) ** 2 + (x[1] / outer_b) ** 2, 1.0), tag=3
 )
 model.pressure(pressure, on=outer)
 result = model.step(target=u).solve_result(output=run.artifact("membrane.xdmf"), strict_output=True)
 
 # D is the inner corner on the x-axis. B is the outer corner on the y-axis.
-D, B = (2.0, 0.0), (0.0, 2.75)
+D, B = (2.0, 0.0), (0.0, outer_b)
 stress = constitutive.stress(u.value, elastic, study=model.study)
 syy = results.sample_cell_vertices(stress[1, 1], at=D) / 1.0e6
 uy = results.sample_cell_vertices(u.value[1], at=B)
-for key, value, unit in [("syy_D", syy, "MPa"), ("uy_B", uy, "m"), ("elements", nr * nt, "1")]:
-    result.add_quantity(key, float(value), unit=unit)
-result.add_verification(
-    verification.report(
-        verification.VerificationClaim.compare(
-            name="Q9_continuum_target",
-            observable="syy_D",
-            actual=float(syy),
-            expected=92.7,
-            absolute_tolerance=0.927,
-            reference="elas8.dgibi, LE1; different element and nodal stress recovery",
-        )
-    )
+result.add_quantity("syy_D", float(syy), unit="MPa")
+result.add_quantity("uy_B", float(uy), unit="m")
+result.add_quantity("elements", float(nr * nt), unit="1")
+result.check_quantity(
+    "syy_D",
+    name="Q9_continuum_target",
+    expected=92.7,
+    absolute_tolerance=0.927,
+    reference="elas8.dgibi, LE1; different element and nodal stress recovery",
 )
 run.publish(result)

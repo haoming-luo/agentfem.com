@@ -12,7 +12,6 @@ from agentfem import (
     steps,
     studies,
     units,
-    verification,
 )
 
 size, end, count = (1.5, 1.5, 1.0), 4.0, 40
@@ -30,15 +29,10 @@ law = c.AssociatedDruckerPrager(
 )
 check_strain = np.diag([0.0001, -0.00002, -0.00002])
 # Check the local tangent independently, away from yield transitions.
-point = c.SmallStrainMaterialPointInput(
-    strain_old=np.zeros((3, 3)),
+point = c.SmallStrainMaterialPointInput.initial(
+    law,
     strain_new=check_strain,
-    time=1.0,
     time_increment=1.0,
-    parameters=law.parameters,
-    parameter_schema=law.parameter_schema,
-    state_old=np.zeros(law.state_schema.size),
-    state_schema=law.state_schema,
 )
 tangent = c.check_small_strain_material_tangent(law, point, relative_step=1.0e-9)
 if not tangent.accepted:
@@ -54,7 +48,9 @@ model.material(law)
 for j, axis in enumerate("xyz"):
     face = mesh.face(domain, axis=axis, value=0.0, tag=j + 1)
     model.fix(u, on=face, component=j, value=0.0)
-model.fix(u, on=mesh.face(domain, axis="x", value=size[0], tag=4), component=0, value=end * 1.5e-4)
+model.fix(
+    u, on=mesh.face(domain, axis="x", value=size[0], tag=4), component=0, value=end * 1.5e-4
+)
 
 # The original pseudo-time parameterizes the ramp; no rate dependence.
 step = model.step(
@@ -72,12 +68,12 @@ step = model.step(
     ),
     progress=False,
 )
-answer = step.solve_result(output=run.artifact("final.xdmf"), strict_output=True)
-time = answer.histories["gp.S"].abscissa
-s = answer.histories["gp.S"].values
-e = answer.histories["gp.E"].values
+result = step.solve_result(output=run.artifact("final.xdmf"), strict_output=True)
+stress = result.histories["gp.S"]
+time, s = stress.abscissa, stress.values
+e = result.histories["gp.E"].values
 np.testing.assert_allclose(time, np.arange(1, count + 1) * end / count, atol=1.0e-12, rtol=0.0)
-answer.add_quantity("tangent_relative_error", float(tangent.relative_error), unit="1")
+result.add_quantity("tangent_relative_error", float(tangent.relative_error), unit="1")
 # Extract constituent 1 only, as in REDU ... MO1. Compare every step to the
 # independent *uniaxial* curve. The FE solver did not prescribe lateral strains.
 eps = e[:, 0, 0]
@@ -88,29 +84,20 @@ exact = np.where(
 )
 normalized = np.abs(sigma - exact) / K
 gap = float(normalized.max())
-answer.add_quantity("curve_gap", gap, unit="1")
-answer.add_quantity("final_time", float(time[-1]), unit="1")
-answer.add_quantity("maximum_lateral_stress", float(np.max(np.abs(s[:, 1:, 1:]))), unit="MPa")
-answer.add_quantity("softened_sxx", float(sigma[-1]), unit="MPa")
-answer.add_verification(
-    verification.report(
-        verification.VerificationClaim.compare(
-            name="curve_gap",
-            observable="curve_gap",
-            actual=gap,
-            expected=0.0,
-            absolute_tolerance=5.0e-5,
-            reference="plas9.dgibi:115-157, all 40 increments",
-        )
-    )
+result.add_quantity("curve_gap", gap, unit="1")
+result.add_quantity("final_time", float(time[-1]), unit="1")
+result.add_quantity("maximum_lateral_stress", float(np.max(np.abs(s[:, 1:, 1:]))), unit="MPa")
+result.add_quantity("softened_sxx", float(sigma[-1]), unit="MPa")
+result.check_quantity(
+    "curve_gap",
+    expected=0.0,
+    absolute_tolerance=5.0e-5,
+    reference="plas9.dgibi:115-157, all 40 increments",
 )
-path = run.artifact("history.csv")
-np.savetxt(
-    path,
+result.add_table(
+    "history",
+    run.artifact("history.csv"),
     np.column_stack((time, eps, e[:, 1, 1], e[:, 2, 2], s[:, 0, 0], sigma, exact, normalized)),
-    delimiter=",",
-    comments="",
-    header="t,exx,eyy,ezz,sxx_total_MPa,sxx_dp_MPa,sxx_ref_MPa,error_over_K",
+    columns="t,exx,eyy,ezz,sxx_total_MPa,sxx_dp_MPa,sxx_ref_MPa,error_over_K",
 )
-answer.add_artifact("history", path)
-run.publish(answer)
+run.publish(result)

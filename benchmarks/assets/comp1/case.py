@@ -12,7 +12,6 @@ from agentfem import (
     results,
     studies,
     units,
-    verification,
 )
 
 run = project.current_run()
@@ -21,15 +20,19 @@ R, H, t, pressure = 1.05, 1.0, 0.1, 1.0
 E1, E2, nu12, G12 = 7.0e6, 1.3e6, 0.28, 5.0e5
 system = units.si()
 
-# 8 circumferential bays per quarter, four axial spans. Weld the seam by index.
+# Eight circumferential bays per quarter and four axial spans.
 nt, nz = 32, 4
 theta, z = np.meshgrid(
     np.linspace(0.0, 2 * np.pi, nt, endpoint=False), np.linspace(0.0, H, nz + 1), indexing="ij"
 )
 xyz = np.column_stack((R * np.cos(theta.ravel()), R * np.sin(theta.ravel()), z.ravel()))
-cells = mesh.triangle_grid_connectivity((nt + 1, nz + 1), diagonal="alternate_j") % len(xyz)
+
+# The last strip connects back to the first row by index. Coincident
+# coordinates alone would leave two independent cylinder edges.
+strips = mesh.triangle_grid_connectivity((nt + 1, nz + 1), diagonal="alternate_j")
+cells = strips % len(xyz)
 panel = mesh.from_arrays(cells=cells, coordinates=xyz, cell_type="triangle", geometry_degree=1)
-direction = (0.0, 0.0, 1.0)
+direction = (0.0, 0.0, 1.0)  # measure ply angles from the cylinder axis
 origin = (0.0, 0.0, 0.0)
 
 # Positive zeta follows the outward normal. Layer centres lie at ±t/4.
@@ -62,7 +65,7 @@ model.fix(
 
 step = model.step(target=shell, K=K, F=F)
 result = step.solve_result(output=run.artifact("shell.xdmf"), strict_output=True)
-u = result.fields["U"].field
+u = result.field("U")
 energy = result.quantity("strain_energy")
 if not (
     energy > 0.0
@@ -70,20 +73,18 @@ if not (
 ):
     raise ValueError("Positive strain energy must equal half the applied work.")
 
-ur_a, ur_b = results.sample_points(u, np.array([[R, 0.0, 0.0], [R, 0.0, H]]))[:, 0]
+# On this generator the outward radial direction is +x. Only PA is scored.
+PA, PB = (R, 0.0, 0.0), (R, 0.0, H)
+ur_a, ur_b = results.sample_points(u, [PA, PB], component=0)
 result.add_quantity("ur_PA", float(ur_a), unit=system.length)
 result.add_quantity("ur_PB", float(ur_b), unit=system.length)
+# The benchmark takes the mean of two published values, not the mean of PA and PB.
 reference = (0.63615e-5 + 0.64702e-5) / 2
-result.add_verification(
-    verification.report(
-        verification.VerificationClaim.compare(
-            name="radial_PA",
-            observable="ur_PA",
-            actual=float(ur_a),
-            expected=reference,
-            absolute_tolerance=0.05 * reference,
-            reference="comp1.dgibi:174-191; CEA DEMT 85-482 LC8",
-        )
-    )
+result.check_quantity(
+    "ur_PA",
+    name="radial_PA",
+    expected=reference,
+    absolute_tolerance=0.05 * reference,
+    reference="comp1.dgibi:174-191; CEA DEMT 85-482 LC8",
 )
 run.publish(result)

@@ -11,7 +11,6 @@ from agentfem import (
     results,
     studies,
     units,
-    verification,
 )
 from agentfem.results.output import attach_result_field_output
 
@@ -38,38 +37,33 @@ targets, tol = [("ux_IA1", 3.416e-7), ("uy_IA1", 4.875e-7), ("uz_IA1", 0.0)], 1.
 
 # Independent displacement traces; the minus side is fixed, plus side loaded.
 pair = model.field(fields.vector_unknown(face, dim=2 * d, name="Pair"))
-model.fix(pair, location=lambda x: np.ones(x.shape[1], dtype=bool), components=tuple(range(d)))
 joint = operators.elastic_joint(pair, law, normal=n, tangent=t)
+fixed, loaded = joint.components("negative"), joint.components("positive")
+model.fix(pair, location=mesh.everywhere(), components=fixed)
 # On one affine segment or square the constant traction has the same
 # consistent nodal vector as equal division of FORCE among the end nodes.
 F = joint.traction_load(force / area, side="positive")
 nodal = results.nodal_loads(F)
-np.testing.assert_allclose(nodal[:, :d], 0.0, atol=1.0e-12)
-np.testing.assert_allclose(nodal[:, d:], np.tile(force / len(nodal), (len(nodal), 1)), atol=1.0e-10)
+np.testing.assert_allclose(nodal[:, fixed], 0.0, atol=1.0e-12)
+np.testing.assert_allclose(nodal[:, loaded], np.tile(force / len(nodal), (len(nodal), 1)), atol=1.0e-10)
 step = model.step(target=pair, K=joint.stiffness, F=F)
 result = step.solve_result()
-result.add_quantity("force_per_loaded_node", nodal[0, d:], unit="N")
+result.add_quantity("force_per_loaded_node", nodal[0, list(loaded)], unit="N")
 observed = results.sample_points(pair, [probe])[0]
-np.testing.assert_allclose(observed[:d], 0.0, atol=1.0e-15)
-checks = []
-for i, (label, ref) in enumerate(targets):
-    value = float(observed[d + i])
+np.testing.assert_allclose(observed[list(fixed)], 0.0, atol=1.0e-15)
+for component, (label, ref) in zip(loaded, targets, strict=True):
+    value = observed[component]
     result.add_quantity(label, value, unit="m")
-    checks.append(
-        verification.VerificationClaim.compare(
-            name=label,
-            observable=label,
-            actual=value,
-            expected=ref,
-            absolute_tolerance=tol * abs(ref) if ref else 1.0e-14,
-            reference="Cast3M rounded reference displacement at the specified loaded corner",
-        )
+    result.check_quantity(
+        label, expected=ref, absolute_tolerance=tol * abs(ref) if ref else 1.0e-14,
+        reference="Cast3M rounded reference displacement at the specified loaded corner",
     )
-result.add_quantity("pair_dofs", pair.value.x.array.size, unit="1")
-rf = step.reaction_field().x.array.reshape(-1, 2 * d)
-result.add_quantity("fixed_side_reaction", rf[:, :d].sum(axis=0), unit="N")
-np.testing.assert_allclose(rf[:, :d].sum(axis=0), -force, atol=1.0e-6, rtol=1.0e-10)
-result.add_verification(verification.report(*checks))
+
+support = results.reaction_resultant(step.problem)[list(fixed)]
+result.add_quantity("pair_dofs", nodal.size, unit="1")
+result.add_quantity("fixed_side_reaction", support, unit="N")
+np.testing.assert_allclose(support, -force, atol=1.0e-6, rtol=1.0e-10)
+
 for name, expr in [
     ("Uminus", joint.trace("negative")),
     ("Uplus", joint.trace("positive")),

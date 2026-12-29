@@ -1,5 +1,7 @@
 """Ohno short path: check no flow before accepting the elastic homothetic path."""
 
+from itertools import pairwise
+
 import numpy as np
 import ufl
 from agentfem import (
@@ -13,7 +15,6 @@ from agentfem import (
     results,
     studies,
     units,
-    verification,
 )
 
 run = project.current_run()
@@ -45,7 +46,7 @@ force = operators.from_ufl(
 solid = model.step(target=u, K=K, F=force).solve_result(
     output=run.artifact("solid.xdmf"), strict_output=True
 )
-outer = results.sample_points(u, [(R + h, L)])[0, 0]
+outer = results.probe(u, at=(R + h, L))[0]
 stress = constitutive.stress(u.value, mat, study=study)
 vm = ufl.sqrt(1.5 * ufl.inner(ufl.dev(stress), ufl.dev(stress)))
 g = (np.polynomial.legendre.leggauss(3)[0] + 1) / 2
@@ -53,15 +54,11 @@ points = np.array([(i, j) for i in g for j in g])
 # QUA8: inspect all nine Gauss sites per cell, without nodal averaging.
 sigma = results.sample_cell_points(vm, reference_points=points)
 np.testing.assert_equal(sigma.shape, (200, 9))
-np.testing.assert_equal(u.space.dofmap.index_map.size_global, 1003)
+np.testing.assert_equal(results.dof_statistics(u)["dof_count"], 2 * 1003)
 
 # Independently discretized cylindrical shell, original reference radius R.
 z = np.linspace(0.0, L, 401)
-domain = mesh.from_arrays(
-    coordinates=np.column_stack((np.full_like(z, R), z)),
-    cells=np.column_stack((np.arange(400), np.arange(1, 401))),
-    cell_type="interval",
-)
+domain = mesh.polyline(np.column_stack((np.full_like(z, R), z)))
 model = models.create(mesh=domain, study=study, units=units.si())
 v = model.field(fields.vector_unknown(domain, dim=3, name="Section"))
 model.fix(v, on=mesh.face(domain, axis="y", value=0.0, tag=1))
@@ -73,17 +70,18 @@ force = operators.from_ufl(F * v.test[0] * top.measure, name="edge_load")
 shell = model.step(target=v, K=K, F=force).solve_result(
     output=run.artifact("shell.xdmf"), strict_output=True
 )
-tip = results.sample_points(v, [(R, L)])[0, 0]
+tip = results.probe(v, at=(R, L))[0]
 # At each segment start, probe the outgoing section and its three Gauss sites
 # separately at the inner (-1) and outer (+1) shell surfaces.
 profiles = []
-for a, b in zip(z[:-1], z[1:]):
+for a, b in pairwise(z):
     sides = []
     for layer in (-1, 1):
         s = results.line_shell_section(K, v, at=(R, a), toward=(R, b), layer=layer)
         sides.append([s.direct_stress, *s.gauss_stresses])
     profiles.append(sides)
-lower, upper = np.moveaxis(np.array(profiles), 1, 0)
+profiles = np.asarray(profiles)
+lower, upper = np.moveaxis(profiles, 1, 0)
 membrane = (lower + upper) / 2
 bending = (upper - lower) / 2
 
@@ -111,12 +109,12 @@ for label, answer in (("solid", solid), ("shell", shell)):
 # The relative comparison requires nonzero displacement at every station.
 if not np.isfinite(outer) or outer == 0.0:
     raise ValueError("The outer displacement must be nonzero for a relative gap.")
-result.metadata["regime"] = dict(
-    path="elastic_proportional",
-    stress_limit_Pa=K0,
-    solid_screen="3x3 Gauss sites",
-    shell_screen="Bernstein bound, both faces",
-)
+result.metadata["regime"] = {
+    "path": "elastic_proportional",
+    "stress_limit_Pa": K0,
+    "solid_screen": "3x3 Gauss sites",
+    "shell_screen": "Bernstein bound, both faces",
+}
 u3 = outer * loads / F
 u2 = tip * loads / F
 gaps = abs(u3 - u2) / abs(u3)
@@ -129,28 +127,20 @@ for key, value, unit in (
     ("shell_bound", bound, "Pa"),
 ):
     result.add_quantity(key, float(value), unit=unit)
-path = run.artifact("history.csv")
-np.savetxt(
-    path,
+result.add_table(
+    "history",
+    run.artifact("history.csv"),
     np.column_stack([time, loads, u3, u2, gaps]),
-    delimiter=",",
-    comments="",
-    header="time_s,ring_N,solid_m,shell_m,relative_gap",
+    columns="time_s,ring_N,solid_m,shell_m,relative_gap",
 )
-result.add_artifact("history", path)
 values = run.artifact("stresses.npz")
-np.savez(values, solid=sigma, shell=np.array(profiles))
+np.savez(values, solid=sigma, shell=profiles)
 result.add_artifact("stresses", values)
-result.add_verification(
-    verification.report(
-        verification.VerificationClaim.compare(
-            name="max_history_gap",
-            observable="gap_max",
-            actual=float(max(gaps)),
-            expected=0.0,
-            absolute_tolerance=0.003,
-            reference="ohno2.dgibi:234-264",
-        )
-    )
+result.check_quantity(
+    "gap_max",
+    name="max_history_gap",
+    expected=0.0,
+    absolute_tolerance=0.003,
+    reference="ohno2.dgibi:234-264",
 )
 run.publish(result)

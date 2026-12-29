@@ -1,7 +1,7 @@
 """fsi4 — m=1 Fourier mode of a water annulus between two spring-supported shells."""
 
 import numpy as np
-from agentfem import dynamics, fields, mesh, project, results, verification
+from agentfem import dynamics, fields, mesh, project, results
 from agentfem.results.output import attach_result_field_output
 
 run = project.current_run()
@@ -36,30 +36,21 @@ fluid.spring("inner", to="outer", at="bottom", components=translations, stiffnes
 
 wet = fluid.solve_modes(modes=2)
 modes = wet.pressure
-checks = []
-for i, (freq, ref) in enumerate(zip(modes.frequencies, [18.88, 55.278]), 1):
+# The same pressure peak normalizes each field and its wall displacements.
+for i, (freq, ref) in enumerate(zip(modes.frequencies, [18.88, 55.278], strict=True), 1):
     key = f"f{i}"
     result.add_quantity(key, float(freq), unit="Hz")
-    checks.append(
-        verification.VerificationClaim.compare(
-            name=key,
-            observable=key,
-            actual=float(freq),
-            expected=ref,
-            relative_tolerance=0.05,
-            reference="fsi4.dgibi:141-142, 171-188",
-        )
+    result.check_quantity(
+        key, expected=ref, relative_tolerance=0.05, reference="fsi4.dgibi:141-142, 171-188"
     )
     mode = modes.modes[:, i - 1]
-    profile = mode / np.max(np.abs(mode))
-    field = fields.scalar_unknown(water, name=f"p{i}_normalized").value
-    field.x.array[:] = profile
+    peak = np.max(np.abs(mode))
+    field = fields.scalar_unknown(water, name=f"p{i}_normalized", value=mode / peak).value
     result.add_field(
         field.name, field, unit="1", description="Fourier pressure, max absolute value 1"
     )
-    disp = wet.displacement[:, i - 1] / np.max(np.abs(mode))
-    result.add_quantity(f"shell_mode_{i}", disp.tolist(), unit="m/Pa")
+    wall_motion = wet.displacement[:, i - 1] / peak
+    result.add_quantity(f"shell_mode_{i}", wall_motion.tolist(), unit="m/Pa")
     result.add_quantity(f"fluid_residual_{i}", float(wet.residuals[i - 1]), unit="1")
-result.add_verification(verification.report(*checks))
 attach_result_field_output(result, run.artifact("pressure.xdmf"), strict=True)
 run.publish(result)

@@ -12,13 +12,12 @@ from agentfem import (
     steps,
     studies,
     units,
-    verification,
 )
 
 # Three planes of symmetry; the opposite three move by the same amount.
 size, end, count, val = (1.0, 1.0, 1.0), 200.0, 20, -2.664328e-5
 # Reference labels sxx_200 and evp_200 are defined for this unit cube only.
-if tuple(size) != (1.0, 1.0, 1.0) or end != 200.0 or val >= 0.0:
+if size != (1.0, 1.0, 1.0) or end != 200.0 or val >= 0.0:
     raise ValueError("Use a unit cube, compressive displacement and final load parameter 200.")
 law = c.ModifiedCamClay(
     void_ratio=2.0,
@@ -34,15 +33,10 @@ law = c.ModifiedCamClay(
 # volumetric path, not free-DOF equilibrium, unloading or structural shear.
 check_strain = np.array([[-0.004, 0.0003, 0.0], [0.0003, -0.004, 0.0], [0.0, 0.0, -0.004]])
 # Check the local tangent independently, away from yield transitions.
-point = c.SmallStrainMaterialPointInput(
-    strain_old=np.zeros((3, 3)),
+point = c.SmallStrainMaterialPointInput.initial(
+    law,
     strain_new=check_strain,
-    time=1.0,
     time_increment=1.0,
-    parameters=law.parameters,
-    parameter_schema=law.parameter_schema,
-    state_old=np.zeros(law.state_schema.size),
-    state_schema=law.state_schema,
 )
 tangent = c.check_small_strain_material_tangent(law, point, relative_step=1.0e-9)
 if not tangent.accepted:
@@ -77,13 +71,13 @@ step = model.step(
     ),
     progress=False,
 )
-answer = step.solve_result(output=run.artifact("final.xdmf"), strict_output=True)
-time = answer.histories["gp.S"].abscissa
-s = answer.histories["gp.S"].values
-e = answer.histories["gp.E"].values
+result = step.solve_result(output=run.artifact("final.xdmf"), strict_output=True)
+stress = result.histories["gp.S"]
+time, s = stress.abscissa, stress.values
+e = result.histories["gp.E"].values
 np.testing.assert_allclose(time, np.arange(1, count + 1) * end / count, atol=1.0e-12, rtol=0.0)
-answer.add_quantity("tangent_relative_error", float(tangent.relative_error), unit="1")
-evp = answer.histories["gp.TRAP"].values.reshape(-1)
+result.add_quantity("tangent_relative_error", float(tangent.relative_error), unit="1")
+evp = result.histories["gp.TRAP"].values.ravel()
 np.testing.assert_allclose(e, val * time[:, None, None] * np.eye(3), atol=1.0e-13)
 np.testing.assert_allclose(s, s[:, :1, :1] * np.eye(3), atol=1.0e-10)
 
@@ -104,30 +98,21 @@ np.testing.assert_allclose(
 after_yield = 3 * (end - 100.0) * val
 ref_stress = c0 - (c0 + p0) * np.exp(-after_yield * (1 + e0) / lam)
 ref_trace = after_yield * (lam - kappa) / lam
-claims = []
 for key, actual, target, unit in [
     ("sxx_200", s[-1, 0, 0], ref_stress, "MPa"),
     ("evp_200", evp[-1], ref_trace, "1"),
 ]:
-    answer.add_quantity(key, float(actual), unit=unit)
-    claims.append(
-        verification.VerificationClaim.compare(
-            name=key,
-            observable=key,
-            actual=float(actual),
-            expected=float(target),
-            relative_tolerance=1.0e-6,
-            reference="plas10.dgibi:133-155",
-        )
+    result.add_quantity(key, float(actual), unit=unit)
+    result.check_quantity(
+        key,
+        expected=float(target),
+        relative_tolerance=1.0e-6,
+        reference="plas10.dgibi:133-155",
     )
-answer.add_verification(verification.report(*claims))
-path = run.artifact("history.csv")
-np.savetxt(
-    path,
+result.add_table(
+    "history",
+    run.artifact("history.csv"),
     np.column_stack((time, np.trace(e, axis1=1, axis2=2), s[:, 0, 0], evp)),
-    delimiter=",",
-    comments="",
-    header="t,volume_strain,sxx_MPa,plastic_volume_strain",
+    columns="t,volume_strain,sxx_MPa,plastic_volume_strain",
 )
-answer.add_artifact("history", path)
-run.publish(answer)
+run.publish(result)

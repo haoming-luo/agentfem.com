@@ -13,7 +13,6 @@ from agentfem import (
     project,
     results,
     studies,
-    verification,
 )
 
 run = project.current_run()
@@ -21,6 +20,7 @@ m = int(os.getenv("REFINE", "1"))
 
 
 def meridian(st):
+    # s crosses the wall. The inner and outer arcs meet straight runs at different t.
     s, t = st
     a = t * np.pi / 24
     ri = np.where(t <= 6, np.cos(a), np.interp(t, [6, 10], [np.sqrt(0.5), 0.7071]))
@@ -52,9 +52,12 @@ mat = constitutive.thermoelastic(
     conductivity=1.0,
 )  # prescribed T, no diffusion
 model.material(mat)
+
+# Both ends are axially restrained. Prescribe T(r,z) in kelvin, with no heat solve.
 for i, z in enumerate((0.0, 1.79)):
     model.fix(u, on=mesh.face(domain, axis="y", value=z, tag=i + 1), component=1)
-T = fields.temperature(domain, degree=int(os.getenv("TEMP_ORDER", "2")))
+temperature_order = int(os.getenv("TEMP_ORDER", "2"))
+T = fields.temperature(domain, degree=temperature_order)
 T.value.interpolate(lambda x: 273.15 + x[0] + x[1])
 model.eigenstrain(eigenstrains.thermal(T))
 result = model.step(target=u).solve_result(output=run.artifact("solid.xdmf"), strict_output=True)
@@ -68,27 +71,25 @@ szz = float(
 ur = float(results.sample_cell_vertices(u.value[0], at=B))
 result.add_quantity("szz_A", szz, unit="MPa")
 result.add_quantity("ur_B", ur, unit="m")
-result.add_verification(
-    verification.report(
-        verification.VerificationClaim.compare(
-            name="LE11",
-            observable="szz_A",
-            actual=szz,
-            expected=-105.0,
-            absolute_tolerance=2.1,
-            reference="elas11: direct element corner stress",
-        )
-    )
+result.check_quantity(
+    "szz_A",
+    name="LE11",
+    expected=-105.0,
+    absolute_tolerance=2.1,
+    reference="elas11: direct element corner stress",
 )
-# Radial virtual translation changes the circumference: its internal work is NOT zero.
+
+# Unit radial motion gives hoop strain 1/r, cancelling r in the volume element.
+# Compare the physical hoop integral with its purely elastic part.
+meridian_area = ufl.dx(domain=domain, metadata={"quadrature_degree": 10})
 hoop = results.integral(
     2 * np.pi * results.component(stress, "θθ", study=model.study),
-    measure=ufl.dx(domain=domain, metadata={"quadrature_degree": 10}),
+    measure=meridian_area,
 )
 elastic = constitutive.stress(u.value, mat, study=model.study)
 internal = results.integral(
     2 * np.pi * results.component(elastic, "θθ", study=model.study),
-    measure=ufl.dx(domain=domain, metadata={"quadrature_degree": 10}),
+    measure=meridian_area,
 )
 result.add_quantity("physical_hoop_integral", float(hoop), unit="N")
 result.add_quantity("elastic_hoop_integral", float(internal), unit="N")

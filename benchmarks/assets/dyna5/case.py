@@ -1,4 +1,4 @@
-"""Weak and strong bending with the declared 3D principal frame. SI."""
+"""Clamped beam in SI: compare a full-span mode with two joined half-beam bases."""
 
 from dataclasses import replace
 
@@ -10,9 +10,9 @@ from agentfem import (
     models,
     operators,
     project,
+    results,
     studies,
     units,
-    verification,
 )
 
 run = project.current_run()
@@ -30,11 +30,7 @@ sections = [
 parts, geometry = [], []
 for name, x0, x1, n, clamps in sections:
     x = np.linspace(x0, x1, n + 1)
-    line = mesh.from_arrays(
-        cells=np.column_stack((np.arange(n), np.arange(1, n + 1))),
-        coordinates=np.column_stack((x, x * 0, x * 0)),
-        cell_type="interval",
-    )
+    line = mesh.polyline(np.column_stack((x, x * 0, x * 0)))
     model = models.create(study=studies.modal_solid(dimension=3), mesh=line, units=units.si())
     u = model.field(fields.vector_unknown(line, name="generalized", dim=6))
     for clamp in clamps:
@@ -57,16 +53,12 @@ for name, x0, x1, n, clamps in sections:
         result = step.solve_result(output=run.artifact("modes.xdmf"), strict_output=True)
         frequency = float(np.asarray(result.quantity("frequencies")).ravel()[0])
         result.add_quantity("f1", frequency, unit="Hz")
-        checks = [
-            verification.VerificationClaim.compare(
-                name="f1",
-                observable="f1",
-                actual=frequency,
-                expected=0.65,
-                absolute_tolerance=0.65 * 0.05,
-                reference="dyna5: full-span frequency only",
-            )
-        ]
+        result.check_quantity(
+            "f1",
+            expected=0.65,
+            absolute_tolerance=0.65 * 0.05,
+            reference="dyna5: full-span frequency only",
+        )
     else:
         # All three translations and rotations at midspan must match when joined.
         local = model.step(target=u, K=K, M=M, modes=1)
@@ -75,7 +67,8 @@ for name, x0, x1, n, clamps in sections:
                 local, interface_point=lambda X: np.isclose(X[0], mid)
             )
         )
-        locations = u.space.tabulate_dof_coordinates()[:, 0]
+        coordinates, _ = results.nodal_values(u)
+        locations = coordinates[:, 0]
         geometry.append(locations[~np.isclose(locations, clamps[0])])
 
 # Official comparison: one isolated mode per half, with prescribed frequency shifts.
@@ -88,6 +81,9 @@ interface_studies = [
     ("fixed", "fixed", 2.6, 2.6, 0.6508666969088982),
     ("fixed", "free", 2.6, 0.41, 0.6507907468707284),
 ]
+# The reduced solution stacks free coordinates from each half, including both traces.
+left_trace = np.array(parts[0].interface_dofs)
+right_trace = len(parts[0].mass) + np.array(parts[1].interface_dofs)
 for keep in (1, 4, 8):
     official = keep == 1
     for left, right, lf, rf, ref in interface_studies:
@@ -113,37 +109,30 @@ for keep in (1, 4, 8):
         result.add_quantity(key, f, unit="Hz")
         result.add_quantity(key + "_relative_to_2026", abs(f - ref) / ref)
         result.add_quantity(key + "_reduced_residual", float(joined.residual_norms[0]))
-        ids0 = np.array(parts[0].interface_dofs)
-        ids1 = len(parts[0].mass) + np.array(parts[1].interface_dofs)
-        if not (np.allclose(joined.modes[ids0], joined.modes[ids1], rtol=0, atol=1.0e-13)):
+        if not np.allclose(
+            joined.modes[left_trace], joined.modes[right_trace], rtol=0, atol=1.0e-13
+        ):
             raise ValueError("Interface displacement is discontinuous.")
         if official:
             blind = dynamics.solve_component_modes(components, modes=1, target_frequency=None)
             lowest = float(blind.frequencies[0])
             result.add_quantity(key + "_lowest_unshifted", lowest, unit="Hz")
             np.testing.assert_allclose(lowest, f, rtol=1.0e-7, atol=0.0)
-            path = run.artifact(key + ".csv")
+            # Include both coincident interface stations and restore the two fixed ends.
             shape = np.c_[np.concatenate(geometry), joined.modes.reshape(-1, 6)]
             shape = np.vstack((shape, np.zeros(7), [L, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]))
-            np.savetxt(
-                path,
+            result.add_table(
+                key + "_mode",
+                run.artifact(key + ".csv"),
                 shape[np.argsort(shape[:, 0])],
-                delimiter=",",
-                header="x,ux,uy,uz,rx,ry,rz",
-                comments="",
+                columns="x,ux,uy,uz,rx,ry,rz",
             )
-            result.add_artifact(key + "_mode", path)
-        checks.append(
-            verification.VerificationClaim.compare(
-                name=key,
-                observable=key,
-                actual=f,
-                expected=0.65,
-                absolute_tolerance=0.65 * 0.05,
-                reference="Cast3M dyna5.dgibi"
-                if official
-                else "Modal retention sensitivity against dyna5",
-            )
+        result.check_quantity(
+            key,
+            expected=0.65,
+            absolute_tolerance=0.65 * 0.05,
+            reference="Cast3M dyna5.dgibi"
+            if official
+            else "Modal retention sensitivity against dyna5",
         )
-result.add_verification(verification.report(*checks))
 run.publish(result)

@@ -13,7 +13,6 @@ from agentfem import (
     results,
     studies,
     units,
-    verification,
 )
 from mpi4py import MPI
 
@@ -31,12 +30,7 @@ tension = float(os.getenv("VIBR13_TENSION_N", "150."))
 if not np.isfinite(tension) or tension < 0.0:
     raise ValueError("Supply finite, nonnegative tension.")
 x = np.linspace(0, L, cells + 1)
-tube = mesh.from_arrays(
-    cells=np.c_[np.arange(cells), np.arange(1, cells + 1)],
-    coordinates=np.c_[x, 0 * x, 0 * x],
-    cell_type="interval",
-    comm=MPI.COMM_SELF,
-)
+tube = mesh.polyline(np.c_[x, 0 * x, 0 * x], comm=MPI.COMM_SELF)
 root = mesh.face(tube, axis="x", value=0.0, name="PA", tag=1)
 tip = mesh.face(tube, axis="x", value=L, name="PB", tag=2)
 
@@ -66,7 +60,6 @@ result.add_quantity("density", rho, unit="kg/m^3")
 result.add_quantity("tension", tension, unit="N")
 # LisFreqT contains eleven entries; NbMod=10, including the axial sixth mode.
 targets = [37.24, 184.35, 489.36, 942.76, 1541.4, 1934.2, 2280.0, 3152.7, 4153.3, 5275.0]
-checks = []
 rows = []
 for tag, theory in [("TIMO", "timoshenko"), ("POUT", "euler_bernoulli")]:
     # 1. Compute the signed static axial force from the converged end displacement.
@@ -113,33 +106,28 @@ for tag, theory in [("TIMO", "timoshenko"), ("POUT", "euler_bernoulli")]:
     result.add_quantity(tag + "_blind", blind.frequencies.tolist(), unit="Hz")
 
     # 3. Retain all modes in ascending order without skipping repeated frequencies.
-    xy = q.space.tabulate_dof_coordinates()
-    modes = spec.modes.reshape(len(xy), 6, 10)
-    path = run.artifact(tag + "_modes.csv")
-    np.savetxt(
-        path,
-        np.c_[xy[:, 0], modes.reshape(len(xy), -1)][xy[:, 0].argsort()],
-        delimiter=",",
-        comments="",
-        header="x,"
-        + ",".join(f"{k}{j}" for k in ("ux", "uy", "uz", "rx", "ry", "rz") for j in range(1, 11)),
+    xyz, modes = spec.nodal_values(q)
+    components = ("ux", "uy", "uz", "rx", "ry", "rz")
+    table = np.column_stack([xyz[:, 0]] + [modes[:, i] for i in range(len(components))])
+    result.add_table(
+        tag + "_modes",
+        run.artifact(tag + "_modes.csv"),
+        table[xyz[:, 0].argsort()],
+        columns=["x"] + [f"{axis}{j}" for axis in components for j in range(1, 11)],
+        required=True,
     )
-    result.add_artifact(tag + "_modes", path, required=True)
-    for j, (value, ref) in enumerate(zip(f, targets), 1):
+    for j, (value, ref) in enumerate(zip(f, targets, strict=True), 1):
         key = f"{tag}_f{j}"
         result.add_quantity(key, float(value), unit="Hz")
         rows.append((tag, j, value, ref, abs(value / ref - 1)))
-        checks.append(
-            verification.VerificationClaim.compare(
-                name=key,
-                observable=key,
-                actual=float(value),
-                expected=ref,
-                relative_tolerance=np.nextafter(0.05, 0.0).item(),
-                reference="vibr13.dgibi: LisFreqT (VITAMINE except axial), first 10, each < 5%.",
-            )
+        result.check_quantity(
+            key,
+            expected=ref,
+            relative_tolerance=np.nextafter(0.05, 0.0).item(),
+            reference="vibr13.dgibi: LisFreqT (VITAMINE except axial), first 10, each < 5%.",
         )
 
+# Include the theory name as a text column beside the numerical results.
 path = run.artifact("frequencies.csv")
 np.savetxt(
     path,
@@ -150,5 +138,4 @@ np.savetxt(
     header="theory,index,f_Hz,ref_Hz,relative_error",
 )
 result.add_artifact("frequencies", path, required=True)
-result.add_verification(verification.report(*checks))
 run.publish(result)

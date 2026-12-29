@@ -12,7 +12,6 @@ from agentfem import (
     models,
     project,
     studies,
-    verification,
 )
 
 run = project.current_run()
@@ -70,25 +69,13 @@ for ring in [2.4, 3.2, 4.0]:
             raise ValueError("Expected positive energy release.")
         row.append(np.sqrt(J * E / (1 - nu**2)))
     values.append([ring, *row])
-path = run.artifact("front.csv")
-np.savetxt(path, values, delimiter=",", header="radius,K_corner,K_mid", comments="")
-result.add_artifact("front", path)
+result.add_table("front", run.artifact("front.csv"), values, columns="radius,K_corner,K_mid")
 # Strict limits use computed K, not the reference, as denominator.
 for i, (name, tol) in enumerate([("corner", 0.009), ("mid", 0.008)], 1):
     K = float(np.mean(np.array(values)[:, i]))
     result.add_quantity("K1_" + name, K, unit="daN/mm^1.5")
-    result.add_verification(
-        verification.report(
-            verification.VerificationClaim.compare(
-                name=name,
-                observable="K1_" + name,
-                actual=K,
-                expected=reference_K,
-                absolute_tolerance=float(np.nextafter(tol * K, 0.0)),
-                reference="rupt6 G_THETA, denominator computed K; independent 3D front projection",
-            )
-        )
-    )
+    result.check_quantity("K1_" + name, name=name, expected=reference_K,
+                          absolute_tolerance=float(np.nextafter(tol * K, 0.0)), reference="rupt6 G_THETA, denominator computed K; independent 3D front projection")
 # SIF: first three crack-lip nodes (including midsides), fit the squared
 # opening against distance, then average the three apparent-tip estimates.
 # The original signed SIF threshold remains in the independent audit.
@@ -107,19 +94,7 @@ for label, angle, tol in [("corner", 0.0, 0.055), ("mid", np.pi / 4 / sectors, 0
     stations.extend(zip(np.full(3, angle), distance, gap))
     value = fracture.opening_mode_intensity(distance, gap, effective_modulus=E / (1 - nu**2))
     result.add_quantity("SIF_" + label, value, unit="daN/mm^1.5")
-    result.add_verification(
-        verification.report(
-            verification.VerificationClaim.compare(
-                name="opening_" + label,
-                observable="SIF_" + label,
-                actual=value,
-                expected=reference_K,
-                absolute_tolerance=float(np.nextafter(tol * value, 0.0)),
-                reference="rupt6 SIF; absolute rather than signed error",
-            )
-        )
-    )
-path = run.artifact("lip.csv")
-np.savetxt(path, stations, delimiter=",", header="theta,r,opening", comments="")
-result.add_artifact("lip", path)
+    result.check_quantity("SIF_" + label, name="opening_" + label, expected=reference_K,
+                          absolute_tolerance=float(np.nextafter(tol * value, 0.0)), reference="rupt6 SIF; absolute rather than signed error")
+result.add_table("lip", run.artifact("lip.csv"), stations, columns="theta,r,opening")
 run.publish(result)

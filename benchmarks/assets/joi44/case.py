@@ -13,7 +13,6 @@ from agentfem import (
     results,
     studies,
     units,
-    verification,
 )
 from agentfem.results.output import attach_result_field_output
 
@@ -31,11 +30,10 @@ law = interfaces.elastic_cohesive(
 temperatures = constitutive.QuadratureField.create(face, name="DT", degree=2)
 temperatures.assign(np.full(temperatures.point_count, 1000.0))
 cells = results.cell_field_from_values(face, np.array([1000.0]), name="DT_cell")
-checks, quantities = [], []
+quantities, units_by_name = {}, {}
 for tag, dt in [("model", temperatures.function), ("mesh", cells)]:
     model = models.create(study=studies.static_solid(dimension=3), mesh=face, units=units.si())
     pair = model.field(fields.vector_unknown(face, dim=6, name="Pair"))
-    model.fix(pair, location=lambda x: np.ones(x.shape[1], dtype=bool), components=(0, 1, 2))
     joint = operators.elastic_joint(
         pair,
         law,
@@ -44,22 +42,14 @@ for tag, dt in [("model", temperatures.function), ("mesh", cells)]:
         normal_expansion=2.5,
         measure=ufl.dx(domain=face, metadata={"quadrature_degree": 2}),
     )
+    fixed, loaded = joint.components("negative"), joint.components("positive")
+    model.fix(pair, location=mesh.everywhere(), components=fixed)
     # Cast3M THET compares the *load* before equilibrium, not the relaxed stress.
     traction = temperatures.evaluate_owned(joint.thermal_traction(dt)).reshape(-1, 3)
     peak = float(np.abs(traction).max())
     np.testing.assert_allclose(traction[:, :2], 0.0, atol=1.0e-12)
     label = "THET_" + tag
-    quantities.append((label, peak, "Pa"))
-    checks.append(
-        verification.VerificationClaim.compare(
-            name=label,
-            observable=label,
-            actual=peak,
-            expected=1.05e24,
-            absolute_tolerance=1.05e20,
-            reference="joi44.dgibi: MAXI SI ABS",
-        )
-    )
+    quantities[label], units_by_name[label] = peak, "Pa"
     # Additional independent equilibrium check beyond the original THET test.
     load = joint.thermal_load(dt)
     sides_load = results.nodal_loads(load).sum(axis=0)
@@ -68,18 +58,22 @@ for tag, dt in [("model", temperatures.function), ("mesh", cells)]:
     )
     step = model.step(target=pair, K=joint.stiffness, F=load)
     result = step.solve_result()
-    sides = pair.value.x.array.reshape(-1, 6)
-    np.testing.assert_allclose(sides[:, :3], 0.0, atol=1.0e-9)
-    np.testing.assert_allclose(sides[:, 5], 2500.0, rtol=1.0e-10)
-    quantities.append(("opening_" + tag, float(sides[:, 5].mean()), "m"))
-    quantities.append(("equivalent_force_" + tag, float(sides_load[5]), "N"))
-    quantities.append(("opposite_force_" + tag, float(sides_load[2]), "N"))
-    quantities.append(
-        ("residual_ratio_" + tag, float(np.max(abs(sides[:, 5] / 2500.0 - 1.0))), "1")
-    )
-for name, value, unit in quantities:
-    result.add_quantity(name, value, unit=unit)
-result.add_verification(verification.report(*checks))
+    _, sides = results.nodal_values(pair)
+    normal_opening = sides[:, loaded[2]]
+    np.testing.assert_allclose(sides[:, fixed], 0.0, atol=1.0e-9)
+    np.testing.assert_allclose(normal_opening, 2500.0, rtol=1.0e-10)
+    for key, value, unit in (
+        ("opening", normal_opening.mean(), "m"),
+        ("equivalent_force", sides_load[loaded[2]], "N"),
+        ("opposite_force", sides_load[fixed[2]], "N"),
+        ("residual_ratio", np.max(abs(normal_opening / 2500.0 - 1.0)), "1"),
+    ):
+        quantities[f"{key}_{tag}"], units_by_name[f"{key}_{tag}"] = value, unit
+
+result.add_quantities(quantities, units=units_by_name)
+for tag in ("model", "mesh"):
+    result.check_quantity("THET_" + tag, expected=1.05e24, absolute_tolerance=1.05e20,
+                          reference="joi44.dgibi: MAXI SI ABS")
 for name, expr in [
     ("Uminus", joint.trace("negative")),
     ("Uplus", joint.trace("positive")),

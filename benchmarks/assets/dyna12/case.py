@@ -14,17 +14,12 @@ from agentfem import (
     project,
     results,
     studies,
-    verification,
 )
 
 run = project.current_run()
 length, thrust = 140.0, 100.0
 base, mid, tip = 0.0, length / 2, length
-domain = mesh.from_arrays(
-    cells=np.array([[0, 1], [1, 2]]),
-    coordinates=np.array([[0.0, base, 0.0], [0.0, mid, 0.0], [0.0, tip, 0.0]]),
-    cell_type="interval",
-)
+domain = mesh.polyline([(0.0, y, 0.0) for y in (base, mid, tip)])
 rod = models.create(study=studies.dynamic_solid(dimension=3, method="newmark"), mesh=domain)
 u = rod.field(fields.vector_unknown(domain, dim=3, name="U"))
 # Linear truss: E, A and rho enter; Poisson's ratio has no axial work.
@@ -67,34 +62,39 @@ history = tuple(
     for i, y in enumerate([base, mid, tip])
 )
 result = step.solve_result(output=run.artifact("rod.xdmf"), history=history)
-path = run.artifact("motion.csv")
-t = result.histories["y0"].abscissa[1:]  # exclude initial state as in original CSV
-a = np.column_stack(
-    [np.asarray(result.histories[f"y{i}"].values).ravel()[-len(t) :] for i in range(3)]
-)
+# The three probes must cover the same accepted times. Omit only the initial row.
+probes = [result.histories[key] for key in ("y0", "y1", "y2")]
+base_probe = probes[0]
+for probe in probes[1:]:
+    if (probe.abscissa_name, probe.abscissa_unit) != (
+        base_probe.abscissa_name,
+        base_probe.abscissa_unit,
+    ):
+        raise ValueError("The rod probes use different clocks.")
+    np.testing.assert_array_equal(probe.abscissa, base_probe.abscissa)
+t = base_probe.abscissa[1:]
+motion = np.column_stack([probe.values[1:] for probe in probes])
 # Two equal, uniform bars: each assigns half its mass to each endpoint.
-centroid = a @ np.array([0.25, 0.50, 0.25])
+centroid = motion @ np.array([0.25, 0.50, 0.25])
 result.metadata["trapezoid"] = {
     "impulse_force_times_time": impulse,
     "centroid_time": pulse_centroid,
 }
-np.savetxt(
-    path, np.c_[t, a, centroid], delimiter=",", header="t,base,mid,tip,centroid", comments=""
+result.add_table(
+    "motion",
+    run.artifact("motion.csv"),
+    np.c_[t, motion, centroid],
+    columns="t,base,mid,tip,centroid",
 )
-result.add_artifact("motion", path)
-checks = []
 for i, (station, ref) in enumerate(stations, 1):
-    value = float(dynamics.at_station(t, a[:, 0], station))
-    result.add_quantity(f"uy_{i}", value, unit="original")
-    checks.append(
-        verification.VerificationClaim.compare(
-            name=f"time_{i}",
-            observable=f"uy_{i}",
-            actual=value,
-            expected=ref,
-            absolute_tolerance=0.05 * ref,
-            reference="dyna12.dgibi",
-        )
+    base_uy = dynamics.at_station(t, motion[:, 0], station)
+    result.add_quantity(f"uy_{i}", float(base_uy), unit="original")
+    result.check_quantity(
+        f"uy_{i}",
+        name=f"time_{i}",
+        expected=ref,
+        absolute_tolerance=0.05 * ref,
+        reference="dyna12.dgibi",
     )
     # Independent rigid-body translation after the pulse; the elastic motion cancels.
     translation = impulse * (station - pulse_centroid) / (rho * A * length)
@@ -102,5 +102,4 @@ for i, (station, ref) in enumerate(stations, 1):
         np.isclose(dynamics.at_station(t, centroid, station), translation, atol=1.0e-9, rtol=0)
     ):
         raise ValueError("Rigid translation differs from the prescribed station.")
-result.add_verification(verification.report(*checks))
 run.publish(result)

@@ -2,7 +2,6 @@
 
 import os
 
-import numpy as np
 import ufl
 from agentfem import (
     constitutive,
@@ -14,7 +13,6 @@ from agentfem import (
     results,
     studies,
     units,
-    verification,
 )
 
 run = project.current_run()
@@ -29,14 +27,17 @@ model = models.create(
 )
 u = model.field(fields.displacement(domain, degree=degree))
 mat = model.material(constitutive.isotropic_elastic(young=E, poisson=nu, density=1.0))
-bottom, right, top, left = [
-    mesh.face(domain, axis=a, value=v, tag=i + 1)
-    for i, (a, v) in enumerate([("y", 0.0), ("x", L), ("y", L), ("x", 0.0)])
-]
+
+bottom = mesh.face(domain, axis="y", value=0.0, tag=1)
+right = mesh.face(domain, axis="x", value=L, tag=2)
+top = mesh.face(domain, axis="y", value=L, tag=3)
+left = mesh.face(domain, axis="x", value=0.0, tag=4)
+# Prevent vertical motion on both edges, but fix the horizontal datum only at the origin.
 model.fix(u, on=bottom, component=1)
 model.fix(u, on=left, component=1)
-model.fix(u, location=lambda x: np.isclose(x[0], 0.0) & np.isclose(x[1], 0.0), component=0)
-# The original four pressure terms plus linear normal and tangential loads.
+model.fix(u, location=mesh.plane("x", 0.0) & mesh.plane("y", 0.0), component=0)
+
+# Global tractions combine the constant pressure with linear normal and shear terms.
 x, y = ufl.SpatialCoordinate(domain)
 k = 2 * b * p
 model.traction(ufl.as_vector((0.0, p - k * x)), on=bottom)
@@ -47,27 +48,22 @@ K = operators.elastic_stiffness(u, mat, study=model.study, mean_dilatation="in_p
 result = model.step(target=u, K=K).solve_result(
     output=run.artifact("results.xdmf"), strict_output=True
 )
-uy = float(results.sample_points(u.value, np.array([[L, L]]))[0, 1])
+
+uy = float(results.probe(u, at=(L, L))[1])
 # Full 3D mean stress incl. sigma_zz; the Q4 centre gives the exact cell mean of div(u).
 mean = E / (3 * (1 - 2 * nu)) * ufl.div(u.value)
 lo, hi = results.quadrature_extrema(mean, domain, degree=1)
 ref = L * L * p * b / (E / (2 * (1 + nu)))
-checks = []
 for name, value, target, unit in [("uy_corner", uy, ref, "m"), ("mean_stress_max", hi, -p, "Pa")]:
     result.add_quantity(name, value, unit=unit)
-    checks.append(
-        verification.VerificationClaim.compare(
-            name=name,
-            observable=name,
-            actual=value,
-            expected=target,
-            absolute_tolerance=0.01 * abs(target),
-            reference="testICQ4.dgibi / in-plane B-bar",
-        )
+    result.check_quantity(
+        name,
+        expected=target,
+        absolute_tolerance=0.01 * abs(target),
+        reference="testICQ4.dgibi / in-plane B-bar",
     )
 result.add_quantity("poisson_used", nu, unit="1")
 result.add_quantity("mean_min", lo, unit="Pa")
 result.add_quantity("degree_used", degree, unit="1")
 result.add_quantity("cells_side", n, unit="1")
-result.add_verification(verification.report(*checks))
 run.publish(result)

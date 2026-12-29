@@ -11,7 +11,6 @@ from agentfem import (
     steps,
     studies,
     units,
-    verification,
 )
 from agentfem.constitutive import PressureScaledVoceJ2
 from scipy.optimize import brentq
@@ -52,12 +51,8 @@ u = model.field(fields.displacement(domain))
 model.material(law)
 model.fix(u, on=mesh.face(domain, axis="x", value=0.0, tag=1), component=0)
 model.fix(u, on=mesh.face(domain, axis="x", value=L, tag=2), component=0, value=travel)
-model.fix(u, location=lambda x: np.all(np.isclose(x, 0.0), axis=0), components=(1, 2))
-model.fix(
-    u,
-    location=lambda x: np.isclose(x[0], 0.0) & np.isclose(x[1], 0.0) & np.isclose(x[2], w),
-    component=1,
-)
+model.pin(u, at=(0.0, 0.0, 0.0), components=("y", "z"), name="P1")
+model.pin(u, at=(0.0, 0.0, w), components="y", name="P5")
 step = model.step(
     target=u,
     duration=end,
@@ -101,35 +96,24 @@ source = "preston1.dgibi:193-439, complet=faux, zero-rate limit; all four statio
 limit = 0.05
 
 
-# Percent differences at every time. Relative plastic error uses FE strain.
-def maximum_errors(s, p, ref_s, ref_p):
-    return 100 * np.max(abs(s - ref_s) / abs(ref_s)), 100 * np.max(abs(p - ref_p) / p)
-
-
-ds, dp = maximum_errors(s, p, ref_s, ref_p)
-claims = []
+# Stress uses its reference as denominator; plastic strain uses the FE value.
+ds = 100 * np.max(abs(s - ref_s) / abs(ref_s))
+dp = 100 * np.max(abs(p - ref_p) / p)
 for key, val in (("stress_gap_max", ds), ("strain_gap_max", dp)):
     result.add_quantity(key, float(val), unit="%")
-    claims.append(
-        verification.VerificationClaim.compare(
-            name=key,
-            observable=key,
-            actual=float(val),
-            expected=0.0,
-            absolute_tolerance=limit,
-            reference=source,
-        )
+    result.check_quantity(
+        key,
+        expected=0.0,
+        absolute_tolerance=limit,
+        reference=source,
     )
-result.add_verification(verification.report(*claims))
 result.add_quantity("sigma_end", float(s[-1]), unit="Pa")
 result.add_quantity("epsp_end", float(p[-1]), unit="1")
-path = run.artifact("history.csv")
-np.savetxt(
-    path,
+result.add_table(
+    "accepted_history",
+    run.artifact("history.csv"),
     np.column_stack((times, eps, s, p, ref_s, ref_p)),
-    delimiter=",",
-    header="s,strain,stress_Pa,plastic,reference_Pa,reference_plastic",
-    comments="",
+    columns="s,strain,stress_Pa,plastic,reference_Pa,reference_plastic",
+    required=True,
 )
-result.add_artifact("accepted_history", path, required=True)
 run.publish(result)

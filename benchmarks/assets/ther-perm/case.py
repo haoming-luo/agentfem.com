@@ -1,4 +1,4 @@
-"""Variable conductivity in a heated wall; solve equilibrium with the consistent nonlinear heat tangent."""
+"""A wall generates heat uniformly and loses it only at x=L; conductivity rises with T."""
 
 import numpy as np
 from agentfem import (
@@ -11,21 +11,25 @@ from agentfem import (
     solvers,
     studies,
     units,
-    verification,
 )
 
 run = project.current_run()
-L, k0, beta, T0, q = 0.005, 2.0, 0.025, 100.0, 1.0e7
+L, k0, beta = 0.005, 2.0, 0.025  # m, W/(m K), 1/K
+T0, q = 100.0, 1.0e7  # fixed face (degC), volumetric source (W/m³)
+
 n = 26
-domain = mesh.rectangle((0.0, 0.0), (L, L / 10), (n, 1), cell_type="quadrilateral")
 # Cast3M gives end densities, not exact nodes. Geometric spacing approximates that grading.
 xx = np.r_[0.0, np.cumsum(np.geomspace(0.01, 0.1, n))]
 xx *= L / xx[-1]
-domain.geometry.x[:, 0] = xx[np.rint(domain.geometry.x[:, 0] * n / L).astype(int)]
+# Number the short edge first, matching the original rectangular grid.
+domain = mesh.mapped_grid(
+    axes=([0.0, L / 10], xx), mapping=lambda yx: yx[::-1], cell_type="quadrilateral"
+)
 model = models.create(
     study=studies.steady_heat_transfer(dimension=2, nonlinear=True), mesh=domain, units=units.si()
 )
-# Temperature stays within the measured interval. Extrapolate only for trial iterates.
+
+# Linear k(T) on the measured interval, clamped for out-of-range Newton trials.
 k = materials.temperature_property(
     [T0 + 273.15, T0 + 373.15],
     [k0, k0 * (1 + beta * 100.0)],
@@ -43,26 +47,23 @@ step = model.step(
     ),
 )
 result = step.solve_result(output=run.artifact("temperature.xdmf"), strict_output=True)
-temp = results.sample_points(T.value, np.column_stack((xx, xx * 0))).ravel() - 273.15
+
+# Compare the lower edge at the actual graded nodes, including insulated x=0.
+# The error scale is the rise q L²/(2 k0) of a constant-conductivity wall.
+temp = results.sample_points(T, np.c_[xx, np.zeros_like(xx)]) - 273.15
 exact = T0 + (np.sqrt(1 + beta * q / k0 * (L**2 - xx**2)) - 1) / beta
 gap = float(np.max(abs(temp - exact)) * 2 * k0 / (q * L**2))
 result.add_quantity("T_hot", float(temp[0]), unit="degC")
 result.add_quantity("gap_max", gap, unit="1")
 result.add_quantity("iterations", step.last_solve_info.iterations, unit="1")
-result.add_verification(
-    verification.report(
-        verification.VerificationClaim.compare(
-            name="gap",
-            observable="gap_max",
-            actual=gap,
-            expected=0.0,
-            absolute_tolerance=1.0e-5,
-            reference="ther-perm.dgibi: max dimensionless nodal gap",
-        )
-    )
+result.check_quantity(
+    "gap_max",
+    name="gap",
+    expected=0.0,
+    absolute_tolerance=1.0e-5,
+    reference="ther-perm.dgibi: max dimensionless nodal gap",
 )
-for name, data, header in [("profile", np.c_[xx, temp, exact], "x_m,T_degC,exact_degC")]:
-    path = run.artifact(name + ".csv")
-    np.savetxt(path, data, delimiter=",", header=header, comments="")
-    result.add_artifact(name, path)
+result.add_table(
+    "profile", run.artifact("profile.csv"), np.c_[xx, temp, exact], columns="x_m,T_degC,exact_degC"
+)
 run.publish(result)

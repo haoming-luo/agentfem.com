@@ -13,7 +13,6 @@ from agentfem import (
     results,
     solvers,
     studies,
-    verification,
 )
 
 run = project.current_run()
@@ -31,15 +30,15 @@ ratio = np.exp(2.0 * np.arcsinh((2.5 - 0.25) / (2.0 * (outer - inner))))
 radii = inner + (outer - inner) * np.expm1(np.arange(cells + 1) * np.log(ratio)) / np.expm1(
     cells * np.log(ratio)
 )
-# Start in logical index space to retain the archived rectangle connectivity.
+# The original connectivity and numbering are retained by mapping the radial index in place.
 body = mesh.rectangle((0.0, 0.0), (float(cells), height), (cells, 1))
-body.geometry.x[:, 0] = radii[np.rint(body.geometry.x[:, 0]).astype(int)]
+radial_index = body.geometry.x[:, 0]
+radial_index[:] = radii[np.rint(radial_index).astype(int)]
 bore = mesh.face(body, axis="x", value=inner, name="bore")
-ends = mesh.boundary(
-    body, lambda x: np.isclose(x[1], 0.0) | np.isclose(x[1], height), name="ends", tag=2
-)
+ends = mesh.boundary(body, mesh.plane("y", 0.0) | mesh.plane("y", height), name="ends", tag=2)
 state = fields.mixed_unknown(body, degrees={"U": 2, "dP": 1}, vectors=("U",))
-fixed_z = constraints.dirichlet(state.space.sub(0), component=1, on=ends)
+displacement = state.space.sub(0)  # U, the vector block; pore pressure is unconstrained.
+fixed_z = constraints.dirichlet(displacement, component=1, on=ends)
 
 # A pressure drop is a negative increment of inward pressure.
 release = loads.pressure(0.0, on=bore)
@@ -82,35 +81,25 @@ for delta_p in pressure_increments:
 pascals_per_MPa = 1.0e6
 stress = results.extrapolate_element_nodes(medium.total_stress(), degree=2)
 for i, name in enumerate(("Srr", "Stt")):
-    field = stress.nodal_average(component=(i, i), name=name)
-    field.x.array[:] *= pascals_per_MPa  # recovered copy only
-    result.add_field(name, field, unit="Pa", description="Recovered total nodal stress")
+    recovered = stress.nodal_average(component=(i, i), name=name)
+    field = fields.compute(pascals_per_MPa * fields.wrap(recovered), name=name)
+    result.add_field(name, field.value, unit="Pa", description="Recovered total nodal stress")
 result.add_field("U", result.field("U"), unit="m")
 result.add_field("dP", result.field("dP"), unit="MPa")
-pressure = result.field("dP").copy()
-pressure.name = "P"
-pressure.x.array[:] = pascals_per_MPa * (p0 + pressure.x.array)
-result.add_field("P", pressure, unit="Pa")
-wall = [[inner, 0.0]]
-conv = float(results.sample_points(result.field("U"), wall, component=0)[0])
-stt = float(results.sample_points(result.field("Stt"), wall)[0])
-result.add_quantity("conv", conv, unit="m")
-result.add_quantity("stt", stt, unit="Pa")
-result.add_verification(
-    verification.report(
-        *[
-            verification.VerificationClaim.compare(
-                name=name,
-                observable=name,
-                actual=value,
-                expected=ref,
-                absolute_tolerance=0.02 * abs(ref),
-                reference="pore1.dgibi:138-148,165-170 (comment 2%; executable 5)",
-            )
-            for name, value, ref in (("conv", conv, -0.266), ("stt", stt, -3.47e6))
-        ]
+increment = fields.wrap(result.field("dP"))
+pressure = fields.compute(pascals_per_MPa * (p0 + increment), name="P")
+result.add_field("P", pressure.value, unit="Pa")
+
+wall = (inner, 0.0)
+result.add_quantity("conv", float(results.probe(result.field("U"), at=wall)[0]), unit="m")
+result.add_quantity("stt", float(results.probe(result.field("Stt"), at=wall)), unit="Pa")
+for name, ref in (("conv", -0.266), ("stt", -3.47e6)):
+    result.check_quantity(
+        name,
+        expected=ref,
+        absolute_tolerance=0.02 * abs(ref),
+        reference="pore1.dgibi:138-148,165-170 (comment 2%; executable 5)",
     )
-)
 # The output index counts accepted load increments, not seconds.
 files = results.write_result_fields(
     result, run.artifact("cavity.xdmf"), time=float(len(pressure_increments))

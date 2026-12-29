@@ -14,7 +14,6 @@ from agentfem import (
     steps,
     studies,
     units,
-    verification,
 )
 
 run = project.current_run()
@@ -35,13 +34,17 @@ def meridian(x):
         return np.array([rho * np.cos(angle), rho * np.sin(angle)])
     base = a + (b - a) * xi
     return np.array(
-        [base * np.cos(angle) + (rho - base) * (1 - eta), base * np.sin(angle) + (rho - base) * eta]
+        [
+            base * np.cos(angle) + (rho - base) * (1 - eta),
+            base * np.sin(angle) + (rho - base) * eta,
+        ]
     )
 
 
-# Retain the original grid connectivity and ordering.
+# Map the existing rectangle in place to preserve the original cell and node ordering.
 domain = mesh.rectangle((0.0, 0.0), (1.0, 1.0), (14 * r, 16 * r), cell_type="quadrilateral")
-domain.geometry.x[:, :2] = meridian(domain.geometry.x[:, :2].T).T
+logical = domain.geometry.x[:, :2]
+logical[:] = meridian(logical.T).T
 model = models.create(
     study=studies.static_solid(dimension=2, assumption="axisymmetric", nonlinear=True),
     mesh=domain,
@@ -77,25 +80,19 @@ step = model.step(
 values = []
 for fraction in fractions:
     step.solve(until=fraction)
-    values.append(float(results.sample_points(u.value, np.array([[a, 0.0]]))[0, 0]) * 1.0e6)
+    values.append(float(results.probe(u, at=(a, 0.0))[0]) * 1.0e6)
 result = step.solve_result(output=run.artifact("final.xdmf"), strict_output=True)
-result.metadata["sphere_loading"] = dict(
-    mapping=mapping,
-    role="benchmark" if mapping == "coons" else "sensitivity",
-    pressure_MPa=pressure_mpa.tolist(),
-)
-checks = []
-for key, val, ref in zip(("ur_A_1", "ur_A_2"), values, (0.4, 2.83)):
+result.metadata["sphere_loading"] = {
+    "mapping": mapping,
+    "role": "benchmark" if mapping == "coons" else "sensitivity",
+    "pressure_MPa": pressure_mpa.tolist(),
+}
+for key, val, ref in zip(("ur_A_1", "ur_A_2"), values, (0.4, 2.83), strict=True):
     result.add_quantity(key, val, unit="um")
-    checks.append(
-        verification.VerificationClaim.compare(
-            name=key,
-            observable=key,
-            actual=val,
-            expected=ref,
-            absolute_tolerance=0.035 * ref,
-            reference="plas2.dgibi: inner equatorial displacement",
-        )
+    result.check_quantity(
+        key,
+        expected=ref,
+        absolute_tolerance=0.035 * ref,
+        reference="plas2.dgibi: inner equatorial displacement",
     )
-result.add_verification(verification.report(*checks))
 run.publish(result)

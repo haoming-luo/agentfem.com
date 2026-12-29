@@ -12,7 +12,6 @@ from agentfem import (
     results,
     studies,
     units,
-    verification,
 )
 
 run = project.current_run()
@@ -31,8 +30,7 @@ straight_out = np.column_stack((R + v, np.full_like(v, L + R)))
 xy = np.vstack((straight_in[:-1], bend[:-1], straight_out))
 
 # Each station carries two translations and one counterclockwise section rotation.
-i = np.arange(len(xy) - 1)
-domain = mesh.from_arrays(cells=np.column_stack((i, i + 1)), coordinates=xy, cell_type="interval")
+domain = mesh.polyline(xy)
 model = models.create(
     study=studies.static_solid(dimension=2, assumption="plane_stress"),
     mesh=domain,
@@ -65,14 +63,12 @@ answer = step.solve_result(
     moment_reference=xy[0], output=run.artifact("section.xdmf"), strict_output=True
 )
 stations = results.sample_points(q, xy)
-np.savetxt(
+answer.add_table(
+    "section_table",
     run.artifact("section.csv"),
     np.column_stack((xy, stations)),
-    delimiter=",",
-    header="x_m,y_m,ux_m,uy_m,rz_rad",
-    comments="",
+    columns="x_m,y_m,ux_m,uy_m,rz_rad",
 )
-answer.add_artifact("section_table", run.artifact("section.csv"))
 
 # Keep the audit keys used in the original benchmark; all resultants are native.
 for label, source in (("support", "reaction"), ("external", "external")):
@@ -87,30 +83,29 @@ if not (answer.quantity("relative_force_balance_error") < 1.0e-7):
 if not (answer.quantity("relative_moment_balance_error") < 1.0e-7):
     raise ValueError("Unbalanced moment.")
 
-# B, B' and A' are the outlet, elbow exit and elbow entry.
-B, Bp, Ap = stations[-1], stations[-len(v)], stations[len(v) - 1]
-chord_factor = 1 / np.cos((a[1] - a[0]) / 2) if correct else 1.0
-checks = []
-for key, value, mm in zip(
-    ("ux_B", "uy_B", "ux_Bp", "uy_Bp", "uy_Ap"),
-    (B[0], B[1], Bp[0], Bp[1], Ap[1]),
-    (0.822, 0.822, 0.137, 0.822, 0.685),
-):
+# Each shared junction appears only once in xy. The reference displacements
+# at the elbow entry A', exit B' and free end B are given in millimetres.
+entry = stations[len(straight_in) - 1]
+exit_bend = stations[-len(straight_out)]
+outlet = stations[-1]
+for key, value, mm in [
+    ("ux_B", outlet[0], 0.822),
+    ("uy_B", outlet[1], 0.822),
+    ("ux_Bp", exit_bend[0], 0.137),
+    ("uy_Bp", exit_bend[1], 0.822),
+    ("uy_Ap", entry[1], 0.685),
+]:
     ref = mm * 1.0e-3
     answer.add_quantity(key, float(value), unit="m")
-    checks.append(
-        verification.VerificationClaim.compare(
-            name=key,
-            observable=key,
-            actual=float(value),
-            expected=ref,
-            absolute_tolerance=0.05 * ref,
-            reference="elas20.dgibi: 5%",
-        )
+    answer.check_quantity(
+        key,
+        expected=ref,
+        absolute_tolerance=0.05 * ref,
+        reference="elas20.dgibi: 5%",
     )
-answer.add_verification(verification.report(*checks))
 answer.add_quantity(
     "straight_extension_theory", float(p * np.pi * ri**2 * L / (E * pipe.area)), unit="m"
 )
+chord_factor = 1 / np.cos((a[1] - a[0]) / 2) if correct else 1.0
 answer.add_quantity("chord_factor", float(chord_factor), unit="1")
 run.publish(answer)

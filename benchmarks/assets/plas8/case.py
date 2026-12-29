@@ -11,7 +11,6 @@ from agentfem import (
     steps,
     studies,
     units,
-    verification,
 )
 
 run = project.current_run()
@@ -54,16 +53,11 @@ result = step.solve_result(output=run.artifact("series.xdmf"), strict_output=Tru
 force = step.reaction(drive)
 limit = sigma_y * thickness**2 * width / (4 * length)
 result.add_quantity("F_end", force, unit="N")
-result.add_verification(
-    verification.report(
-        verification.VerificationClaim.compare(
-            name="limit_force",
-            observable="F_end",
-            actual=force,
-            expected=limit,
-            absolute_tolerance=0.085 * limit,
-            reference="plas8.dgibi:178-202, full calculation",
-        )
-    )
+result.check_quantity(
+    "F_end",
+    name="limit_force",
+    expected=limit,
+    absolute_tolerance=0.085 * limit,
+    reference="plas8.dgibi:178-202, full calculation",
 )
 run.publish(result)

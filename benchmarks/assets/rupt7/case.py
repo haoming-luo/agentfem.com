@@ -12,7 +12,6 @@ from agentfem import (
     models,
     project,
     studies,
-    verification,
 )
 
 run = project.current_run()
@@ -27,10 +26,7 @@ if m < 1:
     raise ValueError("REFINE must be a positive integer.")
 n = 16 * m
 d = a / np.sqrt(2.0)
-half = np.r_[
-    d * (1.0 - np.linspace(1.0, 0.0, n + 1) ** 2),
-    d + (height - d) * np.linspace(0.0, 1.0, n + 1)[1:] ** 2,
-]
+half = mesh.graded_axis([0, d, height], [n, n], bias=["end", "start"])
 yy = np.r_[-half[:0:-1], half]
 slit = fracture.segment("slit", start=(mouth - d, -d), end=(mouth + d, d))
 cracks = fracture.crack_set(slit)
@@ -92,27 +88,15 @@ rows = []
 for station, ki, kii in zip(paths, report.k_i_by_radius, report.k_ii_by_radius):
     R, J = station.radius, station.total
     rows.append([R, ki, kii, J, (ki**2 + kii**2) * (1 - nu**2) / E])
-path = run.artifact("rings.csv")
-np.savetxt(path, rows, delimiter=",", header="R,KI,KII,J_direct,J_K", comments="")
-result.add_artifact("rings", path)
+result.add_table("rings", run.artifact("rings.csv"), rows, columns="R,KI,KII,J_direct,J_K")
 result.add_quantity("path_variation", float(report.path_variation), unit="1")
 result.metadata["interaction_status"] = report.status
 # Compare mixed-mode interaction integrals at the right tip. No separate
 # displacement-interpolation SIF calculation. The factor is for this geometry.
 K0 = traction_Pa * np.sqrt(np.pi * a) * 0.5 * 1.216
 refs, tols = (K0, -K0), (0.01, 0.06)
-checks = []
-for key, val, ref, tol in zip(["K1", "K2"], [report.k_i, report.k_ii], refs, tols):
-    result.add_quantity(key, float(val), unit=unit)
-    checks.append(
-        verification.VerificationClaim.compare(
-            name=key,
-            observable=key,
-            actual=float(val),
-            expected=ref,
-            absolute_tolerance=tol * abs(ref),
-            reference="rupt7: mixed-mode targets",
-        )
-    )
-result.add_verification(verification.report(*checks))
+for key, val, ref, tol in zip(["K1", "K2"], [report.k_i, report.k_ii], refs, tols, strict=True):
+    result.add_quantity(key, val, unit=unit)
+    result.check_quantity(key, expected=ref, absolute_tolerance=tol * abs(ref),
+                          reference="rupt7: mixed-mode targets")
 run.publish(result)

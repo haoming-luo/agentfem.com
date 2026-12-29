@@ -1,4 +1,4 @@
-"""Quarter circumference and half length. Linear shell, original consistent units."""
+"""Pinch a free-end cylinder at midspan using a quarter circumference and half length."""
 
 import os
 
@@ -11,15 +11,15 @@ from agentfem import (
     project,
     results,
     studies,
-    verification,
 )
 
 run = project.current_run()
+# Original consistent units; P is the load applied to the reduced model.
 R, L, h, E, nu, P = 4.953, 5.175, 0.094, 10.5e6, 0.3125, 100.0
 nt, nz, ref, tol = 10, 7, -0.452, 4.0e-4
 m = int(os.getenv("REFINE", "1"))
-# Axis 0 is circumferential; each axial strip starts with the same diagonal.
-# alternate_i switches between 00–11 and 10–01 on adjacent angular intervals.
+
+# Alternate triangle diagonals around the circumference, not along the axis.
 diagonal = os.getenv("DIAGONAL", "alternate_i")
 panel = mesh.mapped_grid(
     axes=(np.linspace(0, np.pi / 2, nt * m + 1), np.linspace(0, L, nz * m + 1)),
@@ -37,11 +37,14 @@ edges = mesh.partition_boundaries(
 model = models.create(study=studies.static_solid(dimension=3, assumption="shell"), mesh=panel)
 s = model.field(fields.shell(panel, interpolation="DKT"))
 K = operators.linear_shell_operator(s.trial, s.test, young=E, poisson=nu, thickness=h)
+
+# Each symmetry plane blocks normal motion and both tangential rotations.
 for edge, normal, tangent in [("side", 2, (0, 1)), ("crown", 0, (1, 2)), ("mid", 1, (0, 2))]:
     model.fix(s.displacement, on=edges[edge], component=normal)
     model.fix(s.rotation, on=edges[edge], components=tangent)
 # Unlike elas2, the y=0 end carries neither prescribed motion nor traction.
-model.nodal_force((0.0, 0.0, -P), at=(0.0, L, R))
+load_point = (0.0, L, R)
+model.nodal_force((0.0, 0.0, -P), at=load_point)
 result = model.step(target=s, K=K).solve_result(
     output=run.artifact("shell.xdmf"), strict_output=True
 )
@@ -51,22 +54,19 @@ result.metadata["mesh_policy"] = {
     "axial": nz * m,
     "base": "free",
 }
-u = s.displacement.collapse()
-uz = float(results.sample_points(u, np.array([[0.0, L, R]]))[0, 2])
-if not (np.isclose(2 * result.quantity("strain_energy"), -P * uz, rtol=1.0e-6)):
+
+# The work of the single pinching load is twice the elastic energy.
+u = result.field("U")
+uz = float(results.probe(u, at=load_point)[2])
+if not np.isclose(2 * result.quantity("strain_energy"), -P * uz, rtol=1.0e-6):
     raise ValueError("Work and strain energy disagree.")
 result.add_quantity("uz", uz, unit="original")
 
-result.add_verification(
-    verification.report(
-        verification.VerificationClaim.compare(
-            name="deflection",
-            observable="uz",
-            actual=uz,
-            expected=ref,
-            absolute_tolerance=tol * abs(ref),
-            reference="Original DKT target; linear faceted shell",
-        )
-    )
+result.check_quantity(
+    "uz",
+    name="deflection",
+    expected=ref,
+    absolute_tolerance=tol * abs(ref),
+    reference="Original DKT target; linear faceted shell",
 )
 run.publish(result)

@@ -13,7 +13,6 @@ from agentfem import (
     results,
     studies,
     units,
-    verification,
 )
 
 run = project.current_run()
@@ -35,9 +34,12 @@ heat = models.create(
 )
 T = heat.field(fields.temperature(domain, degree=2, value=293.15))
 heat.material(mat)
-heat.fix(T, on=left, value=293.15)
-heat.fix(T, on=right, value=773.15)
+heat.prescribed_temperature(T, 293.15, on=left)
+heat.prescribed_temperature(T, 773.15, on=right)
 diffusion = heat.step(target=T, dt=5.0 / sub, steps=30 * sub, progress=False)
+
+# One-way coupling: at each station the solid sees the current temperature.
+# Block transverse motion everywhere but allow axial expansion from the left.
 solid = models.create(
     study=studies.static_solid(dimension=2, assumption="plane_strain"),
     mesh=domain,
@@ -46,48 +48,39 @@ solid = models.create(
 u = solid.field(fields.displacement(domain, degree=2))
 solid.material(mat)
 solid.fix(u, on=left, component=0)
-solid.fix(u, location=lambda x: np.full(x.shape[1], True), component=1)
+solid.fix(u, location=mesh.everywhere(), component=1)
 solid.eigenstrain(eigenstrains.thermal(T))
 mechanics = solid.step(target=u)
-xy = np.array([[0.08, 0.0]])
+
+gauge = (0.08, 0.0)
 history = []
-for i in range(1, 16):
-    diffusion.run(until_step=2 * i * sub)
-    if i == 15:
+for time_s in range(10, 151, 10):
+    diffusion.run(until_step=time_s // 5 * sub)
+    if time_s == 150:
         result = mechanics.solve_result(output=run.artifact("final.xdmf"), strict_output=True)
     else:
         mechanics.solve()
-    history.append(
-        [
-            10 * i,
-            results.sample_points(T.value, xy).ravel()[0] - 273.15,
-            results.sample_points(u.value, xy)[0, 0],
-        ]
-    )
+    temperature = results.probe(T, at=gauge) - 273.15
+    ux = results.probe(u, at=gauge)[0]
+    history.append((time_s, temperature, ux))
 diffusion.close()
+
 # Original criterion: mean of eight absolute relative gaps, not a max over all times.
 Tref = [227.88, 240.70, 251.85, 261.65, 270.33, 278.08, 285.03, 291.30]
 uref = np.array([3.04069, 3.47909, 3.90251, 4.30987, 4.70048, 5.07398, 5.43030, 5.76962]) * 1.0e-5
-a = np.array(history)
+times, temperatures, displacements = np.array(history).T
 for time_s, temperature, displacement in history:
     result.add_quantity(f"T_{time_s}", float(temperature), unit="degC")
     result.add_quantity(f"u_{time_s}", float(displacement), unit="m")
-checks = []
-for j, key, ref, lim in [(1, "T", Tref, 0.02), (2, "u", uref, 0.05)]:
-    err = float(np.mean(abs(a[7:, j] / ref - 1)))
+for key, values, ref, lim in [("T", temperatures, Tref, 0.02), ("u", displacements, uref, 0.05)]:
+    err = float(np.mean(abs(values[times >= 80] / ref - 1)))
     result.add_quantity(key + "_mean_gap", err, unit="1")
-    checks.append(
-        verification.VerificationClaim.compare(
-            name=key,
-            observable=key + "_mean_gap",
-            actual=err,
-            expected=0.0,
-            absolute_tolerance=lim,
-            reference="thme1.dgibi, 80 through 150 s",
-        )
+    result.check_quantity(
+        key + "_mean_gap",
+        name=key,
+        expected=0.0,
+        absolute_tolerance=lim,
+        reference="thme1.dgibi, 80 through 150 s",
     )
-result.add_verification(verification.report(*checks))
-path = run.artifact("history.csv")
-np.savetxt(path, a, delimiter=",", header="t_s,T_C,ux_m", comments="")
-result.add_artifact("history", path)
+result.add_table("history", run.artifact("history.csv"), np.array(history), columns="t_s,T_C,ux_m")
 run.publish(result)

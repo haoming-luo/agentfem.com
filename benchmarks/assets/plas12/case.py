@@ -13,7 +13,6 @@ from agentfem import (
     steps,
     studies,
     units,
-    verification,
 )
 
 run = project.current_run()
@@ -49,6 +48,7 @@ if not (knots[0] <= temperatures_C.min() and temperatures_C.max() <= knots[-1]):
 accepted = None
 history = []
 for T in temperatures_C:
+    # Convert the temperature-scaled tensile data from total to plastic strain.
     a = np.interp(T, knots, alpha)
     stress = 1.0e6 * s[1:] * np.interp(T, knots, scale)
     E = stress[0] / e[1]
@@ -88,10 +88,11 @@ for T in temperatures_C:
     points = step.state.stress
     r, z = points.owned_physical_points.reshape(-1, 2).T
     S = points.owned_values
+    Szz = S[:, 2, 2]
     section = z < gauge_length
     weights = points.owned_physical_weights(multipliers=2 * np.pi * r)
     axial = results.weighted_field_statistics(
-        S[section, 2, 2],
+        Szz[section],
         weights[section],
         location="first_axial_band",
         representation="integration_points",
@@ -110,7 +111,7 @@ for T in temperatures_C:
             reference,
             step.state.equivalent_plastic_strain.values.mean(),
             np.max(abs(S[:, :2, :])) / 1.0e6,
-            np.ptp(S[:, 2, 2]) / 1.0e6,
+            np.ptp(Szz) / 1.0e6,
         )
     )
 
@@ -142,25 +143,17 @@ result.add_histories(
     abscissa_name="temperature",
     abscissa_unit="degC",
 )
-result.add_verification(
-    verification.report(
-        verification.VerificationClaim.compare(
-            name="area",
-            observable="curve_area",
-            actual=area,
-            expected=target,
-            absolute_tolerance=0.0055 * target,
-            reference="plas12.dgibi:157-202 (axial equivalent, not TUYA)",
-        )
-    )
+result.check_quantity(
+    "curve_area",
+    name="area",
+    expected=target,
+    absolute_tolerance=0.0055 * target,
+    reference="plas12.dgibi:157-202 (axial equivalent, not TUYA)",
 )
-path = run.artifact("history.csv")
-np.savetxt(
-    path,
+result.add_table(
+    "history",
+    run.artifact("history.csv"),
     history,
-    delimiter=",",
-    comments="",
-    header="T_degC,free_strain,axial_force_N,abs_stress_MPa,reference_MPa,PEEQ,lateral_max_MPa,axial_range_MPa",
+    columns="T_degC,free_strain,axial_force_N,abs_stress_MPa,reference_MPa,PEEQ,lateral_max_MPa,axial_range_MPa",
 )
-result.add_artifact("history", path)
 run.publish(result)

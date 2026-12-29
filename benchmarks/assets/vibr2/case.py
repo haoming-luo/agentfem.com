@@ -14,7 +14,6 @@ from agentfem import (
     results,
     studies,
     units,
-    verification,
 )
 from mpi4py import MPI
 
@@ -50,24 +49,24 @@ step = model.step(target=u, K=K, M=M, modes=5)
 
 # Homogeneous direction constraints: no normal movement on the two faces;
 # match the radial displacement across faces and on the midside arc at vertices.
-def radial_projection(radius, angle, direction):
+def sector_projection(radius, angle, direction):
     point = sector((radius, angle))
     return dynamics.nodal_projection(u, point, direction)
 
 
 relations = []
 for i, radius in enumerate(radii):
-    lower = radial_projection(radius, 0.0, (c, -s))
-    upper = radial_projection(radius, 2 * a, (c, s))
+    lower = sector_projection(radius, 0.0, (c, -s))
+    upper = sector_projection(radius, 2 * a, (c, s))
     relations.extend(
         [
-            radial_projection(radius, 0.0, (-s, -c)),
-            radial_projection(radius, 2 * a, (-s, c)),
+            sector_projection(radius, 0.0, (-s, -c)),
+            sector_projection(radius, 2 * a, (-s, c)),
             upper - lower,
         ]
     )
     if i % 2 == 0:
-        relations.append(upper - radial_projection(radius, a, (1.0, 0.0)))
+        relations.append(upper - sector_projection(radius, a, (1.0, 0.0)))
 C = np.asarray(relations)
 if not (C.shape == (39, 56)):
     raise ValueError("Unexpected constraint layout.")
@@ -81,7 +80,9 @@ blind = dynamics.search_modes(survey, method="interval", frequencies_hz=(0.0, 30
 refs = [369.91, 838.03, 1451.2, 2117.0, 2795.8]
 basis = dynamics.search_modes(step, method="proximity", frequencies_hz=refs, relations=C)
 # The sixth resonance is in the band but was not requested by the five PROC shifts.
-np.testing.assert_allclose(blind.frequencies[: len(refs)], basis.frequencies, rtol=1.0e-8, atol=0.0)
+np.testing.assert_allclose(
+    blind.frequencies[: len(refs)], basis.frequencies, rtol=1.0e-8, atol=0.0
+)
 violation = float(np.max(np.abs(C @ basis.modes)))
 if not (violation < 1.0e-11 and max(basis.residual_norms) < 1.0e-7):
     raise ValueError("Mode constraints or eigenpair residual failed.")
@@ -92,29 +93,19 @@ result.add_quantity("blind_frequencies", blind.frequencies.tolist(), unit="Hz")
 result.add_quantity(
     "proc_minus_blind", (basis.frequencies - blind.frequencies[: len(refs)]).tolist(), unit="Hz"
 )
-checks = []
-for i, (actual, target) in enumerate(zip(basis.frequencies, refs), 1):
-    name = "f" + str(i)
+for i, (actual, target) in enumerate(zip(basis.frequencies, refs, strict=True), 1):
+    name = f"f{i}"
     result.add_quantity(name, float(actual), unit="Hz")
-    checks.append(
-        verification.VerificationClaim.compare(
-            name=name,
-            observable=name,
-            actual=float(actual),
-            expected=target,
-            absolute_tolerance=0.02 * target,
-            reference="vibr2.dgibi",
-        )
+    result.check_quantity(
+        name, expected=target, absolute_tolerance=0.02 * target, reference="vibr2.dgibi"
     )
-result.add_verification(verification.report(*checks))
-path = run.artifact("modes.csv")
-xy = u.space.tabulate_dof_coordinates()[:, :2]
-np.savetxt(
-    path,
-    np.column_stack((xy, basis.modes.reshape(len(xy), -1))),
-    header="r,z," + ",".join([f"{v}{i}" for v in ("ur", "uz") for i in range(1, 6)]),
-    delimiter=",",
-    comments="",
+
+# Q8 includes the edge midpoints. Pair both displacement directions with the same coordinates.
+rz, displacement = basis.nodal_values(u)
+result.add_table(
+    "modes",
+    run.artifact("modes.csv"),
+    np.column_stack((rz, displacement[:, 0], displacement[:, 1])),
+    columns=["r", "z"] + [f"{v}{i}" for v in ("ur", "uz") for i in range(1, 6)],
 )
-result.add_artifact("modes", path)
 run.publish(result)

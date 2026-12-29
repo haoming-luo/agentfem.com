@@ -12,7 +12,6 @@ from agentfem import (
     results,
     studies,
     units,
-    verification,
 )
 
 run = project.current_run()
@@ -25,8 +24,7 @@ theta = np.linspace(0.0, np.pi / 2, 20 * refine + 1)
 xy = R * np.column_stack((np.sin(theta), np.cos(theta)))
 
 # Each station carries two translations and one counterclockwise section rotation.
-i = np.arange(len(xy) - 1)
-domain = mesh.from_arrays(cells=np.column_stack((i, i + 1)), coordinates=xy, cell_type="interval")
+domain = mesh.polyline(xy)
 model = models.create(
     study=studies.static_solid(dimension=2, assumption="plane_stress"),
     mesh=domain,
@@ -40,6 +38,7 @@ model.fix(q, on=A, name="clamp")
 pipe = operators.PlanarPipe(
     young=E, poisson=nu, outer_radius=ro, thickness=ro - ri, shear_factor=0.5
 )
+# B at (R, 0) carries a global force and a positive counterclockwise couple.
 end = mesh.face(domain, axis="y", value=0.0, tag=2)
 fx, fy, mz = 10.0, 5.0, 8.0
 load = operators.planar_frame_load(q.test, on=end, force=(fx, fy), moment=mz)
@@ -49,14 +48,12 @@ answer = step.solve_result(
     moment_reference=xy[0], output=run.artifact("section.xdmf"), strict_output=True
 )
 stations = results.sample_points(q, xy)
-np.savetxt(
+answer.add_table(
+    "section_table",
     run.artifact("section.csv"),
     np.column_stack((xy, stations)),
-    delimiter=",",
-    header="x_m,y_m,ux_m,uy_m,rz_rad",
-    comments="",
+    columns="x_m,y_m,ux_m,uy_m,rz_rad",
 )
-answer.add_artifact("section_table", run.artifact("section.csv"))
 
 # Keep the audit keys used in the original benchmark; all resultants are native.
 for label, source in (("support", "reaction"), ("external", "external")):
@@ -79,18 +76,14 @@ target = [
     R**2 / (4 * B) * (2 * fx * R + (3 * pi - 8) * fy * R + 2 * (pi - 2) * mz),
     R / (4 * B) * (4 * R * fx + 2 * (pi - 2) * fy * R + 2 * pi * mz),
 ]
-checks = []
-for key, v, ref, unit in zip(["ux_B", "uy_B", "rz_B"], stations[-1], target, ["m", "m", "rad"]):
-    answer.add_quantity(key, float(v), unit=unit)
-    checks.append(
-        verification.VerificationClaim.compare(
-            name=key,
-            observable=key,
-            actual=float(v),
-            expected=float(ref),
-            absolute_tolerance=0.05 * abs(ref),
-            reference="stru4.dgibi, analytical beam",
-        )
+for key, value, ref, unit in zip(
+    ["ux_B", "uy_B", "rz_B"], stations[-1], target, ["m", "m", "rad"], strict=True
+):
+    answer.add_quantity(key, float(value), unit=unit)
+    answer.check_quantity(
+        key,
+        expected=float(ref),
+        absolute_tolerance=0.05 * abs(ref),
+        reference="stru4.dgibi, analytical beam",
     )
-answer.add_verification(verification.report(*checks))
 run.publish(answer)

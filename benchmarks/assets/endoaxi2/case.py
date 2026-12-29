@@ -1,8 +1,11 @@
 """Heated cylinder, prescribed axial stroke, unconstrained radial expansion (SI)."""
 
+from itertools import pairwise
+
 import numpy as np
 from agentfem import (
     amplitudes,
+    dynamics,
     fields,
     histories,
     mesh,
@@ -13,7 +16,6 @@ from agentfem import (
     steps,
     studies,
     units,
-    verification,
 )
 from agentfem import constitutive as c
 from agentfem.materials import TemperaturePropertyTable
@@ -31,7 +33,10 @@ def quarter(a):
 
 
 domain = mesh.mapped_grid(
-    axes=(np.linspace(0.0, 1.0, 3),) * 3, mapping=quarter, cell_type="hexahedron", geometry_degree=2
+    axes=(np.linspace(0.0, 1.0, 3),) * 3,
+    mapping=quarter,
+    cell_type="hexahedron",
+    geometry_degree=2,
 )
 model = models.create(
     mesh=domain, study=studies.static_solid(dimension=3, nonlinear=True), units=units.si()
@@ -58,17 +63,12 @@ law = c.ThermalLemaitreDamage(
 )
 model.material(law)
 # Independent central-difference check including the derivative of damage.
-test = c.SmallStrainMaterialPointInput(
-    strain_old=np.zeros((3, 3)),
+test = c.SmallStrainMaterialPointInput.initial(
+    law,
     # Add free expansion alpha(40 C) * 40 K to the mechanical test strain.
     strain_new=law.thermal_strain(313.15) * np.eye(3)
     + np.array([[-0.004, 0.001, 0], [0.001, -0.004, 0], [0, 0, 0.02]]),
-    time=1.0,
     time_increment=1.0,
-    parameters=law.parameters,
-    parameter_schema=law.parameter_schema,
-    state_old=np.zeros(law.state_schema.size),
-    state_schema=law.state_schema,
     temperature=313.15,
 )
 tangent = c.check_small_strain_material_tangent(law, test, relative_step=1.0e-8)
@@ -94,7 +94,7 @@ model.fix(
 
 # Resolving the nonlinear evolution: four substeps between original stations.
 knots = np.unique(np.r_[stations, path_time])
-grid = np.concatenate([np.linspace(a, b, 5)[1:] for a, b in zip(knots, knots[1:])])
+grid = np.concatenate([np.linspace(a, b, 5)[1:] for a, b in pairwise(knots)])
 step = model.step(
     target=u,
     duration=end,
@@ -114,22 +114,21 @@ step = model.step(
 )
 result = step.solve_result(output=run.artifact("final.xdmf"), strict_output=True)
 result.add_quantity("tangent_relative_error", float(tangent.relative_error), unit="1")
-hp = result.histories
-clock = np.asarray(hp["gp.S"].abscissa)
-stress = np.asarray(hp["gp.S"].values)
-p, r, d, T = (np.ravel(hp["gp." + k].values) for k in ("P", "R", "D", "TEMP"))
+accepted = result.histories
+clock = accepted["gp.S"].abscissa
+stress = accepted["gp.S"].values
+p, r, d, T = (accepted["gp." + key].values.ravel() for key in ("P", "R", "D", "TEMP"))
 travel = np.interp(clock, path_time, stroke)
-np.testing.assert_allclose(hp["gp.E"].values[:, 2, 2] * length, travel * 1.0e-3, atol=1.0e-12)
+np.testing.assert_allclose(
+    accepted["gp.E"].values[:, 2, 2] * length, travel * 1.0e-3, atol=1.0e-12
+)
 np.testing.assert_allclose(T - 273.15, np.interp(clock, path_time, degrees), atol=1.0e-9)
 if np.any(np.diff(d) < -1.0e-12) or d[-1] <= 0:
     raise ValueError("Inconsistent damage history")
-indices = [np.flatnonzero(np.isclose(clock, t, rtol=0.0, atol=1.0e-10)).item() for t in stations]
-history = np.column_stack((clock, p, d, stress[:, 2, 2], r, travel, T - 273.15, stress[:, 0, 0]))[
-    indices
-]
+substeps = np.column_stack((clock, p, d, stress[:, 2, 2], r, travel, T - 273.15, stress[:, 0, 0]))
+history = np.array([dynamics.at_station(clock, substeps, t, atol=1.0e-10) for t in stations])
 
 # Stations and targets from the original dgibi; never load archive results here.
-checks = []
 for i, (station, reference) in enumerate(
     zip(
         [7, 9, 14, 18],
@@ -142,28 +141,23 @@ for i, (station, reference) in enumerate(
     ),
     1,
 ):
-    for key, column, unit, expected in zip(("p", "D", "s"), (1, 2, 3), ("1", "1", "Pa"), reference):
+    measured = history[station - 1, 1:4]  # p, damage and axial stress
+    for key, value, unit, expected in zip(
+        ("p", "D", "s"), measured, ("1", "1", "Pa"), reference, strict=True
+    ):
         tag = f"{key}_{i}"
-        actual = float(history[station - 1][column])
-        result.add_quantity(tag, actual, unit=unit)
-        checks.append(
-            verification.VerificationClaim.compare(
-                name=tag,
-                observable=tag,
-                actual=actual,
-                expected=float(expected),
-                absolute_tolerance=0.05 * (abs(expected) or 0.001),
-                reference="endoaxi2.dgibi: REF_P, REF_D and REF_S; ERR <= 0.05",
-            )
+        result.add_quantity(tag, float(value), unit=unit)
+        result.check_quantity(
+            tag,
+            expected=float(expected),
+            absolute_tolerance=0.05 * (abs(expected) or 0.001),
+            reference="endoaxi2.dgibi: REF_P, REF_D and REF_S; ERR <= 0.05",
         )
-result.add_verification(verification.report(*checks))
-path = run.artifact("history.csv")
-np.savetxt(
-    path,
+result.add_table(
+    "accepted_history",
+    run.artifact("history.csv"),
     history,
-    delimiter=",",
-    header="time,p,D,stress_Pa,r,travel_mm,T_degC,lateral_Pa",
-    comments="",
+    columns="time,p,D,stress_Pa,r,travel_mm,T_degC,lateral_Pa",
+    required=True,
 )
-result.add_artifact("accepted_history", path, required=True)
 run.publish(result)

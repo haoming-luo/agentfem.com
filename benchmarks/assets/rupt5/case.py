@@ -13,7 +13,6 @@ from agentfem import (
     project,
     results,
     studies,
-    verification,
 )
 
 run = project.current_run()
@@ -33,14 +32,8 @@ if m < 1:
     raise ValueError("REFINE must be a positive integer.")
 n = 16 * m
 # Q9 displacement, structured Q1 geometry graded to the tip.
-span = W - tip
-rr = np.r_[
-    tip - (tip - R) * np.linspace(1.0, 0.0, n + 1) ** 2,
-    tip + span * np.linspace(0.0, 1.0, 2 * n + 1)[1:] ** 2,
-]
-zz = np.r_[
-    a * np.linspace(0.0, 1.0, n + 1) ** 2, a + (H - a) * np.linspace(0.0, 1.0, 2 * n + 1)[1:] ** 2
-]
+rr = mesh.graded_axis([R, tip, W], [n, 2*n], bias=["end", "start"])
+zz = mesh.graded_axis([0, a, H], [n, 2*n], bias=["start", "start"])
 domain = mesh.mapped_grid(axes=(rr, zz), cell_type="quadrilateral")
 model = models.create(
     study=studies.static_solid(dimension=2, assumption="axisymmetric"), mesh=domain
@@ -79,38 +72,23 @@ paths = fracture.dolfinx_j_integral_paths(
     axisymmetric=True,
     face_tractions=[(lip, (0.0, p))],
 )
-rows = []
-for station in paths:
-    J = station.total
-    if not (J > 0):
-        raise ValueError("Expected positive energy release.")
-    K = np.sqrt(E * J / (1 - nu**2)) * scale
-    rows.append((station.radius, station.bulk, station.correction, station.face_work, J, K))
-path = run.artifact("rings.csv")
-np.savetxt(path, rows, delimiter=",", header="R,bulk,axis_term,lip_term,J,K", comments="")
-result.add_artifact("rings", path)
-result.add_quantity("K1", float(np.mean(np.array(rows)[:, -1])), unit=unit)
-# K1 is the summary mean. Each check points to its own physical contour.
-for i, row in enumerate(rows):
-    result.add_quantity(f"K1_ring{i}", float(row[-1]), unit=unit)
+# Positive mode-I opening. Keep each signed term and each ring.
+rings = fracture.j_integral_summary(paths)
+J = np.asarray(rings["J"])
+if np.any(J <= 0):
+    raise ValueError("Expected positive energy release.")
+K = np.sqrt(E * J / (1 - nu**2)) * scale
+result.add_table("rings", run.artifact("rings.csv"),
+    np.c_[rings["integration_radii"], rings["bulk"], rings["correction"], rings["face_work"], J, K],
+    columns="R,bulk,axis_term,lip_term,J,K")
+result.add_quantity("K1", K.mean(), unit=unit)
+result.metadata["fixed_reference_applicable"] = da == 0.0
+for i, value in enumerate(K):
+    result.add_quantity(f"K1_ring{i}", value, unit=unit)
+    if da == 0.0:
+        result.check_quantity(f"K1_ring{i}", name=f"ring{i}", expected=ref,
+                              absolute_tolerance=tol * ref, reference=reference)
 result.add_quantity("half_energy", float(energy), unit=energy_unit)
 result.add_quantity("front_radius", tip, unit="mm")
 result.add_quantity("crack_length", tip - R, unit="mm")
-result.metadata["fixed_reference_applicable"] = da == 0.0
-if da == 0.0:
-    result.add_verification(
-        verification.report(
-            *[
-                verification.VerificationClaim.compare(
-                    name=f"ring{i}",
-                    observable=f"K1_ring{i}",
-                    actual=float(row[-1]),
-                    expected=ref,
-                    absolute_tolerance=tol * ref,
-                    reference=reference,
-                )
-                for i, row in enumerate(rows)
-            ]
-        )
-    )
 run.publish(result)

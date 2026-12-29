@@ -13,7 +13,6 @@ from agentfem import (
     results,
     solvers,
     time,
-    verification,
 )
 
 run = project.current_run()
@@ -39,8 +38,8 @@ result.add_quantity("initial_tension", float(N0), unit="N")
 # These four samples interpolate the prescribed static path; they are not
 # dynamic increments and impose no velocity on the subsequent release.
 t1, amplitude = 1.0e-10, 0.2
-times = [0.0, 0.33 * t1, 0.66 * t1, t1]
-values = [amplitude * t / t1 for t in times]
+ramp_times = [0.0, 0.33 * t1, 0.66 * t1, t1]
+ramp_values = [amplitude * t / t1 for t in ramp_times]
 y = fields.scalar_unknown(domain, name="Uy")
 y.value.interpolate(lambda X: amplitude * X[0] / L)
 
@@ -64,8 +63,10 @@ step = time.nonlinear_newmark(
 )
 probe = results.probe_history("UY", at=(L,), unit="m")
 step.run(history=[probe])
-times.extend(t1 + frame["time"] for frame in step.history_records[1:])
-values.extend(frame["UY"] for frame in step.history_records[1:])
+# Join the prescribed ramp and the free response without repeating their common endpoint.
+release = step.history_records[1:]
+times = ramp_times + [t1 + frame["time"] for frame in release]
+values = ramp_values + [frame["UY"] for frame in release]
 
 # Same interpolation as the deck: sample at .252, .254, ..., .270 seconds.
 samples = np.arange(252, 271, 2) / 1000.0  # observation clock independent of integration dt
@@ -75,23 +76,18 @@ observed = np.interp(samples, times, values)
 peak = int(np.argmax(observed))
 result.add_quantity("fixed_axial_extension", float(results.probe(ux, at=(L,))), unit="m")
 result.add_histories(times, {"UY": values}, units={"UY": "m"})
-checks = []
 for key, value, unit, target, tol in [
     ("amplitude", observed[peak], "m", 0.2, 0.001),
     ("period", samples[peak], "s", 0.2648, 0.005),
 ]:
     result.add_quantity(key, float(value), unit=unit)
-    checks.append(
-        verification.VerificationClaim.compare(
-            name=key,
-            observable=key,
-            actual=float(value),
-            expected=target,
-            relative_tolerance=tol,
-            reference="dyna_nl1.dgibi:113-144, complet = vrai",
-        )
+    result.check_quantity(
+        key,
+        expected=target,
+        relative_tolerance=tol,
+        reference="dyna_nl1.dgibi:113-144, complet = vrai",
     )
-result.add_verification(verification.report(*checks))
+
 motion = fields.vector_unknown(domain, dim=3, name="U").value
 # U is the transverse increment from the prestretched state. The total
 # displacement adds the fixed axial field ux. Both interpolate linearly here.

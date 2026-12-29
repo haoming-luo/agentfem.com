@@ -1,5 +1,7 @@
 """Cast3M plas4 / cube: constrained uniaxial strain, ideal J2, SI."""
 
+from itertools import pairwise
+
 import numpy as np
 from agentfem import (
     amplitudes,
@@ -12,7 +14,6 @@ from agentfem import (
     steps,
     studies,
     units,
-    verification,
 )
 
 run = project.current_run()
@@ -29,9 +30,9 @@ metal = model.material(
 )
 
 # Lateral strains vanish. Prescribe ux on all three planes, including the middle one.
-model.fix(u, location=lambda x: np.full(x.shape[1], True), components=(1, 2))
-for x0 in (0.0, 0.5, 1.0):
-    model.fix(u, location=lambda x, s=x0: np.isclose(x[0], s), component=0, value=eps0 * x0)
+model.fix(u, location=mesh.everywhere(), components=("y", "z"))
+for x in (0.0, 0.5, 1.0):
+    model.prescribe(u, eps0 * x, location=mesh.plane("x", x), component="x")
 times = (0.0, 0.25, 0.50, 0.75, 1.0)
 levels = (0.0, 1.0, 2.0, 1.0, 0.0)
 step = model.step(
@@ -50,7 +51,7 @@ step = model.step(
 stress = []
 for t in times[1:]:
     step.solve(until=t)
-    stress.append(step.state.stress.values.copy().reshape(-1, 3, 3))
+    stress.append(step.state.stress.owned_values.copy())
 result = step.solve_result(output=run.artifact("final.xdmf"), strict_output=True)
 stress = np.asarray(stress)
 normal = np.diagonal(stress, axis1=2, axis2=3)
@@ -58,12 +59,14 @@ observed = normal.mean(axis=1)
 for station, row in enumerate(observed, 1):
     for component, value in zip(("sxx", "syy", "szz"), row):
         result.add_quantity(f"{component}_{station}", float(value), unit="Pa")
-np.save(run.artifact("gauss_Pa.npy"), stress)
+gauss = run.artifact("gauss_Pa.npy")
+np.save(gauss, stress)
+result.add_artifact("all_gauss", gauss)
 
 # Independent constrained-strain solution: clip the axial/transverse stress difference.
 G, K = E / (2 * (1 + nu)), E / (3 * (1 - 2 * nu))
 q, exact = 0.0, []
-for old, new in zip(levels, levels[1:]):
+for old, new in pairwise(levels):
     q = np.clip(q + 2 * G * eps0 * (new - old), -Y, Y)
     exact.append(K * eps0 * new + q * np.array([2.0, -1.0, -1.0]) / 3)
 exact = np.array(exact)
@@ -86,28 +89,18 @@ checks = [
         "independent J2 solution",
     ),
 ]
-claims = []
 for name, error, tol, ref in checks:
     result.add_quantity(name, float(error), unit="Pa" if name.endswith("Pa") else "1")
-    claims.append(
-        verification.VerificationClaim.compare(
-            name=name,
-            observable=name,
-            actual=float(error),
-            expected=0.0,
-            absolute_tolerance=tol,
-            reference=ref,
-        )
+    result.check_quantity(
+        name,
+        expected=0.0,
+        absolute_tolerance=tol,
+        reference=ref,
     )
-result.add_verification(verification.report(*claims))
-path = run.artifact("path.csv")
-np.savetxt(
-    path,
+result.add_table(
+    "stress_history",
+    run.artifact("path.csv"),
     np.c_[times[1:], eps0 * np.array(levels[1:]), observed, exact, legacy],
-    delimiter=",",
-    header="time,eps_xx,xx_Pa,yy_Pa,zz_Pa,exact_x,exact_y,exact_z,legacy_x,legacy_y,legacy_z",
-    comments="",
+    columns="time,eps_xx,xx_Pa,yy_Pa,zz_Pa,exact_x,exact_y,exact_z,legacy_x,legacy_y,legacy_z",
 )
-result.add_artifact("stress_history", path)
-result.add_artifact("all_gauss", run.artifact("gauss_Pa.npy"))
 run.publish(result)
