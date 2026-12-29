@@ -20,6 +20,8 @@ run = project.current_run()
 scale = float(os.getenv("MODAL_RHO_SCALE", "1"))
 if not np.isfinite(scale) or scale <= 0:
     raise ValueError("Density must be finite and positive.")
+# Keep the deck length and force scales with seconds: E in force/length²,
+# density in force·s²/length⁴. Only the density is scaled for the control.
 E, nu, rho, t = 30.0e6, 0.3, 7.32e-4 * scale, 0.01
 panel = mesh.mapped_grid(
     axes=(np.linspace(0.0, 2.0, 17), np.linspace(0.0, 1.0, 9)),
@@ -48,7 +50,8 @@ result = results.SimulationResult("dyna9")
 result.add_quantity("density", rho, unit="deck")
 result.add_quantity("blind", blind.tolist(), unit="Hz")
 result.add_quantity("residuals", survey.residual_norms.tolist())
-# Store all six translation fields, in ux1..ux6, uy1..uy6, uz1..uz6 order.
+# Store all six mass-normalized translation patterns, in ux1..ux6,
+# uy1..uy6, uz1..uz6 order. Their overall signs are arbitrary.
 xyz, displacement = survey.nodal_values(s.displacement)
 _, rotation = survey.nodal_values(s.rotation)
 components = ("ux", "uy", "uz")

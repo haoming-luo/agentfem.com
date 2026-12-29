@@ -49,6 +49,9 @@ for i, (freq, ref) in enumerate(zip(modes.frequencies, [18.88, 55.278], strict=T
     result.add_field(
         field.name, field, unit="1", description="Fourier pressure, max absolute value 1"
     )
+    # wet.wall_dofs orders the response by inner then outer wall,
+    # bottom then top, radial then tangential. Fixed slopes are absent.
+    # The eigenvector sign is arbitrary; only frequencies are gated.
     wall_motion = wet.displacement[:, i - 1] / peak
     result.add_quantity(f"shell_mode_{i}", wall_motion.tolist(), unit="m/Pa")
     result.add_quantity(f"fluid_residual_{i}", float(wet.residuals[i - 1]), unit="1")

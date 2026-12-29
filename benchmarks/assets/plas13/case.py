@@ -69,6 +69,8 @@ for i, load in enumerate(loads):
     base = results.probe(q, at=A0)
     tip = results.probe(q, at=B0)
     top_moment = results.probe(reactions, at=B0)[RX]
+    # A +Y force at height H has moment −Fy H about global x.
+    # Its support reaction is positive; the beam turns toward +Y (negative Rx).
     history.append([load, station.branch, last, -base[RX], tip[UY], tip[RX], top_moment])
 
 load, branch, moment, rotation, tip, slope, top_moment = np.asarray(history).T

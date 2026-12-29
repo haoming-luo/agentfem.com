@@ -16,10 +16,12 @@ from agentfem import (
 )
 
 run = project.current_run()
+# R and W are bore and outer radii. Zahoor uses wall thickness B = W - R.
 R, W, H, a = 1.0, 1.1, 4.0, 0.05
 E, nu = 2.0e11, 0.3
 scale, unit, energy_unit = 1.0e-6, "MPa sqrt(m)", "J"
-traction = 1.0e6 / (np.pi * (W**2 - R**2))
+axial_force = 1.0e6  # N spread over the full annular end
+traction = axial_force / (np.pi * (W**2 - R**2))
 ref = traction * np.sqrt(np.pi * a) * (1.1 + 1.948 * 0.5**1.5 + 0.3342 * 0.5**4.2) * scale
 tol, reference = 0.01, "rupt1 Zahoor; R/B=10, a/B=0.5"
 # DA [m] advances the stationary front; keep the bore and tensile force fixed.
@@ -66,7 +68,7 @@ paths = fracture.dolfinx_j_integral_paths(
     symmetry_factor=2,
     axisymmetric=True,
 )
-# Positive mode-I opening. Keep each signed term and each ring.
+# Rings: R is the contour radius [m], the signed J terms are in J/m² and K in MPa sqrt(m).
 rings = fracture.j_integral_summary(paths)
 J = np.asarray(rings["J"])
 if np.any(J <= 0):

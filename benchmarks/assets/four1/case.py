@@ -17,11 +17,14 @@ from agentfem.results.output import attach_result_field_output
 run = project.current_run()
 R, L, h, E, p = 1000.0, 100.0, 1.0, 20000.0, 1.0
 n = 2
-nodes = np.column_stack((np.full(5, R), np.linspace(0.0, L, 5)))
+# Four linear axial intervals carry the preload and harmonic fields.
+# Only the two constant axial patterns enter the buckling projection.
+stations = 5
+nodes = np.column_stack((np.full(stations, R), np.linspace(0.0, L, stations)))
 line = mesh.polyline(nodes)
 dx = ufl.Measure("dx", domain=line)
 # Zero harmonic: uniform radial equilibrium, nu=0. Forces per radian.
-radial = fields.scalar_unknown(line, name="Ur_base")
+radial = fields.scalar_unknown(line, degree=1, name="Ur_base")
 K0 = operators.from_ufl(E * h / R * radial.trial * radial.test * dx, name="radial_membrane")
 Fp = operators.from_ufl(-p * R * radial.test * dx, name="pressure")
 preload = problems.linear_static(
@@ -39,7 +42,7 @@ np.testing.assert_allclose(compression, -p * R**2 / (E * h), rtol=1.0e-10)
 result = results.from_solution(radial.value, unit="mm", name="cylinder_harmonic_buckling")
 
 # Harmonic fields W cos(n theta), V sin(n theta). Uniform axially; U_z=0.
-pair = fields.vector_unknown(line, dim=2, name="W_V")
+pair = fields.vector_unknown(line, dim=2, degree=1, name="W_V")
 w, v = pair.trial[0], pair.trial[1]
 dw, dv = pair.test[0], pair.test[1]
 e, de = (w + n * v) / R, (dw + n * dv) / R
@@ -99,11 +102,12 @@ result.add_table(
 )
 
 # Store B and the separate follower contribution P, not the combined geometric matrix.
+pencil = run.artifact("pencil.npz")
 np.savez(
-    run.artifact("pencil.npz"),
+    pencil,
     K=initial.stiffness,
     initial=-initial.geometric,
     following=initial.geometric - following.geometric,
 )
-result.add_artifact("pencil", run.artifact("pencil.npz"))
+result.add_artifact("pencil", pencil)
 run.publish(result)

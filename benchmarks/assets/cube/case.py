@@ -34,14 +34,24 @@ model.fix(u, location=mesh.everywhere(), components=(1, 2))
 for x0 in (0.0, 0.5, 1.0):
     model.fix(u, location=mesh.plane("x", x0), component=0, value=eps0 * x0)
 
-# Ramp through yield, double the imposed strain, then return to zero strain.
+# "time" in path.csv is a dimensionless ramp coordinate. At the final
+# station strain returns to zero; the residual stresses need not vanish.
 times = (0.0, 0.25, 0.50, 0.75, 1.0)
 levels = (0.0, 1.0, 2.0, 1.0, 0.0)
+ramp = amplitudes.tabular(times, levels)
+if times[0] != 0.0 or levels[0] != 0.0 or times[-1] > 1.0:
+    raise ValueError("Start from zero strain at t=0 and keep the ramp within [0, 1].")
+# Solve every reversal and the four fixed comparison stations. Interpolate
+# only the prescribed strain, never a stress across yielding or unloading.
+deck_times = (0.25, 0.50, 0.75, 1.0)
+stations = np.union1d(times[1:], deck_times)
+deck_rows = np.searchsorted(stations, deck_times)
+strain_levels = np.interp(stations, times, levels)
 step = model.step(
     target=u,
     material=metal,
-    amplitude=amplitudes.tabular(times, levels),
-    incrementation=steps.fixed(4),
+    amplitude=ramp,
+    incrementation=steps.at(*stations),
     quadrature_degree=2,
     progress=False,
     solver_options=solvers.newton(
@@ -51,19 +61,22 @@ step = model.step(
 
 # Continue from each converged state. Retain all Gauss points to test homogeneity.
 accepted_stress = []
-for t in times[1:]:
+for t in stations:
     step.solve(until=t)
     accepted_stress.append(step.state.stress.values.copy().reshape(-1, 3, 3))
 result = step.solve_result(output=run.artifact("final.xdmf"), strict_output=True)
 stress = np.asarray(accepted_stress)
 normal = np.diagonal(stress, axis1=2, axis2=3)
-observed = normal.mean(axis=1)
-np.save(run.artifact("gauss_Pa.npy"), stress)
+observed = normal[deck_rows].mean(axis=1)
+if np.any(observed == 0.0):
+    raise ValueError("The cube comparison divides by each measured normal stress at the four stations.")
+gauss = run.artifact("gauss_Pa.npy")
+np.save(gauss, stress)
 
 # Independent constrained-strain solution: clip the axial/transverse stress difference.
 G, K = E / (2 * (1 + nu)), E / (3 * (1 - 2 * nu))
 q, exact = 0.0, []
-for old, new in pairwise(levels):
+for old, new in pairwise(np.r_[0.0, strain_levels]):
     q = np.clip(q + 2 * G * eps0 * (new - old), -Y, Y)
     exact.append(K * eps0 * new + q * np.array([2.0, -1.0, -1.0]) / 3)
 exact = np.array(exact)
@@ -99,8 +112,8 @@ for name, error, tol, ref in checks:
 result.add_table(
     "stress_history",
     run.artifact("path.csv"),
-    np.c_[times[1:], eps0 * np.array(levels[1:]), observed, exact, legacy],
+    np.c_[deck_times, eps0 * strain_levels[deck_rows], observed, exact[deck_rows], legacy],
     columns="time,eps_xx,xx_Pa,yy_Pa,zz_Pa,exact_x,exact_y,exact_z,legacy_x,legacy_y,legacy_z",
 )
-result.add_artifact("all_gauss", run.artifact("gauss_Pa.npy"))
+result.add_artifact("all_gauss", gauss)
 run.publish(result)

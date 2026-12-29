@@ -37,6 +37,8 @@ tip = mesh.face(tube, axis="x", value=L, name="PB", tag=2)
 
 # Both stages use the same lateral restrictions and elastic section.
 def member(study, theory):
+    if theory not in ("timoshenko", "euler_bernoulli"):
+        raise ValueError("Select a supported beam theory for both stiffness and mass.")
     model = models.create(study=study, mesh=tube, units=units.si())
     q = model.field(fields.vector_unknown(tube, dim=6, name="member"))
     model.fix(q, on=root, components=(0, 1, 4, 5))  # UX, UY, RY, RZ
@@ -79,7 +81,7 @@ for tag, theory in [("TIMO", "timoshenko"), ("POUT", "euler_bernoulli")]:
             q.trial, q.test, frame=np.eye(3), axial_force=N, theory=theory
         )
         K = operators.combine(K, KG, name="preloaded_stiffness")
-    if tag == "TIMO":
+    if theory == "timoshenko":
         M = operators.timoshenko_mass_operator(
             q.trial,
             q.test,
@@ -105,7 +107,8 @@ for tag, theory in [("TIMO", "timoshenko"), ("POUT", "euler_bernoulli")]:
     result.add_quantity(tag + "_residuals", spec.residual_norms.tolist())
     result.add_quantity(tag + "_blind", blind.frequencies.tolist(), unit="Hz")
 
-    # 3. Retain all modes in ascending order without skipping repeated frequencies.
+    # 3. Each shape has unit modal mass, not a prescribed tip amplitude.
+    # Retain all modes in ascending order without skipping repeated frequencies.
     xyz, modes = spec.nodal_values(q)
     components = ("ux", "uy", "uz", "rx", "ry", "rz")
     table = np.column_stack([xyz[:, 0]] + [modes[:, i] for i in range(len(components))])

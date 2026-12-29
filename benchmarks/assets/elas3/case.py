@@ -14,9 +14,10 @@ from agentfem import (
 )
 
 run = project.current_run()
-# Original consistent units; P is the load applied to the reduced model.
+# Original length and force scales: R, half-span L, h and uz use length,
+# E uses force/length². P is the force on this reduced sector alone.
 R, L, h, E, nu, P = 4.953, 5.175, 0.094, 10.5e6, 0.3125, 100.0
-nt, nz, ref, tol = 10, 7, -0.452, 4.0e-4
+nt, nz = 10, 7
 m = int(os.getenv("REFINE", "1"))
 
 # Alternate triangle diagonals around the circumference, not along the axis.
@@ -62,6 +63,8 @@ if not np.isclose(2 * result.quantity("strain_energy"), -P * uz, rtol=1.0e-6):
     raise ValueError("Work and strain energy disagree.")
 result.add_quantity("uz", uz, unit="original")
 
+# Fixed linear DKT target, not a large-motion prediction even though |uz| > h.
+ref, tol = -0.452, 4.0e-4
 result.check_quantity(
     "uz",
     name="deflection",

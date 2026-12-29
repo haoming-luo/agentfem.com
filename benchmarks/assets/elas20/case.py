@@ -29,7 +29,8 @@ bend = np.column_stack((R * (1 - np.cos(a)), L + R * np.sin(a)))
 straight_out = np.column_stack((R + v, np.full_like(v, L + R)))
 xy = np.vstack((straight_in[:-1], bend[:-1], straight_out))
 
-# Each station carries two translations and one counterclockwise section rotation.
+# Timoshenko chords interpolate Ux, Uy and counterclockwise Rz linearly.
+# Only the shear term uses midpoint integration.
 domain = mesh.polyline(xy)
 model = models.create(
     study=studies.static_solid(dimension=2, assumption="plane_stress"),
@@ -56,6 +57,9 @@ pipe = operators.PlanarPipe(
 correct = int(os.environ.get("PIPE_LOAD_CORRECTION", "1"))
 if correct not in (0, 1):
     raise ValueError("PIPE_LOAD_CORRECTION must be 0 or 1.")
+# Closed ends: pπri² pulls along +x at B and −y at A. Adjacent end
+# forces also act at each turn. Only the arc thrust is multiplied by
+# sec(half the chord angle) when the correction is enabled.
 load = pipe.pressure_load(q.test, chord_correction=bool(correct))
 
 step = model.step(target=q, K=pipe.stiffness(q.trial, q.test), F=load)

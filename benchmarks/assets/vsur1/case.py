@@ -5,6 +5,9 @@ import ufl
 from agentfem import mesh, project, results
 
 run = project.current_run()
+# Use one arbitrary length unit for r and z. The rotated tangent and
+# chord Jacobian have length units; their squared-norm gap has length².
+# The inward unit normal and its squared norm are dimensionless.
 radius, segments = 10.0, 10
 a = np.linspace(0, np.pi / 2, segments + 1)
 curve = mesh.polyline(np.c_[radius * np.sin(a), radius * (1 - np.cos(a))])

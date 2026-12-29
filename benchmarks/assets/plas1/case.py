@@ -65,13 +65,15 @@ for factor in factors:
     stress = points.owned_values
     # Unit virtual rotation: ux=x*y/L, uy=0. Integrate both normal and shear work.
     M = H * np.mean(stress[:, 0, 0] * Y + stress[:, 0, 1] * X) / 1000.0
-    # Keep the original reference factor relative to 1 mm top travel.
+    # In path.csv, factor is top travel / 1 mm, not the solver fraction
+    # of 0.05 mm. The two reference stations are 0.02875 and 0.05.
     benchmark_factor = factor * theta_max * (H / 2) / 1.0e-3
     history.append([benchmark_factor, M, np.max(abs(stress[:, 2, 2])) / 1.0e6])
 result = step.solve_result(output=run.artifact("final.xdmf"), strict_output=True)
 result.add_quantity(
     "clockwise_end_rotations", (theta_max * np.asarray(factors)).tolist(), unit="rad"
 )
+# plas1.dgibi: moment per unit width (kN m/m), checked here by work.
 target = np.array([805.0, 1074.0])
 for i, (row, ref) in enumerate(zip(history, target, strict=True), 1):
     name = f"M{i}"

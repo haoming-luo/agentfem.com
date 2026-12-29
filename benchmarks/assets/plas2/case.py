@@ -19,6 +19,10 @@ from agentfem import (
 run = project.current_run()
 r = int(os.getenv("SPHERE_REFINE", "1"))
 a, b = 1.0e-3, 2.0e-3
+# Five of fourteen base intervals reach 1.1 mm on the two straight edges.
+transition_radius = 0.0011
+if r < 1 or not a < transition_radius < b:
+    raise ValueError("Require positive refinement and a transition radius inside the wall.")
 # Formal benchmark: transfinite interpolation of all four boundaries.
 # Use the radial option only for a mesh-sensitivity comparison.
 mapping = os.getenv("SPHERE_MAP", "coons")
@@ -28,7 +32,7 @@ if mapping not in {"coons", "radial"}:
 
 def meridian(x):
     xi, eta = x
-    rho = np.interp(xi, [0.0, 5 / 14, 1.0], [a, 0.0011, b])
+    rho = np.interp(xi, [0.0, 5 / 14, 1.0], [a, transition_radius, b])
     angle = np.pi / 2 * eta
     if mapping == "radial":
         return np.array([rho * np.cos(angle), rho * np.sin(angle)])
@@ -61,6 +65,8 @@ model.fix(u, on=mesh.face(domain, axis="x", value=0.0, tag=2), component=0)
 inner = mesh.boundary(domain, lambda x: np.isclose(np.hypot(x[0], x[1]), a), tag=3)
 if not (len(inner.facets) == 16 * r):
     raise ValueError("Unexpected inner facet count.")
+# Positive cavity pressure pushes the solid outward. At the equator
+# the radial displacement is the first component of the meridian field.
 pressure_mpa = np.array([100.0, 358.9])
 fractions = pressure_mpa / pressure_mpa[-1]
 model.pressure(pressure_mpa[-1] * 1.0e6, on=inner)

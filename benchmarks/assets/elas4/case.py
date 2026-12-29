@@ -17,6 +17,7 @@ from agentfem import (
 run = project.current_run()
 m = int(os.getenv("REFINE", "1"))
 E, nu, h = 210.0e9, 0.30, 0.10
+span = 10.0  # m; A is at one quarter of the span
 
 
 def folded(s):
@@ -28,12 +29,12 @@ def folded(s):
 
 
 panel = mesh.mapped_grid(
-    axes=(np.linspace(0.0, 10.0, 16 * m + 1), np.linspace(0.0, 3.0, 6 * m + 1)),
+    axes=(np.linspace(0.0, span, 16 * m + 1), np.linspace(0.0, 3.0, 6 * m + 1)),
     mapping=folded,
     cell_type="quadrilateral",
 )
 ends = mesh.partition_boundaries(
-    panel, root=lambda x: np.isclose(x[0], 0), tip=lambda x: np.isclose(x[0], 10)
+    panel, root=lambda x: np.isclose(x[0], 0), tip=lambda x: np.isclose(x[0], span)
 )
 model = models.create(study=studies.static_solid(dimension=3, assumption="shell"), mesh=panel)
 s = model.field(fields.shell(panel))
@@ -44,12 +45,12 @@ model.fix(s.displacement, on=ends["root"], components=(0, 1, 2))
 # Coordinates (m) and Fz (N) stay unchanged on a refined grid.
 flange_force = 600.0e3  # N per side; 1:2:1 nodal partition, lever arm 2 m
 tip_points = [
-    (10.0, 0.0, 0.0),
-    (10.0, 0.0, 0.5),
-    (10.0, 0.0, 1.0),
-    (10.0, 2.0, 1.0),
-    (10.0, 2.0, 1.5),
-    (10.0, 2.0, 2.0),
+    (span, 0.0, 0.0),
+    (span, 0.0, 0.5),
+    (span, 0.0, 1.0),
+    (span, 2.0, 1.0),
+    (span, 2.0, 1.5),
+    (span, 2.0, 2.0),
 ]
 forces_z = flange_force * np.array([-1, -2, -1, 1, 2, 1]) / 4
 for i, (point, force) in enumerate(zip(tip_points, forces_z, strict=True), start=1):
@@ -66,10 +67,11 @@ u = result.field("U")
 values = results.sample_points(u, tip_points, component=2)
 if not np.isclose(values @ forces_z, 2 * result.quantity("strain_energy"), rtol=1.0e-6):
     raise ValueError("Nodal work and strain energy disagree.")
-# Membrane stress on the flat lower flange in the global x,z basis. Evaluate both incident cells.
+# Score the lower flange membrane stress from global x,z displacement gradients.
+# Average the two incident cells at A, not the separate S_SP2 visualization.
 g = ufl.grad(u)
 sigma = E / (1 - nu**2) * (g[0, 0] + nu * g[2, 2]) / 1.0e6
-A, end = (2.5, 0.0, 0.0), (10.0, 0.0, 0.0)
+A, end = (span / 4, 0.0, 0.0), tip_points[0]
 stress = float(results.sample_cell_vertices(sigma, at=A, reduction="mean", expected_cells=2))
 uz_end = float(results.probe(u, at=end)[2])
 result.metadata["comparison_points_m"] = {"A": list(A), "tip_supplementary_only": list(end)}

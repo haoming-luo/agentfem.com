@@ -125,23 +125,22 @@ np.testing.assert_allclose(
 np.testing.assert_allclose(T - 273.15, np.interp(clock, path_time, degrees), atol=1.0e-9)
 if np.any(np.diff(d) < -1.0e-12) or d[-1] <= 0:
     raise ValueError("Inconsistent damage history")
+# At cell 0, point 0: P accumulates plastic strain; R drives hardening
+# with dR = (1 - D_old) dP. Both are dimensionless. The history records
+# seconds, P, D, signed Szz, R, travel, temperature and lateral Sxx.
 substeps = np.column_stack((clock, p, d, stress[:, 2, 2], r, travel, T - 273.15, stress[:, 0, 0]))
 history = np.array([dynamics.at_station(clock, substeps, t, atol=1.0e-10) for t in stations])
 
-# Stations and targets from the original dgibi; never load archive results here.
-for i, (station, reference) in enumerate(
-    zip(
-        [7, 9, 14, 18],
-        [
-            [0.03646, 0.02197, 368900000],
-            [0.05443, 0.03417, 376000000],
-            [0.09296, 0.06337, 386400000],
-            [0.1143, 0.08131, 389200000],
-        ],
-    ),
-    1,
-):
-    measured = history[station - 1, 1:4]  # p, damage and axial stress
+# Independent deck targets: time in seconds -> (P, D, Szz in Pa).
+# A new output station must not move a reference to a different load.
+targets = {
+    1.3: (0.03646, 0.02197, 368900000),
+    1.9: (0.05443, 0.03417, 376000000),
+    3.3: (0.09296, 0.06337, 386400000),
+    4.1: (0.1143, 0.08131, 389200000),
+}
+for i, (t, reference) in enumerate(targets.items(), 1):
+    measured = dynamics.at_station(stations, history, t, atol=1.0e-10)[1:4]
     for key, value, unit, expected in zip(
         ("p", "D", "s"), measured, ("1", "1", "Pa"), reference, strict=True
     ):

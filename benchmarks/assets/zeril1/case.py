@@ -16,14 +16,26 @@ from scipy.optimize import brentq
 
 run = project.current_run()
 L, w = 0.5, 0.01
-end, dt = 0.0005, 0.00005
+end, dt, count = 0.0005, 0.00005, 10
+if not isinstance(count, int) or count < 1 or not 0 < dt < np.inf or not np.isclose(
+    count * dt, end, rtol=1.0e-12, atol=0.0
+):
+    raise ValueError("Positive time intervals must span the full loading path.")
 travel = 0.1 * end / 0.01
 E, nu = 210.0e9, 0.3
 dyg, k, grain, C5, n = 46.5e6, 695700.0, 0.001, 266.0e6, 0.289
 # The reference explicitly sets dt0=0. Rate and temperature terms drop out.
 yield0 = dyg + k / np.sqrt(grain)
+# The relative error divides by plastic strain. An elastic station has no
+# positive plastic root, even when it belongs to a valid tensile load path.
+times = np.arange(1, count + 1) * dt
+eps = travel / L * times / end
+if not E * eps[0] > yield0:
+    raise ValueError("The BCC percentage check requires yielding before the first sample.")
 plastic = np.r_[0.0, np.geomspace(1.0e-11, 0.025, 1024)]
 flow = yield0 + C5 * plastic**n
+if E * (eps[-1] - plastic[-1]) > flow[-1]:
+    raise ValueError("The final strain would exceed the tabulated BCC hardening range.")
 law = c.J2TabulatedIsotropicHardening(
     young=E,
     poisson=nu,
@@ -43,7 +55,8 @@ model.fix(u, on=mesh.face(domain, axis="x", value=0.0, tag=1), component=0)
 model.fix(u, on=mesh.face(domain, axis="x", value=L, tag=2), component=0, value=travel)
 model.pin(u, at=(0.0, 0.0, 0.0), components=("y", "z"), name="P1")
 model.pin(u, at=(0.0, 0.0, w), components="y", name="P5")
-times = np.arange(1, 11) * dt
+# The CSV clock is in seconds. Only the fraction t/end drives the
+# static solve; dt is not a constitutive rate parameter.
 step = model.step(
     target=u,
     incrementation=steps.at(*(times / end)),
@@ -67,12 +80,15 @@ for fraction in times / end:
     history.append((S[:, 0, 0].max(), ep.max()))
 result = step.solve_result(output=run.artifact("final.xdmf"), strict_output=True)
 s, p = np.array(history).T
-eps = travel / L * times / end
+if not np.all(np.isfinite(p) & (p > 0.0)):
+    raise ValueError("Relative BCC plastic-strain error requires positive finite PEEQ at every sample.")
 ref_p = np.array(
     [brentq(lambda a, e=e: E * (e - a) - yield0 - C5 * a**n, 0.0, e, xtol=1.0e-16) for e in eps]
 )
 ref_s = E * (eps - ref_p)
-source = "zeril1.dgibi:126-289; static BCC, all ten stations"
+source = "zeril1.dgibi:126-289; static BCC, all ten stations" if count == 10 else (
+    f"Static BCC analytical solution, all {count} stations"
+)
 limit = 1.0
 
 

@@ -26,7 +26,8 @@ study = studies.static_solid(dimension=2, assumption="axisymmetric", nonlinear=T
 # Q9 displacement + Q4 pore pressure on quadrilaterals; not an eight-node serendipity displacement.
 # Droit DINI .25 DFIN 2.5 (sources/decoup.eso); one axial layer.
 cells = 23
-ratio = np.exp(2.0 * np.arcsinh((2.5 - 0.25) / (2.0 * (outer - inner))))
+inner_spacing, outer_spacing = 0.25, 2.5  # m, nominal radial grading controls
+ratio = np.exp(2.0 * np.arcsinh((outer_spacing - inner_spacing) / (2.0 * (outer - inner))))
 radii = inner + (outer - inner) * np.expm1(np.arange(cells + 1) * np.log(ratio)) / np.expm1(
     cells * np.log(ratio)
 )
@@ -77,7 +78,8 @@ for delta_p in pressure_increments:
     with medium.increment():
         result = problem.solve_result()
 
-# From Gauss stresses to Q2 element nodes, then average at shared nodes.
+# Biot stores plastic state at degree-4 quadrature. Recover the total
+# stress there, extrapolate to Q2 element nodes, then average shared nodes.
 pascals_per_MPa = 1.0e6
 stress = results.extrapolate_element_nodes(medium.total_stress(), degree=2)
 for i, name in enumerate(("Srr", "Stt")):

@@ -17,6 +17,7 @@ from agentfem.results.output import attach_result_field_output
 run = project.current_run()
 
 d = 3
+# The square and first shear direction rotate together. The force stays in global axes.
 angle = np.deg2rad(10.0)
 A = 1.414213562 * np.array([np.cos(angle), np.sin(angle), 0.0])
 B = np.array([-A[1], A[0], 0.0])
@@ -31,7 +32,8 @@ t = [np.cos(angle + np.pi / 4), np.sin(angle + np.pi / 4), 0.0]
 law = interfaces.elastic_cohesive(
     normal_stiffness=4.2e20, tangential_stiffness=4.2e10, second_tangential_stiffness=4.2e8
 )
-force, area = np.array([57358.0, 81915.0, 0.0]), 2.0 * np.linalg.norm(A) ** 2
+force = np.array([57358.0, 81915.0, 0.0])  # N; rounded components near the 55° tangent
+area = 2.0 * np.linalg.norm(A) ** 2  # m²
 probe = A  # IA1
 targets, tol = [("ux_IA1", 3.416e-7), ("uy_IA1", 4.875e-7), ("uz_IA1", 0.0)], 1.0e-3
 
@@ -40,8 +42,7 @@ pair = model.field(fields.vector_unknown(face, dim=2 * d, name="Pair"))
 joint = operators.elastic_joint(pair, law, normal=n, tangent=t)
 fixed, loaded = joint.components("negative"), joint.components("positive")
 model.fix(pair, location=mesh.everywhere(), components=fixed)
-# On one affine segment or square the constant traction has the same
-# consistent nodal vector as equal division of FORCE among the end nodes.
+# Uniform traction on this affine square gives a quarter of the force at each corner.
 F = joint.traction_load(force / area, side="positive")
 nodal = results.nodal_loads(F)
 np.testing.assert_allclose(nodal[:, fixed], 0.0, atol=1.0e-12)
@@ -64,6 +65,7 @@ result.add_quantity("pair_dofs", nodal.size, unit="1")
 result.add_quantity("fixed_side_reaction", support, unit="N")
 np.testing.assert_allclose(support, -force, atol=1.0e-6, rtol=1.0e-10)
 
+# Export global vectors: Jump = Uplus - Uminus, not local shear components.
 for name, expr in [
     ("Uminus", joint.trace("negative")),
     ("Uplus", joint.trace("positive")),

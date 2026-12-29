@@ -18,7 +18,8 @@ run = project.current_run()
 # Original input: dimensions in m, applied tension in N/m² and K in Pa sqrt(m).
 # a is the distance from centre to either tip, not the tip-to-tip distance.
 left, right, mouth, height, a = 0.0, 0.25, 0.125, 0.125, 0.05
-E, nu, unit = 20000.0, 0.3, "original"
+E, nu = 20000.0, 0.3
+unit = "original"  # historical K label; both K1 and K2 are in Pa sqrt(m)
 traction_Pa = 10.0  # equal outward tractions on the two vertical edges
 # Two blocks with independent crack lips and shared endpoints in the interior.
 m = int(os.getenv("REFINE", "1"))
@@ -70,6 +71,8 @@ elastic = fracture.linear_elastic_fracture_material(
 s = constitutive.stress(u.value, mat, study=model.study)
 g = ufl.grad(u.value)
 radii = a * np.array([0.3, 0.45, 0.6])
+# QD changes only the interaction estimate; the independent direct J stays at degree 8.
+interaction_degree = int(os.getenv("QD", "8"))
 report = fracture.dolfinx_interaction_integral_report(
     domain,
     s,
@@ -78,7 +81,7 @@ report = fracture.dolfinx_interaction_integral_report(
     tip_id="slit:end",
     material=elastic,
     integration_radii=radii,
-    quadrature_degree=int(os.getenv("QD", "8")),
+    quadrature_degree=interaction_degree,
 )
 # Cross-check only: compare direct J with (KI²+KII²)/E'. No extra K gate.
 paths = fracture.dolfinx_j_integral_paths(

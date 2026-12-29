@@ -6,7 +6,10 @@ from agentfem import dynamics, project
 run = project.current_run()
 # Point P1, physical coordinates (UY, UZ). SI.
 mass, stiffness = 40.0, 4.0e5
-omega, imbalance = 19.0985, 1.0e-4
+omega, imbalance = 19.0985, 1.0e-4  # rad/s, unbalance mass × eccentricity (kg m)
+# The signed sine comparison assumes a positive dynamic stiffness.
+if not 0.0 < omega < np.sqrt(stiffness / mass):
+    raise ValueError("The undamped orbit check requires a positive speed below resonance.")
 M, K = mass * np.eye(2), stiffness * np.eye(2)
 basis = dynamics.solve_dense_modes(K, M, modes=2)
 phi = basis.modes

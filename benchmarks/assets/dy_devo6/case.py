@@ -6,16 +6,18 @@ from mpi4py import MPI
 
 run = project.current_run()
 result = results.SimulationResult("dy_devo6")
-mass, stiffness, limit = 100000.0, 100.0, 50.0
+mass, stiffness, limit = 100000.0, 100.0, 50.0  # kg, N/m, N
+amplitudes = (1.0, 1.5)  # m; displacement scales for the prescribed acceleration
 dt, split, end = 0.01, 6.0, 12.0
 omega = 0.125 * 2 * np.pi
 
-# The original rigid translation approaches a point-plane stop along +X.
-stop = dynamics.UnilateralStop(normal=[1.0], stiffness=stiffness, yield_force=limit)
+# The mass starts at x=0 against a virgin stop. Positive X closes the
+# contact; above the cap, additional closure becomes permanent indentation.
+stop = dynamics.UnilateralStop(normal=[1.0], gap=0.0, stiffness=stiffness, yield_force=limit)
 
 
 def driving_force(t):
-    amplitude = 1.0 if t < split else 1.5
+    amplitude = amplitudes[0] if t < split else amplitudes[1]
     return -mass * omega**2 * amplitude * np.sin(omega * t)
 
 
@@ -24,7 +26,8 @@ def impact(method, blocks):
         mass=mass,
         stops=[stop],
         force=driving_force,
-        initial_velocity=omega,
+        initial_position=0.0,
+        initial_velocity=omega,  # m/s as prescribed, not reset at split
         method=method,
         dt=dt,
         steps=blocks,

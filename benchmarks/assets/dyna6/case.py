@@ -53,11 +53,12 @@ for i, target in enumerate(targets, 1):
         reference="dyna6: frequency of bending about axis 1",
     )
 
-# Require the exact Uz observation node. Check both mass and peak normalization.
+# Require an exact Uz node. Its mass-normalized modal coefficient is not
+# a deflection in metres. Dividing by peak |Uz| removes the shape scale.
 uz = dynamics.nodal_projection(u, (station, 0.0, 0.0), np.eye(6)[2])
 second_mode = step.mode_shapes[1]
-node_value = uz @ second_mode.x.array
 _, nodal = results.nodal_values(second_mode)
+node_value = uz @ nodal.ravel()  # full serial DOF order, as for the search bases
 peak = np.max(abs(nodal[:, 2]))
 for key, value in [("mass_node", node_value), ("relative_node", node_value / peak)]:
     result.add_quantity(key, float(value), unit="1")

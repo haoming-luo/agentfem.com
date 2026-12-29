@@ -18,6 +18,10 @@ L, k0, beta = 0.005, 2.0, 0.025  # m, W/(m K), 1/K
 T0, q = 100.0, 1.0e7  # fixed face (degC), volumetric source (W/m³)
 
 n = 26
+span_K = 100.0  # range of the linear conductivity fit above the fixed-face temperature
+# At the insulated face, the integral of k dT from T0 to T_hot equals q L²/2.
+if not (beta > 0 and q > 0 and q * L**2 <= k0 * (2 * span_K + beta * span_K**2)):
+    raise ValueError("The analytic wall profile requires positive heating within the linear k(T) range.")
 # Cast3M gives end densities, not exact nodes. Geometric spacing approximates that grading.
 xx = np.r_[0.0, np.cumsum(np.geomspace(0.01, 0.1, n))]
 xx *= L / xx[-1]
@@ -31,13 +35,13 @@ model = models.create(
 
 # Linear k(T) on the measured interval, clamped for out-of-range Newton trials.
 k = materials.temperature_property(
-    [T0 + 273.15, T0 + 373.15],
-    [k0, k0 * (1 + beta * 100.0)],
+    [T0 + 273.15, T0 + (273.15 + span_K)],
+    [k0, k0 * (1 + beta * span_K)],
     name="conductivity",
     extrapolation="constant",
 )
 model.material(materials.ThermalConductivity(k))
-T = model.field(fields.temperature(domain, value=T0 + 273.15))
+T = model.field(fields.temperature(domain, degree=1, value=T0 + 273.15))
 model.prescribed_temperature(T, T0 + 273.15, on=mesh.face(domain, axis="x", value=L, tag=1))
 model.heat_source(q, target=T)
 step = model.step(

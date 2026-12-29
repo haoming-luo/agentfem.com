@@ -22,13 +22,14 @@ E, nu, pressure = 210.0e9, 0.30, -10.0e6
 
 
 # Elliptical boundaries and the intervening control ellipse, in metres.
+inner_a, inner_b = 2.0, 1.0
 outer_a, outer_b = 3.25, 2.75
 
 
 def ellipse(rt):
     r, theta = rt
-    a = np.interp(r, [0.0, 0.5, 1.0], [2.0, 2.417, outer_a])
-    b = np.interp(r, [0.0, 0.5, 1.0], [1.0, 1.583, outer_b])
+    a = np.interp(r, [0.0, 0.5, 1.0], [inner_a, 2.417, outer_a])
+    b = np.interp(r, [0.0, 0.5, 1.0], [inner_b, 1.583, outer_b])
     return np.array([a * np.cos(theta), b * np.sin(theta)])
 
 
@@ -57,7 +58,8 @@ model.pressure(pressure, on=outer)
 result = model.step(target=u).solve_result(output=run.artifact("membrane.xdmf"), strict_output=True)
 
 # D is the inner corner on the x-axis. B is the outer corner on the y-axis.
-D, B = (2.0, 0.0), (0.0, outer_b)
+D, B = (inner_a, 0.0), (0.0, outer_b)
+# Compare the unsmoothed Q9 corner value at D; B displacement is diagnostic.
 stress = constitutive.stress(u.value, elastic, study=model.study)
 syy = results.sample_cell_vertices(stress[1, 1], at=D) / 1.0e6
 uy = results.sample_cell_vertices(u.value[1], at=B)

@@ -19,6 +19,7 @@ run = project.current_run()
 E, rho, nu = 2.0e11, 7800.0, 0.3
 G = E / (2 * (1 + nu))
 L, A, I1, I2, J = 4.0, 0.1, 2.08e-7, 3.33e-8, 2.41e-7
+# With x along the span, I1 and I2 resist bending about y and z.
 # Every model uses the same cross-section, spacing and end supports.
 mid = L / 2
 half_cells = 12
@@ -118,7 +119,8 @@ for keep in (1, 4, 8):
             lowest = float(blind.frequencies[0])
             result.add_quantity(key + "_lowest_unshifted", lowest, unit="Hz")
             np.testing.assert_allclose(lowest, f, rtol=1.0e-7, atol=0.0)
-            # Include both coincident interface stations and restore the two fixed ends.
+            # One mass-normalized shape, not an imposed motion: either overall
+            # sign is admissible. Keep both traces and restore the two fixed ends.
             shape = np.c_[np.concatenate(geometry), joined.modes.reshape(-1, 6)]
             shape = np.vstack((shape, np.zeros(7), [L, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]))
             result.add_table(

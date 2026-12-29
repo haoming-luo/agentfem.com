@@ -17,7 +17,8 @@ from agentfem import (
 
 run = project.current_run()
 result = results.SimulationResult("dyna_nl1")
-L, E, A, mass = 1.0, 1.0e7, 1.0, 250.0
+L, E, A, mass = 1.0, 1.0e7, 1.0, 250.0  # m, Pa, m², kg at the tip
+preload = 500.0  # N along +x
 domain = mesh.from_arrays(
     cells=np.array([[0, 1]]), coordinates=np.array([[0.0], [L]]), cell_type="interval"
 )
@@ -29,7 +30,7 @@ policy = solvers.NewtonSolverOptions(relative_tolerance=1.0e-10, absolute_tolera
 # Stage 1. Linear axial equilibrium with transverse motion fixed. Store ux and report N0.
 x = fields.scalar_unknown(domain, name="Ux")
 Kx = operators.from_ufl(E * A * x.trial.dx(0) * x.test.dx(0) * dx, name="axial_stiffness")
-Fx = operators.from_ufl(500.0 * x.test * tip.measure, name="preload")
+Fx = operators.from_ufl(preload * x.test * tip.measure, name="preload")
 ux = problems.linear_system(Kx, Fx, unknown=x, constraints=[constraints.fixed(x, on=root)]).solve()
 N0 = E * A * results.probe(ux, at=(L,)) / L
 result.add_quantity("initial_tension", float(N0), unit="N")
@@ -46,6 +47,8 @@ y.value.interpolate(lambda X: amplitude * X[0] / L)
 # Stage 3. Release the transverse tip. Freeze the prestrain ux' on the original
 # 1 m reference interval; it supplies EA × ux' without remeshing to length L+ux.
 # The original UX-only zero field is interpreted as zero velocity and acceleration.
+# With s = dy/dX and stretch = sqrt(1 + s²), tension is N0 + EA(stretch - 1).
+# Its transverse component is tension * s / stretch in the internal work.
 internal = dynamics.transverse_bar_residual(y, axial_rigidity=E * A, initial_axial=ux)
 inertia = operators.from_ufl(mass * y.trial * y.test * tip.measure, name="tip_mass")
 dt, duration = 0.002, 0.27

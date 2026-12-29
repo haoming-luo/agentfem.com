@@ -67,6 +67,8 @@ for factor in factors:
     X, Y = points.owned_physical_points.reshape(-1, 2).T
     stress = points.owned_values
     # Unit virtual rotation: ux=x*y/L, uy=0. Integrate both normal and shear work.
+    # Equal-area rectangular cells and equal 2 x 2 Gauss weights make
+    # this an area mean. A graded mesh would require physical weights.
     M = H * np.mean(stress[:, 0, 0] * Y + stress[:, 0, 1] * X) / 1000.0
     # Acceptance: CHAN CHPO station profile on the rotating end. First
     # extrapolate each Q4 separately, then average incident nodal traces.
@@ -80,6 +82,8 @@ result = step.solve_result(output=run.artifact("final.xdmf"), strict_output=True
 result.add_quantity(
     "clockwise_end_rotations", (theta_max * np.asarray(factors)).tolist(), unit="rad"
 )
+# plas6.dgibi: nine end moments per unit width (kN m/m) from the
+# CHAN CHPO profile. M_work is a separate diagnostic, not the gate.
 target = np.array([805.0, 1074.0, 1174.0, 1193.0, 1199.0, 1204.0, 1205.0, 1206.0, 1207.5])
 for i, (row, ref) in enumerate(zip(history, target, strict=True), 1):
     name = f"M_{i}"

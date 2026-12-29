@@ -60,7 +60,8 @@ step = model.step(
         line_search="backtracking",
     ),
 )
-# Positive bending moments per unit width. A is the top corner; A2 is
+# The control needs the full loaded edge on one rank.
+# A is the top corner; A2 is
 # one element below A. Save both recovered nodal profiles at every station.
 y = np.linspace(-H / 2, H / 2, ny + 1)
 end_points = np.column_stack((np.full_like(y, L), y))
@@ -134,6 +135,9 @@ for method, moments, top, below in (
         absolute_tolerance=0.05,
         reference="plas7: 7 moments, A at step 1 and A2 at step 7",
     )
+# In both CSV files t denotes the rotation fraction. In path.csv each
+# moment is divided by 10⁴ N (clockwise positive), stresses are MPa;
+# profiles.csv instead preserves the stress traces in Pa.
 result.add_table(
     "path",
     run.artifact("path.csv"),

@@ -18,6 +18,7 @@ from agentfem import (
 run = project.current_run()
 R, W, H, a = 0.0, 1000.0, 500.0, 100.0
 E, nu = 2.0e4, 0.3
+peak_pressure = 1.0  # daN/mm² at r=0; zero from the nominal tip outwards
 scale, unit, energy_unit = 1.0, "daN/mm^1.5", "daN mm"
 ref, tol, reference = 2.4215, 0.05, "rupt5.dgibi"
 # DA [mm] advances the front. The pressure law remains fixed in space.
@@ -52,7 +53,7 @@ lip = mesh.boundary(domain, lambda X: np.isclose(X[1], 0.0) & (X[0] <= tip + 1.0
 # is traction-free; never turn an opening load into a closing one.
 if len(lip.facets) != n or len(ligament.facets) != 2 * n:
     raise ValueError("Lip and ligament must meet at the front.")
-p = ufl.max_value(1.0 - r / a, 0.0)
+p = peak_pressure * ufl.max_value(1.0 - r / a, 0.0)
 model.traction(ufl.as_vector([0.0, p]), on=lip)
 result = model.step(target=u).solve_result(output=run.artifact("section.xdmf"), strict_output=True)
 
@@ -72,7 +73,7 @@ paths = fracture.dolfinx_j_integral_paths(
     axisymmetric=True,
     face_tractions=[(lip, (0.0, p))],
 )
-# Positive mode-I opening. Keep each signed term and each ring.
+# Ring terms and J are in daN/mm. The half-body energy includes 2πr and is in daN mm.
 rings = fracture.j_integral_summary(paths)
 J = np.asarray(rings["J"])
 if np.any(J <= 0):

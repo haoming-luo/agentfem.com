@@ -20,8 +20,9 @@ R, H, t, pressure = 1.05, 1.0, 0.1, 1.0
 E1, E2, nu12, G12 = 7.0e6, 1.3e6, 0.28, 5.0e5
 system = units.si()
 
-# Eight circumferential bays per quarter and four axial spans.
-nt, nz = 32, 4
+# Keep each tangential support on a node when refining the circumference.
+bays_per_quarter, nz = 8, 4
+nt = 4 * bays_per_quarter
 theta, z = np.meshgrid(
     np.linspace(0.0, 2 * np.pi, nt, endpoint=False), np.linspace(0.0, H, nz + 1), indexing="ij"
 )
@@ -53,7 +54,8 @@ K = operators.laminated_shell_operator(
 )
 F = operators.dkt_pressure(shell.test, pressure=pressure, outward_from=origin)
 
-# COTE 2 is the z=H rim; PB and three quarter-turn copies restrain twist.
+# At z=H fix axial motion everywhere and circumferential motion at four
+# quarter turns (Uy on the x-axis, Ux on the y-axis). Radial motion stays free.
 top = mesh.face(panel, axis="z", value=H, tag=1)
 model.fix(shell.displacement, on=top, component=2)
 model.fix(

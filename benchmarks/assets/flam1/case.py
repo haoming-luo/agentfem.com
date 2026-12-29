@@ -8,6 +8,9 @@ from agentfem import fields, mesh, models, operators, project, results, studies
 run = project.current_run()
 m = int(os.getenv("REFINE", "1"))
 
+# Unit-width Kirchhoff strip in the original length and force scales.
+# E is force/length²; the two-node sections interpolate axial motion
+# linearly and transverse motion cubically, with no transverse shear.
 L, h, E, nu = 10.0, 1.0, 20000.0, 0.3
 n = 10 * m
 xy = np.column_stack((np.full(n + 1, 50.0), np.linspace(0.0, L, n + 1)))
@@ -43,6 +46,8 @@ result = stability.step(
 ).solve_result(output=run.artifact("buckling.xdmf"), strict_output=True)
 value = float(result.quantity("load_factors")[0])
 result.add_quantity("lambda_1", value, unit="1")
+# N0 is negative in compression (force per unit width). The positive
+# multiplier scales that reference load, not the strip shortening.
 result.add_quantity("N0", force)
 result.check_quantity(
     "lambda_1",

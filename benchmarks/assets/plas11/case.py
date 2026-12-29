@@ -9,6 +9,8 @@ E, sy = 2.0e11, 4.83e8
 metal = constitutive.J2LinearIsotropicHardening(young=E, poisson=0.0, yield_stress=sy)
 
 # Independent in-plane supports; axial extension is zero on both controls.
+# Q8 core displacement on bilinear geometry (3 x 3 Gauss points per cell).
+# Each strip segment uses three Gauss points; each tip fibre has area 0.5 m².
 domain = mesh.rectangle((-1.0, -1.0), (1.0, 1.0), (1, 4), cell_type="quadrilateral")
 beam = section.Section(
     parts=(
@@ -69,9 +71,12 @@ result.add_quantity("Mx_PG1_final", M_PG1, unit="N*m")
 np.testing.assert_equal(result.quantity("Mx_final"), M_PG + M_PG1)
 k = controls["curvature_PG"].latest
 summed = k + controls["curvature_PG1"].latest
-limit = 8 * sy
+# The reference section spans -2 to +2 m in y and is 2 m wide.
+# Its plastic modulus is width * half_depth², not the core modulus.
+width, half_depth = 2.0, 2.0
+limit = width * half_depth**2 * sy
 curvatures = np.array([summed, k])
-target, single = limit * (1.0 - ((sy / E) / (2 * curvatures)) ** 2 / 3.0)
+target, single = limit * (1.0 - ((sy / E) / (half_depth * curvatures)) ** 2 / 3.0)
 result.add_quantity("single_curvature_ref", single, unit="N*m")
 result.check_quantity(
     "Mx_final",

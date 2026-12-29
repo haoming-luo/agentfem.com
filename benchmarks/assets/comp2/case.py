@@ -19,7 +19,11 @@ run = project.current_run()
 a, t, pressure = 127.0, 5.08, 0.6894
 E1, E2, nu12, G12 = 276.0e3, 6.9e3, 0.25, 3.4e3
 system = units.n_mm_mpa()
-panel = mesh.rectangular_surface((-a, -a, 0.0), (a, a, 0.0), (12, 12), diagonal="alternate_i")
+# Half-span divisions keep O a node for both the point restraints and the probe.
+half_cells = 6
+panel = mesh.rectangular_surface(
+    (-a, -a, 0.0), (a, a, 0.0), (2 * half_cells, 2 * half_cells), diagonal="alternate_i"
+)
 direction = (0.0, 1.0, 0.0)  # ply angle reference, along global y
 normal = (0.0, 0.0, 1.0)
 
@@ -60,6 +64,8 @@ if not (
 ):
     raise ValueError("Positive strain energy must equal half the applied work.")
 
+# Linear bending with dead pressure in +z. The target exceeds the thickness;
+# it checks the linear model, not the large-deflection response.
 w = float(results.probe(u, at=(0.0, 0.0, 0.0))[2])
 result.add_quantity("w_O", w, unit=system.length)
 result.check_quantity(

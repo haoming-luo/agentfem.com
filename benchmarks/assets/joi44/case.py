@@ -27,9 +27,11 @@ s1 = np.cross(n, [0.707, 0.707, 0.707])  # PERPENDICULAIRE
 law = interfaces.elastic_cohesive(
     normal_stiffness=4.2e20, tangential_stiffness=4.2e10, second_tangential_stiffness=3.0e5
 )
+delta_T = 1000.0  # K, same change for both representations
+opening_per_K = 2.5  # m/K, free relative motion along +z, not a bulk strain
 temperatures = constitutive.QuadratureField.create(face, name="DT", degree=2)
-temperatures.assign(np.full(temperatures.point_count, 1000.0))
-cells = results.cell_field_from_values(face, np.array([1000.0]), name="DT_cell")
+temperatures.assign(np.full(temperatures.point_count, delta_T))
+cells = results.cell_field_from_values(face, np.array([delta_T]), name="DT_cell")
 quantities, units_by_name = {}, {}
 for tag, dt in [("model", temperatures.function), ("mesh", cells)]:
     model = models.create(study=studies.static_solid(dimension=3), mesh=face, units=units.si())
@@ -39,7 +41,7 @@ for tag, dt in [("model", temperatures.function), ("mesh", cells)]:
         law,
         normal=n,
         tangent=s1,
-        normal_expansion=2.5,
+        normal_expansion=opening_per_K,
         measure=ufl.dx(domain=face, metadata={"quadrature_degree": 2}),
     )
     fixed, loaded = joint.components("negative"), joint.components("positive")
@@ -50,7 +52,7 @@ for tag, dt in [("model", temperatures.function), ("mesh", cells)]:
     np.testing.assert_allclose(traction[:, :2], 0.0, atol=1.0e-12)
     label = "THET_" + tag
     quantities[label], units_by_name[label] = peak, "Pa"
-    # Additional independent equilibrium check beyond the original THET test.
+    # Fixed deck controls: 2500 m free opening and ±4.2e24 N over 4 m².
     load = joint.thermal_load(dt)
     sides_load = results.nodal_loads(load).sum(axis=0)
     np.testing.assert_allclose(
@@ -74,6 +76,7 @@ result.add_quantities(quantities, units=units_by_name)
 for tag in ("model", "mesh"):
     result.check_quantity("THET_" + tag, expected=1.05e24, absolute_tolerance=1.05e20,
                           reference="joi44.dgibi: MAXI SI ABS")
+# Both routes contribute scalars. Only the last (cell-temperature) solve supplies fields.
 for name, expr in [
     ("Uminus", joint.trace("negative")),
     ("Uplus", joint.trace("positive")),

@@ -49,27 +49,36 @@ model.fix(u, on=lower, component=0)
 if os.getenv("SPLIT_LOADS", "1") == "1":
     model.traction((-S, 0.0), on=lower)
 model.traction((S, 0.0), on=upper)
+# The physical clock is in seconds. The load reaches S at the first sample,
+# 0.0001 s; the deck's closed form assumes full shear from t=0.
 times = np.r_[
     0.0001, 0.0002, 0.0003, np.arange(1, 11) * 0.02, np.arange(2, 6) * 0.2, np.arange(2, 21)
 ]
 if not (len(times) == 36):
     raise ValueError("Unexpected number of accepted times.")
 sub = int(os.getenv("CREEP_SUB", "1"))
+if sub < 1:
+    raise ValueError("CREEP_SUB must be positive.")
+# Only the increment grid uses fractions of the duration; solve(until=...) uses seconds.
+duration = 20.0
 grid = np.concatenate(
     [np.linspace(start, end, sub + 1)[1:] for start, end in zip(np.r_[0.0, times[:-1]], times)]
 )
 step = model.step(
     target=u,
     material=metal,
-    duration=20.0,
+    duration=duration,
     progress=False,
     amplitude=amplitudes.tabular([0.0, 1.0e-4, 1000.0], [0.0, 1.0, 1.0]),
-    incrementation=steps.at(*(grid / 20)),
+    incrementation=steps.at(*(grid / duration)),
     solver_options=solvers.newton(
         relative_tolerance=1.0e-9, absolute_tolerance=1.0e-5, maximum_iterations=35
     ),
 )
+# Q1 uses degree-2 quadrature. Average the raw tensor over the cell
+# before converting XY strain to engineering shear; stress stays in Pa.
 history = []
+active = 0
 for t in times:
     step.solve(until=float(t))
     gp = 2 * step.state.creep_strain.values[:, 0, 1].mean()
@@ -79,6 +88,8 @@ for t in times:
     total = displacement[:, 0].max()
     exact = np.sqrt(3.0) * A * (np.sqrt(3.0) * S) ** n * t**m
     internal = E / (2 * (1 + nu)) * (total - exact)
+    check_creep = gp > 0.1 * total
+    active += int(check_creep)
     history.append(
         (
             t,
@@ -87,10 +98,13 @@ for t in times:
             total,
             exact,
             internal,
-            abs(1 - exact / gp) if gp > 0.1 * total else 0.0,
+            abs(1 - exact / gp) if check_creep else 0.0,
             abs(1 - internal / shear),
         )
     )
+# A zero in the gated column can also mean "not sampled".
+if not active:
+    raise ValueError("No sample has creep shear above 10% of total engineering shear.")
 result = step.solve_result(output=run.artifact("final.xdmf"), strict_output=True)
 result.add_quantity("subdivisions", sub, unit="1")
 result.add_quantity("gamma_p_end", float(gp), unit="1")

@@ -17,8 +17,9 @@ from agentfem import (
 
 run = project.current_run()
 degree, n = 1, int(os.getenv("PATCH_N", "10"))
-E, nu, p, b = 2.0e11, 0.499, 1.0e5, 0.001
-L = 100.0
+E, nu = 2.0e11, 0.499
+L = 100.0  # m
+p, b = 1.0e5, 0.001  # compressive pressure [Pa], traction gradient factor [1/m]
 domain = mesh.rectangle((0.0, 0.0), (L, L), (n, n), cell_type="quadrilateral")
 model = models.create(
     study=studies.static_solid(dimension=2, assumption="plane_strain"),
@@ -52,6 +53,7 @@ result = model.step(target=u, K=K).solve_result(
 uy = float(results.probe(u, at=(L, L))[1])
 # Full 3D mean stress incl. sigma_zz; the Q4 centre gives the exact cell mean of div(u).
 mean = E / (3 * (1 - 2 * nu)) * ufl.div(u.value)
+# Compare the least compressive cell mean to -p. The minimum is diagnostic only.
 lo, hi = results.quadrature_extrema(mean, domain, degree=1)
 ref = L * L * p * b / (E / (2 * (1 + nu)))
 for name, value, target, unit in [("uy_corner", uy, ref, "m"), ("mean_stress_max", hi, -p, "Pa")]:

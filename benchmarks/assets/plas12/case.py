@@ -98,7 +98,11 @@ for T in temperatures_C:
         representation="integration_points",
         comm=domain.comm,
     )
+    # The area comparison uses |force|. Check the sign before taking the magnitude:
+    # the constrained pipe must be in compression at each positive heating station.
     force = A * axial.mean
+    if T > 0.0 and not force < 0.0:
+        raise ValueError(f"Expected axial compression during restrained heating at {T:g} °C.")
     # Benchmark reference: direct interpolation in total strain on the same
     # tensile data, independent of the FE integration but not a second experiment.
     reference = (1.0 - T / 1000.0) * np.interp(a * T, e, s)

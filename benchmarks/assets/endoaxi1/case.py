@@ -17,7 +17,7 @@ from agentfem import (
 run = project.current_run()
 width, length = 0.003, 0.030
 # Meridian (r,z): width is radius; stress order r,theta,z.
-axial = 2  # axial stress index; vertical displacement component is 1 in both studies
+axial = 2  # Szz is component 2 of (r,theta,z); Uz is component 1 of (r,z).
 domain = mesh.rectangle((0.0, 0.0), (width, length), (1, 3), cell_type="quadrilateral")
 # All integration points and the first-point gauge must be on this one rank.
 if domain.comm.size != 1:
@@ -105,7 +105,9 @@ for travel, load in zip(travel_mm, factors):
     if not np.isfinite(P).all() or P.max() >= onset:
         raise ValueError("Outside the undamaged branch; use a coupled damage law.")
     undamaged_D = 0.0
-    axial_stress = S[:, axial, axial]  # first integration point + uniformity checks
+    # The gauge uses the first point. The last columns are diagnostics:
+    # range of Szz and max |Srr| over all points, not a hoop-stress test.
+    axial_stress = S[:, axial, axial]
     history.append(
         [
             travel,

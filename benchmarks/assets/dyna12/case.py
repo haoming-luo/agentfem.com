@@ -33,7 +33,8 @@ def extension(v):
 
 K = operators.from_ufl(E * A * extension(u.trial) * extension(u.test) * ufl.dx, name="axial")
 M = operators.from_ufl(rho * A * ufl.dot(u.trial, u.test) * ufl.dx, name="consistent_translations")
-# Symmetric trapezoid. Impulse = thrust × (plateau + two half ramps).
+# Start the unsupported rod at rest. Only the +Y base thrust changes
+# its total momentum. Impulse = thrust × (plateau + two half ramps).
 rise, hold = 0.0125, 1.0
 pulse = amplitudes.tabular(
     [0.0, rise, rise + hold, 2 * rise + hold, 3.0], [0.0, 1.0, 1.0, 0.0, 0.0]
@@ -96,7 +97,10 @@ for i, (station, ref) in enumerate(stations, 1):
         absolute_tolerance=0.05 * ref,
         reference="dyna12.dgibi",
     )
-    # Independent rigid-body translation after the pulse; the elastic motion cancels.
+    # The full impulse applies only after the falling ramp. The centroid
+    # cancels elastic motion and retains the drift from zero initial velocity.
+    if station < 2 * rise + hold:
+        raise ValueError("The centroid reference requires a completed thrust pulse.")
     translation = impulse * (station - pulse_centroid) / (rho * A * length)
     if not (
         np.isclose(dynamics.at_station(t, centroid, station), translation, atol=1.0e-9, rtol=0)

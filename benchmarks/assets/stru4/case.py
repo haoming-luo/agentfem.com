@@ -19,7 +19,9 @@ refine = int(os.environ.get("PIPE_REFINE", "1"))
 if refine < 1:
     raise ValueError("PIPE_REFINE must be a positive integer.")
 
-E, nu, ro, ri, R = 2.0e11, 0.3, 0.01, 0.008, 3.0
+E, nu = 2.0e11, 0.3
+ro, ri, R = 0.01, 0.008, 3.0  # m: section radii and bend radius
+fx, fy, mz = 10.0, 5.0, 8.0  # N, N, N m at the free end
 theta = np.linspace(0.0, np.pi / 2, 20 * refine + 1)
 xy = R * np.column_stack((np.sin(theta), np.cos(theta)))
 
@@ -40,7 +42,6 @@ pipe = operators.PlanarPipe(
 )
 # B at (R, 0) carries a global force and a positive counterclockwise couple.
 end = mesh.face(domain, axis="y", value=0.0, tag=2)
-fx, fy, mz = 10.0, 5.0, 8.0
 load = operators.planar_frame_load(q.test, on=end, force=(fx, fy), moment=mz)
 
 step = model.step(target=q, K=pipe.stiffness(q.trial, q.test), F=load)
@@ -68,9 +69,11 @@ if not (answer.quantity("relative_force_balance_error") < 1.0e-7):
 if not (answer.quantity("relative_moment_balance_error") < 1.0e-7):
     raise ValueError("Unbalanced moment.")
 
-# Official ideal curved-beam solution uses a rounded inertia.
+# The ideal curved-beam reference fixes I to the rounded value for 10/8 mm radii.
+# A different cross-section needs a new reference, even at the same bend radius.
+deck_inertia = 4.637e-9  # m^4
 pi = np.pi
-B = E * 4.637e-9
+B = E * deck_inertia
 target = [
     R**2 / (4 * B) * (fx * pi * R + 2 * fy * R + 4 * mz),
     R**2 / (4 * B) * (2 * fx * R + (3 * pi - 8) * fy * R + 2 * (pi - 2) * mz),

@@ -1,6 +1,7 @@
 """Contact2Djeufaible: frictionless compression of a plane-stress square against a fixed floor.
 
-Consistent deck units. The 5-division support is flat and rigid. Use its
+Deck scales: length L, stress P, penalty P/L, floor force per depth P L.
+The 5-division support is flat and rigid. Use its
 analytical plane, offset by JEU, over the complete footprint. A unilateral
 surface penalty approximates the hard constraint. This checks the response,
 not Cast3M's weak IMPO MAIL FAIB pairing on nonmatching meshes.
@@ -48,8 +49,10 @@ base = mesh.face(domain, axis="y", value=bottom, name="base", tag=4)
 model.fix(u, on=left, component="x", name="guide_x")
 model.prescribe(u, -travel, on=top, component="y", name="crosshead")
 
-# JEU shifts the obstacle; the lower face can still lift off.
-plane = boundary_models.rigid_plane(point=(0.0, floor + jeu), normal=(0.0, 1.0))
+# Positive JEU raises the plane; separation remains possible.
+contact_y = floor + jeu
+clearance = bottom - floor - jeu
+plane = boundary_models.rigid_plane(point=(0.0, contact_y), normal=(0.0, 1.0))
 # Enforce the mean gap on each straight edge, not pointwise contact.
 model.rigid_obstacle_contact(
     on=base, surface=plane, penalty=penalty, gap_sampling="edge_average", name="floor"
@@ -68,16 +71,17 @@ result = step.solve_result(output=run.artifact("compression.xdmf"), strict_outpu
 X, U = results.nodal_values(u)
 if len(X) != (n + 1)**2:
     raise ValueError("This comparison requires the complete nodal field on one rank.")
+# Penetration monitors the lowest node, not the edge average used for contact.
 minimum = (X[:, -1] + U[:, -1]).min()
 reaction = results.contact_resultant(result, name="floor")[-1]
 S = constitutive.elasticity.stress(u, elastic, study=study)
 positions, sigma = results.sample_quadrature(S, degree=2, flat=True)
 
 # Independent nominal uniaxial solution (unchanged under altered loads).
-free_travel = 1.0e-4
+deck_bottom, free_travel = 1.0, 1.0e-4
 strain = (deck_travel - free_travel) / side
 Uref = nu * strain * (X - X.min(axis=0))
-Uref[:, 1] = -free_travel - strain * (X[:, 1] - 1.0)
+Uref[:, 1] = -free_travel - strain * (X[:, 1] - deck_bottom)
 target = -young * strain
 ref_stress = np.zeros((2, 2))
 ref_stress[-1, -1] = target
@@ -92,8 +96,8 @@ guard = max(
     err_u + err_s + abs(minimum - floor - jeu) / deck_travel, abs(reaction / target_force - 1.0)
 )
 result.add_quantities({
-    "press_travel": travel, "effective_gap": bottom-floor-jeu, "normal_reaction": reaction,
-    "penetration": max(0., floor+jeu-minimum), "min_height": minimum, "penalty": penalty,
+    "press_travel": travel, "effective_gap": clearance, "normal_reaction": reaction,
+    "penetration": max(0., contact_y - minimum), "min_height": minimum, "penalty": penalty,
     "mean_normal_stress": sigma[:, -1, -1].mean(), "err_u": err_u, "err_s": err_s, "err0": err0, "guard": guard,
 })
 result.metadata["scope"] = "Q1 bulk, analytical rigid plane plus JEU, unilateral penalty; no discrete weak IMPO MAIL coupling."

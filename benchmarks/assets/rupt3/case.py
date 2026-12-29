@@ -21,8 +21,9 @@ a, W, H = 0.100, 0.200, 0.600
 E, nu, p = 2.0e11, 0.30, 1.0e7
 da = float(os.getenv("CRACK_DELTA_MM", "0")) * 0.001
 a += da
-if not 0.04 < a < W - 0.04:
-    raise ValueError("The 40 mm contour must clear both sides of the plate.")
+radii = (0.02, 0.03, 0.04)  # m from the shifted tip
+if not max(radii) < a < W - max(radii):
+    raise ValueError("The outer J contour must clear both sides of the plate.")
 n = 12 * int(os.environ.get("CRACK_REFINE", "1"))
 if n < 12:
     raise ValueError("CRACK_REFINE must be a positive integer.")
@@ -61,7 +62,7 @@ paths = fracture.dolfinx_j_integral_paths(
     sigma,
     u.value,
     tip=crack.tip("edge:end"),
-    integration_radii=(0.02, 0.03, 0.04),
+    integration_radii=radii,
     symmetry_factor=2,
     face_tractions=(),
 )
@@ -73,6 +74,7 @@ J = np.asarray(rings["J"])
 if np.any(J <= 0):
     raise ValueError("Expected positive energy release.")
 K = np.sqrt(E * J / (1 - nu**2)) * (0.001**1.5) / 10
+# The shared axis_term column is zero for this planar calculation.
 result.add_table("contours", run.artifact("J.csv"),
     np.c_[rings["integration_radii"], rings["bulk"], rings["correction"], rings["face_work"], J, K],
     columns="R_m,bulk,axis_term,lip_term,J_N_per_m,K_original")

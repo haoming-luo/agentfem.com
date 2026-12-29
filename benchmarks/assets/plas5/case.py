@@ -49,9 +49,13 @@ for i, axis in enumerate(("x", "y")):
 step = model.step(
     target=u, material=law, incrementation=steps.fixed(2), quadrature_degree=2, progress=False
 )
+# Both samples use the first stress point. The _1 quantities report
+# half travel (+0.15 mm per edge); only the final plateau is checked.
 step.solve(until=0.5)
 first = step.response.cauchy_stress.values[0].copy()
 result = step.solve_result(output=run.artifact("final.xdmf"), strict_output=True)
+# Sxx = Syy = s > 0, Szz = 0 gives tr(S) = 2s and von Mises = s.
+# The ultimate surface checks KL, not the initial threshold K.
 ref = KL / (2.0 * eta + mu)
 final = step.response.cauchy_stress.values[0]
 for i, key in enumerate(("sxx", "syy")):

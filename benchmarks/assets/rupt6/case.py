@@ -16,6 +16,7 @@ from agentfem import (
 
 run = project.current_run()
 E, nu, a, R, H = 20000.0, 0.3, 8.0, 100.0, 100.0
+top_lift = 1.0  # mm, imposed +z displacement on the upper end, not the crack opening
 sectors = int(os.getenv("SECTORS", "6"))
 n = int(os.getenv("NR", "6"))
 if sectors < 2 or sectors % 2 or n < 1:
@@ -46,7 +47,7 @@ outer = mesh.boundary(
     d, lambda x: np.isclose(x[2], 0.0) & (np.hypot(x[0], x[1]) >= a - 1e-7), tag=3
 )
 m.fix(u, on=outer, component=2)
-m.fix(u, on=mesh.face(d, axis="z", value=H, tag=4), component=2, value=1.0)
+m.fix(u, on=mesh.face(d, axis="z", value=H, tag=4), component=2, value=top_lift)
 result = m.step(target=u).solve_result(output=run.artifact("penny.xdmf"), strict_output=True)
 # Local virtual crack extension: two angular quadratic hat functions
 # on the first sector. Divide the work by the weighted front length.
@@ -96,5 +97,6 @@ for label, angle, tol in [("corner", 0.0, 0.055), ("mid", np.pi / 4 / sectors, 0
     result.add_quantity("SIF_" + label, value, unit="daN/mm^1.5")
     result.check_quantity("SIF_" + label, name="opening_" + label, expected=reference_K,
                           absolute_tolerance=float(np.nextafter(tol * value, 0.0)), reference="rupt6 SIF; absolute rather than signed error")
+# theta [rad] from +x; r [mm] measured inward from the front; full two-lip gap [mm].
 result.add_table("lip", run.artifact("lip.csv"), stations, columns="theta,r,opening")
 run.publish(result)

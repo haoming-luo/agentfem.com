@@ -15,6 +15,7 @@ from agentfem import (
 )
 
 # Three planes of symmetry; the opposite three move by the same amount.
+# val is the signed travel of each moving face in mm per unit load parameter.
 size, end, count, val = (1.0, 1.0, 1.0), 200.0, 20, -2.664328e-5
 # Reference labels sxx_200 and evp_200 are defined for this unit cube only.
 if size != (1.0, 1.0, 1.0) or end != 200.0 or val >= 0.0:

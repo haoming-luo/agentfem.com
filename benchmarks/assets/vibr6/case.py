@@ -16,6 +16,7 @@ from mpi4py import MPI
 
 run = project.current_run()
 result = results.SimulationResult("vibr6")
+# SI: L and R in m, E in Pa, rod and fluid densities in kg/m³.
 L, R, E, nu, rho, fluid = 2.0, 0.010, 1.0e10, 0.0, 4000.0, 1000.0
 A, I = np.pi * R**2, np.pi * R**4 / 4
 added = fluid * A
@@ -37,6 +38,8 @@ model.fix(q, location=lambda X: np.ones(X.shape[1], dtype=bool), components=(0, 
 model.fix(q, location=lambda X: np.isclose(abs(X[0]), L / 2), components=(2,))
 rest = model.step(target=q, K=K, M=M, modes=5)
 speeds = np.arange(0.0, 121.0, 1.0)
+# The rest mass already includes the fluid. For flow V along +x, the
+# extra inertia per length is added × (2V w_xt + V² w_xx), w = Uz.
 scan = dynamics.axial_flow_spectrum(rest, speeds=speeds, added_mass=added)
 # Report the midpoint of the first divergence bracket, not the closed-form estimate.
 bracket = scan.divergence_bracket(growth_floor=1.0e-10, frequency_tolerance=1.0e-5)
@@ -50,7 +53,8 @@ for i, mode in enumerate(scan.displacement.transpose(2, 0, 1), 1):
 result.add_quantity("v_crit", vcrit, unit="m/s")
 result.add_quantity("v_theory", np.pi / L * np.sqrt(E * I / added), unit="m/s")
 result.add_quantity("bracket", bracket.tolist(), unit="m/s")
-# Keep real and imaginary frequencies for every branch throughout the sweep.
+# With exp(i 2π f t), Im(f) < 0 means growth. Divergence also requires
+# Re(f) near zero. The columns are sorted at each speed, not tracked modes.
 frequencies = scan.frequencies
 result.add_table(
     "complex_modes",

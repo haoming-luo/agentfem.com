@@ -48,19 +48,25 @@ model.traction((0.0, 0.0, sigma0), on=top)
 
 # PROG ... PAS rounds the step count then spaces samples to include both limits.
 times = np.r_[0.05, 0.1, 0.15, 0.2, np.linspace(0.3, 1.0, 5), np.linspace(1.2, 50.0, 50)]
+# The traction reaches its plateau at 0.01 s, before the first solve at
+# 0.05 s. The reference assumes full stress from t=0. Only steps.at uses
+# fractions of the duration; the amplitude and solve(until=...) use seconds.
+duration = 50.0
 step = model.step(
     target=u,
     material=metal,
-    duration=50.0,
+    duration=duration,
     quadrature_degree=2,
     progress=False,
     amplitude=amplitudes.tabular([0.0, 0.01, 1000.0], [0.0, 1.0, 1.0]),
-    incrementation=steps.at(*(times / 50.0)),
+    incrementation=steps.at(*(times / duration)),
     solver_options=solvers.newton(relative_tolerance=1.0e-10, absolute_tolerance=1.0e-7),
 )
 history = []
 for t in times:
     step.solve(until=float(t))
+    # Compare the first Gauss point with the law. The ranges below
+    # span the whole cell; total strain comes from top corner travel.
     creep = step.state.creep_strain.owned_values[:, 2, 2]
     stress = step.state.stress.owned_values[:, 2, 2]
     total = results.probe(u, at=(0.0, 0.0, L))[2] / L

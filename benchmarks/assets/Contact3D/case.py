@@ -1,6 +1,7 @@
 """Contact3D: frictionless compression of a cube against a fixed floor.
 
-Consistent deck units. The 5 x 5-division support is flat and rigid. Use its
+Deck scales: length L, stress P, penalty P/L, floor resultant P L².
+The 5 x 5-division support is flat and rigid. Use its
 analytical plane, offset by JEU, over the complete footprint. A unilateral
 surface penalty approximates the hard constraint. This checks the response,
 not Cast3M's strong IMPO MAIL pairing on nonmatching meshes.
@@ -52,8 +53,10 @@ model.fix(u, on=left, component="x", name="guide_x")
 model.fix(u, on=front, component="y", name="guide_y")
 model.prescribe(u, -travel, on=top, component="z", name="crosshead")
 
-# JEU shifts the obstacle; the lower face can still lift off.
-plane = boundary_models.rigid_plane(point=(0.0, 0.0, floor + jeu), normal=(0.0, 0.0, 1.0))
+# Positive JEU raises the plane; separation remains possible.
+contact_z = floor + jeu
+clearance = bottom - floor - jeu
+plane = boundary_models.rigid_plane(point=(0.0, 0.0, contact_z), normal=(0.0, 0.0, 1.0))
 model.rigid_obstacle_contact(on=base, surface=plane, penalty=penalty, name="floor")
 step = model.step(
     target=u,
@@ -78,17 +81,19 @@ positions, sigma = results.sample_quadrature(F * S * F.T / ufl.det(F), degree=2,
 _, original = results.sample_quadrature(S, degree=2, flat=True)
 
 # Independent nominal uniaxial solution (unchanged under altered loads).
-free_travel = 0.1
+deck_bottom, free_travel = 0.1, 0.1
 strain = (deck_travel - free_travel) / side
 Uref = nu * strain * (X - X.min(axis=0))
 # The original reference uses z = 0.1 even when JEU changes the bottom.
-Uref[:, 2] = -free_travel - strain * (X[:, 2] - 0.1)
+Uref[:, 2] = -free_travel - strain * (X[:, 2] - deck_bottom)
 target = -young * strain * (1.0 - strain) / (1.0 + nu * strain) ** 2
 ref_stress = np.zeros((3, 3))
 ref_stress[-1, -1] = target
 err_u = abs(U - Uref).max() / abs(Uref).max()
 err_s = abs(sigma - ref_stress).max() / abs(target)
-raw_err0 = floor - minimum + err_u + err_s
+# The deck adds the signed offset from the unshifted floor.
+deck_offset = floor - minimum
+raw_err0 = deck_offset + err_u + err_s
 result.add_quantity("raw_err0", raw_err0)
 err0 = max(0.0, raw_err0)
 limit = 1.0e-4
@@ -99,8 +104,8 @@ guard = max(
     err_u + err_s + abs(minimum - floor - jeu) / deck_travel, abs(reaction / target_force - 1.0)
 )
 result.add_quantities({
-    "press_travel": travel, "effective_gap": bottom-floor-jeu, "normal_reaction": reaction,
-    "penetration": max(0., floor+jeu-minimum), "min_height": minimum, "penalty": penalty,
+    "press_travel": travel, "effective_gap": clearance, "normal_reaction": reaction,
+    "penetration": max(0., contact_z - minimum), "min_height": minimum, "penalty": penalty,
     "mean_normal_stress": sigma[:, -1, -1].mean(), "err_u": err_u, "err_s": err_s, "err0": err0, "guard": guard,
 })
 result.metadata["scope"] = "Q1 bulk, analytical rigid plane plus JEU, unilateral penalty; no discrete strong IMPO MAIL coupling."

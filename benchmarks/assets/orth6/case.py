@@ -15,6 +15,8 @@ from agentfem import (
 
 run = project.current_run()
 n, angle = 10, 30.0
+if n < 2 or n % 2:
+    raise ValueError("Use an even division count: the stress probe E needs four adjoining cells.")
 domain = mesh.rectangle((-0.5, -0.5), (0.5, 0.5), (n, n), cell_type="quadrilateral")
 model = models.create(
     study=studies.static_solid(dimension=2, assumption="plane_stress"),
@@ -27,7 +29,7 @@ lamina = constitutive.orthotropic_plane_stress_2d(
 )
 ply = model.material(lamina, orientation=materials.MaterialFrame.from_angle(angle))
 model.fix(u, on=mesh.face(domain, axis="x", value=-0.5, tag=1))
-# Consistent nodal forces on 10 Q1 edges: 50 kN at ends, 100 kN at interior nodes.
+# At n=10 the +x traction gives 50 kN at the ends and 100 kN at interior nodes.
 model.traction((1.0e6, 0.0), on=mesh.face(domain, axis="x", value=0.5, tag=2))
 result = model.step(target=u).solve_result(output=run.artifact("results.xdmf"), strict_output=True)
 

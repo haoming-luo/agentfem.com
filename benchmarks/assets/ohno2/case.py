@@ -30,8 +30,10 @@ if not np.isfinite(loads).all() or np.any(loads <= 0.0) or np.any(np.diff(loads)
 study = studies.static_solid(dimension=2, assumption="axisymmetric")
 result = results.SimulationResult("Ohno default ramp: elastic branch only")
 
-# One radial QUA8 across thickness; total ring force at top mid-edge node.
-domain = mesh.rectangle((R, 0.0), (R + h, L), (1, 200), cell_type="quadrilateral")
+# One QUA8 through the thickness. Apply the total outward radial ring
+# force at the top mid-edge node; do not multiply F by circumference.
+axial_cells = 200
+domain = mesh.rectangle((R, 0.0), (R + h, L), (1, axial_cells), cell_type="quadrilateral")
 model = models.create(mesh=domain, study=study, units=units.si())
 u = model.field(fields.displacement(domain, element=elements.quad8_displacement_element()))
 mat = model.material(constitutive.isotropic_elastic(young=E, poisson=nu, density=7800.0))
@@ -53,8 +55,10 @@ g = (np.polynomial.legendre.leggauss(3)[0] + 1) / 2
 points = np.array([(i, j) for i in g for j in g])
 # QUA8: inspect all nine Gauss sites per cell, without nodal averaging.
 sigma = results.sample_cell_points(vm, reference_points=points)
-np.testing.assert_equal(sigma.shape, (200, 9))
-np.testing.assert_equal(results.dof_statistics(u)["dof_count"], 2 * 1003)
+np.testing.assert_equal(sigma.shape, (axial_cells, 9))
+# Three nodes on the first cross-section; each new cell adds two
+# longitudinal midsides and three nodes on the next cross-section.
+np.testing.assert_equal(results.dof_statistics(u)["dof_count"], 2 * (3 + 5 * axial_cells))
 
 # Independently discretized cylindrical shell, original reference radius R.
 z = np.linspace(0.0, L, 401)

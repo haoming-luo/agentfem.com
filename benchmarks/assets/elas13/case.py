@@ -19,6 +19,8 @@ run = project.current_run()
 L, E, nu, A, I, J = np.pi * np.sqrt(10.0) / 2, 2.0e11, 0.3, 1000.0, 0.0001, 1000.0
 n = 8 * int(os.getenv("REFINE", "1"))
 h, G = L / n, E / (2 * (1 + nu))
+# Foundation modulus k in N/m² gives k*h N/m per interior node.
+# q and P act along −y; end couples are −M at A and +M at B about z.
 k, q, P, M = 840000.0, -5000.0, -10000.0, 15000.0
 nodes = np.linspace(-L / 2, L / 2, n + 1)
 line = mesh.polyline(np.column_stack((nodes, np.zeros((n + 1, 2)))))
@@ -88,5 +90,5 @@ for key, ref in (
     ("elastic_support_force_resultant", -k * np.dot(w, np.r_[0.5, np.ones(n - 1), 0.5]) * h),
 ):
     if not (np.isclose(result.quantity(key)[1], ref, rtol=1.0e-10)):
-        raise ValueError("The measured component differs from the reference.")
+        raise ValueError(f"{key}: the y component differs from {ref:g} N.")
 run.publish(result)

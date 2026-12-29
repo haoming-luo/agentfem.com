@@ -16,13 +16,15 @@ from agentfem.results.output import attach_result_field_output
 
 run = project.current_run()
 d = 2
-face = mesh.polyline([[0.0, 0.0], [2.0, 0.0]])
+length = 2.0  # m along x; the plane-stress joint has unit depth
+face = mesh.polyline([[0.0, 0.0], [length, 0.0]])
 model = models.create(
     study=studies.static_solid(dimension=2, assumption="plane_stress"), mesh=face, units=units.si()
 )
 n, t = [0.0, 1.0], [1.0, 0.0]
 law = interfaces.elastic_cohesive(normal_stiffness=4.2e10, tangential_stiffness=4.2e8)
-force, area = np.array([0.0, 1.0e5]), 2.0
+force = np.array([0.0, 1.0e5])  # N, opening in +y
+area = length * 1.0  # m²
 probe = [0.0, 0.0]  # A1
 targets, tol = [("ux_A1", 0.0), ("uy_A1", 1.190476e-6)], 1.0e-4
 
@@ -31,8 +33,7 @@ pair = model.field(fields.vector_unknown(face, dim=2 * d, name="Pair"))
 joint = operators.elastic_joint(pair, law, normal=n, tangent=t)
 fixed, loaded = joint.components("negative"), joint.components("positive")
 model.fix(pair, location=mesh.everywhere(), components=fixed)
-# On one affine segment or square the constant traction has the same
-# consistent nodal vector as equal division of FORCE among the end nodes.
+# Uniform traction on this segment gives half the total force at each end.
 F = joint.traction_load(force / area, side="positive")
 nodal = results.nodal_loads(F)
 np.testing.assert_allclose(nodal[:, fixed], 0.0, atol=1.0e-12)

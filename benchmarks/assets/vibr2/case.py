@@ -1,4 +1,5 @@
-"""vibr2: five curved QUA8 cells, axisymmetric sector and 39 homogeneous constraints."""
+"""Free radial vibration of a hollow sphere in SI, represented by a meridian
+sector with five curved QUA8 cells and 39 homogeneous constraints."""
 
 import numpy as np
 import ufl
@@ -39,11 +40,12 @@ grid = mesh.mapped_grid(
 study = studies.modal_solid(dimension=2, assumption="axisymmetric")
 model = models.create(mesh=grid, study=study, units=units.si())
 u = model.field(fields.displacement(grid, element=elements.quad8_displacement_element()))
-mat = constitutive.isotropic_elastic(young=2.0e11, poisson=0.3, density=8000.0)
+rho = 8000.0  # kg/m³
+mat = constitutive.isotropic_elastic(young=2.0e11, poisson=0.3, density=rho)
 model.material(mat)
 K = operators.stiffness_operator(u, mat, study=study, measure=ufl.dx(degree=4))
 r = ufl.SpatialCoordinate(grid)[0]
-M = operators.mass_operator(u, density=8000.0 * 2 * np.pi * r, measure=ufl.dx(degree=4))
+M = operators.mass_operator(u, density=rho * 2 * np.pi * r, measure=ufl.dx(degree=4))
 step = model.step(target=u, K=K, M=M, modes=5)
 
 
@@ -100,7 +102,8 @@ for i, (actual, target) in enumerate(zip(basis.frequencies, refs, strict=True), 
         name, expected=target, absolute_tolerance=0.02 * target, reference="vibr2.dgibi"
     )
 
-# Q8 includes the edge midpoints. Pair both displacement directions with the same coordinates.
+# Q8 includes edge midpoints. Store mass-normalized cylindrical (ur, uz)
+# components at the same (r, z) nodes, not spherical radial amplitudes.
 rz, displacement = basis.nodal_values(u)
 result.add_table(
     "modes",

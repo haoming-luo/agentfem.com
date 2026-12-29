@@ -20,12 +20,19 @@ from agentfem import (
 run = project.current_run()
 a, W, H = 100.0, 200.0, 400.0
 E, nu, alpha = 20000.0, 0.3, 5.0e-6
+stress_free_K, rise_K = 273.15, 100.0  # reference and temperature rise per a mm
 Eprime, unit, eunit = E / (1 - nu**2), "daN/mm^1.5", "daN"
+# Fixed 100 K reference for the nominal half-width edge crack.
 ref = 0.514 * E * alpha * 100.0 * np.sqrt(np.pi * a) / (1 - nu)
 tol, reference = 0.05, "rupt2: shape factor F=0.514"
 da = float(os.getenv("DA", "0"))
-tip = a + da
+tip = a + da  # mm; DA moves the tip, not the imposed temperature profile
+radii = a * np.array([0.3, 0.5, 0.7])
+if not max(radii) < min(tip, W - tip, H):
+    raise ValueError("The outer J contour must clear the plate sides and top.")
 n = 16 * int(os.getenv("REFINE", "1"))
+if n < 16:
+    raise ValueError("REFINE must be a positive integer.")
 xx = mesh.graded_axis([0, tip, W], [n, 2*n], bias=["end", "start"])
 yy = mesh.graded_axis([0, a, H], [n, 2*n], bias=["start", "start"])
 domain = mesh.mapped_grid(axes=(xx, yy), cell_type="quadrilateral")
@@ -41,7 +48,7 @@ mat = constitutive.thermoelastic(
     young=E,
     poisson=nu,
     thermal_expansion=alpha,
-    reference_temperature=273.15,
+    reference_temperature=stress_free_K,
     density=1.0,
     specific_heat=1.0,
     conductivity=1.0,
@@ -50,13 +57,13 @@ model.material(mat)
 model.fix(u, on=top, component=1)
 model.fix(u, location=lambda X: np.isclose(X[0], W) & np.isclose(X[1], H), component=0)
 T = fields.temperature(domain, degree=1)
-T.value.interpolate(lambda X: 273.15 + 100.0 * (X[0] - a) / a)
+T.value.interpolate(lambda X: stress_free_K + rise_K * (X[0] - a) / a)
 model.eigenstrain(eigenstrains.thermal(T))
 result = model.step(target=u).solve_result(output=run.artifact("plate.xdmf"), strict_output=True)
 g = ufl.grad(u.value)
 s = constitutive.thermoelastic_stress(u.value, T.value, mat, study=model.study)
 # Out-of-plane mechanical strain includes -alpha*dT. Keep full trace for thermal work.
-eth = alpha * (T.value - 273.15)
+eth = alpha * (T.value - stress_free_K)
 szz = nu * ufl.tr(s) - E * eth
 trace3 = ufl.tr(s) + szz
 energy = 0.5 * (ufl.inner(s, ufl.sym(g)) - eth * trace3)
@@ -67,16 +74,17 @@ paths = fracture.dolfinx_j_integral_paths(
     s,
     u.value,
     tip=crack.tip("slit:end"),
-    integration_radii=a * np.array([0.3, 0.5, 0.7]),
+    integration_radii=radii,
     symmetry_factor=2.0,
     strain_energy_density=energy,
-    source_density=trace3 * alpha * (100.0 / a),
+    source_density=trace3 * alpha * (rise_K / a),
 )
 rings = fracture.j_integral_summary(paths)
 J = np.asarray(rings["J"])
 if np.any(J <= 0):
     raise ValueError("Expected positive energy release.")
 K = np.sqrt(Eprime * J)
+# Contour radii and front position in mm; J terms in daN/mm. Energy is per unit depth.
 result.add_table("rings", run.artifact("rings.csv"),
                  np.c_[rings["integration_radii"], rings["bulk"], rings["correction"], J, K],
                  columns="R,bulk,thermal,J,K")
@@ -84,7 +92,7 @@ result.add_quantity("K1", K.mean(), unit=unit)
 result.add_quantity("half_energy", float(results.integral(energy, measure=dx)), unit=eunit)
 result.add_quantity("front_radius", tip)
 if da == 0.0:
-    # The printed K1 is the mean, but the deck gate applies to EVERY ring.
+    # K1 is the mean; the nominal comparison must pass on every ring.
     result.add_verification(
         verification.report(
             *[

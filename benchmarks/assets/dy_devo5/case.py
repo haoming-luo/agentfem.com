@@ -17,6 +17,7 @@ from mpi4py import MPI
 
 run = project.current_run()
 result = results.SimulationResult("dy_devo5")
+# SI: length in m, E in Pa, density in kg/m³ and spring stiffness in N/m.
 L, E, nu, rho, A, I, J = 50.0, 1.0e6, 0.3, 0.1, 1.0, 10.0, 1.0
 # Generalized beam coordinates in global axes: only UY and RZ are active.
 UX, UY, UZ, RX, RY, RZ = range(6)
@@ -48,7 +49,8 @@ model.fix(q, location=lambda X: np.isclose(X[0], L), components=(RZ,))
 # There are two supported modes in the requested band; reject a different count.
 modal = model.step(target=q, K=K + spring, M=M, modes=2)
 x = ufl.SpatialCoordinate(domain)[0]
-load = operators.from_ufl((-2 * x / L) * q.test[UY] * ufl.dx, name="triangular_load")
+tip_intensity = -2.0  # N/m along Y at P2; zero at the spring
+load = operators.from_ufl((tip_intensity * x / L) * q.test[UY] * ufl.dx, name="triangular_load")
 pulse = dynamics.project_modal_load(modal, load, frequencies_hz=(0.0, 5.0))
 # Probe P2: signed vertical translation at the rotation-guided end.
 P2 = dynamics.nodal_projection(q, (L, 0.0, 0.0), np.eye(6)[UY])
@@ -65,6 +67,7 @@ result.add_quantity(
     "modal_residues", ((P2 @ pulse.basis.modes) * pulse.force).tolist(), unit="m/s^2"
 )
 
+# Start both modal coordinates at rest at zero displacement.
 # Ramp to full load over 1 s, then remove it over 0.025 s.
 dt, count = 0.025, 80
 clock = np.arange(count + 1) * dt

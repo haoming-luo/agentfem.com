@@ -26,6 +26,7 @@ model = models.create(
     units=units.si(),
 )
 sigma_y = 100.0e6
+tip_travel = 0.1  # m along +z
 model.material(
     constitutive.J2LinearIsotropicHardening(
         young=210.0e9, poisson=0.0, yield_stress=sigma_y, hardening_modulus=0.0
@@ -33,13 +34,15 @@ model.material(
 )
 shell = operators.plastic_shell(model, interpolation="DKT", thickness=thickness, layers=7)
 
-# The original support leaves Rx free. The far edge reaches Uz = 0.1 m.
+# The original support leaves Rx free. Prescribe Uz along the entire far edge.
 root = mesh.face(domain, axis="x", value=0.0, tag=1)
 tip = mesh.face(domain, axis="x", value=length, tag=2)
 model.fix(shell.displacement, on=root, components=("x", "y", "z"), name="support")
 model.fix(shell.rotation, on=root, components=("y", "z"), name="root_rotation")
-drive = model.fix(shell.displacement, on=tip, component="z", value=0.1, name="tip")
+drive = model.fix(shell.displacement, on=tip, component="z", value=tip_travel, name="tip")
 
+# This clock parametrizes a quasi-static ramp. Keep the plastic state
+# between increments; neither inertia nor a rate law uses the duration.
 step = model.step(
     target=shell,
     amplitude=amplitudes.ramp(),
@@ -49,7 +52,8 @@ step = model.step(
 )
 result = step.solve_result(output=run.artifact("series.xdmf"), strict_output=True)
 
-# Original end-force check against the fully plastic asymptotic limit.
+# Sum the tip actuator forces on the shell (+z) at the last accepted increment.
+# Compare the force with the fully plastic moment capacity divided by the span.
 force = step.reaction(drive)
 limit = sigma_y * thickness**2 * width / (4 * length)
 result.add_quantity("F_end", force, unit="N")

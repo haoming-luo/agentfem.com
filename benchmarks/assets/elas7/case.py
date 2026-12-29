@@ -16,7 +16,8 @@ run = project.current_run()
 R = np.sqrt(0.5)
 E, nu, t, p = 210.0e9, 0.3, 0.01, 1.0e6
 
-# A-C-D cylinder and the spherical arc B-C share all three unknowns at C.
+# The cylinder and cap share ur, uz and rotation at C. Each straight
+# meridian segment has linear tangential and cubic normal displacement.
 # The original K=1 spacing gives 8 + 8 + 9 straight meridional intervals.
 z = mesh.graded_axis([0.0, 0.875, 1.125, 2.0], (4, 8, 4), bias=("uniform", "uniform", "uniform"))
 # Exclude the endpoint at 45°: that station is the existing cylinder node C.
@@ -56,6 +57,8 @@ result = model.step(target=section, K=K, F=F).solve_result(
 
 # Probe the C-D side only. Outgoing tangent points up, positive normal is radial.
 outer = results.line_shell_section(K, section, at=C, toward=D, layer=1.0, load=F)
+# LE9 uses the linear L² fit of axial Gauss stresses evaluated at C.
+# The raw endpoint and end-force recovery below are diagnostics only.
 sigma = float(outer.stress[0]) / 1.0e6
 result.add_quantity("szz_C", sigma, unit="MPa")
 result.add_quantity("szz_direct", float(outer.direct_stress[0]) / 1.0e6, unit="MPa")

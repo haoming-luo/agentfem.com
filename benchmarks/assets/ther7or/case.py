@@ -16,11 +16,13 @@ from agentfem import (
 
 run = project.current_run()
 thickness, width, length = 0.5, 3.0, 6.0
+patch_start = 4.0  # m along s; face loads and uniform volume control only
 inlet, ambient, film, flux, source = 10.0, 200.0, 15.0, 200.0, 1000.0
 
 # Two independent discretizations, same three tests and same top-face stations:
 # 1. Surface film, h [W/(m² K)] at ambient temperature [K].
-# 2. Prescribed surface flux [W/m²]. 3. Interpolated nodal source [W/m³].
+# 2. Positive flux enters the top face [W/m²]. 3. Interpolated nodal source [W/m³].
+# Both models hold the base at inlet [K]; unforced surfaces are insulated.
 # Only the 3D control uses a uniform source confined to the last 2 m.
 # Compare AB1/2/4/5. AB3 is an observation. Integrated power is audited separately.
 load_cases = ("convection", "flux", "source")
@@ -45,11 +47,11 @@ plate = mesh.mapped_grid(
 base = mesh.boundary(plate, lambda x: np.isclose(s @ x, 0.0), name="L_INF")
 patch = mesh.boundary(
     plate,
-    lambda x: np.isclose(n @ x, thickness / 2) & (s @ x >= 4.0 - 1.0e-10),
+    lambda x: np.isclose(n @ x, thickness / 2) & (s @ x >= patch_start - 1.0e-10),
     name="S_COT",
     tag=2,
 )
-heated = mesh.cells(plate, name="QSOUR", where=lambda x: s @ x >= 4.0 - 1.0e-10)
+heated = mesh.cells(plate, name="QSOUR", where=lambda x: s @ x >= patch_start - 1.0e-10)
 # SOURCE is specified at the original coarse Q2 nodes, not per heated cell.
 source_data = {
     "direction": s,
@@ -111,7 +113,7 @@ for mode, temperature in temperatures.items():
         result.add_quantity(f"{mode}_AB{i}", float(value), unit="K")
     if mode == "volume_control":
         expected = inlet + source / 100.0 * (
-            2.0 * distance - 0.5 * np.maximum(0.0, distance - 4.0) ** 2
+            (length - patch_start) * distance - 0.5 * np.maximum(0.0, distance - patch_start) ** 2
         )
         # This independent profile is an array, not one of the stored scalar gaps.
         profile = verification.VerificationClaim.compare(
@@ -148,7 +150,7 @@ surface = mesh.mapped_grid(
     cell_type="quadrilateral",
 )
 edge = mesh.boundary(surface, lambda x: np.isclose(s @ x, 0.0), name="L_INF")
-zone = mesh.cells(surface, name="QH04", where=lambda x: s @ x >= 4.0 - 1.0e-10)
+zone = mesh.cells(surface, name="QH04", where=lambda x: s @ x >= patch_start - 1.0e-10)
 shell_fields = results.SimulationResult(name="thermal_shell")
 shell_gaps = []
 for mode, reference in references.items():

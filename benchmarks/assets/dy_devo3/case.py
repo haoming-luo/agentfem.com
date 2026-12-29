@@ -14,6 +14,8 @@ from mpi4py import MPI
 
 run = project.current_run()
 result = results.SimulationResult("dy_devo3")
+# SI: lengths in m, positive torque in N m about +z. Each compressed stop
+# starts with normal force kn * |gap| (kn in N/m) and no elastic slip.
 radius, gap, torque = 1.0, -0.00025, 1000.0  # RAY_SUP governs, not the diameter comment
 kn, mu = 4.0e6, 0.4
 kt = 10 * kn / radius**2
@@ -50,7 +52,8 @@ def history(method, step_size, block_lengths, solver_options=None):
     )
 
 
-# Continue from the accepted state at t=0.2 s. Output interval 0.0008 s.
+# Continue from the accepted state at t=0.2 s. CSVs retain every step:
+# 40 µs explicit, 400 µs implicit. Compare RZ and write the wheel every 800 µs.
 # The explicit comparison uses central differences in place of the original
 # DYNE DE_VOGELAERE. The implicit comparison uses Newmark with a larger step.
 explicit = history("central_difference", dt, blocks)

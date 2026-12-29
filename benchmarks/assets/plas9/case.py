@@ -15,6 +15,7 @@ from agentfem import (
 )
 
 size, end, count = (1.5, 1.5, 1.0), 4.0, 40
+travel_per_unit = 1.5e-4  # mm along +X per unit load parameter
 E, a, b, K, H, E2 = 40000.0, 0.441, 1.02, 2.0, -10000.0, 0.002
 law = c.AssociatedDruckerPrager(
     young=E,
@@ -49,7 +50,10 @@ for j, axis in enumerate("xyz"):
     face = mesh.face(domain, axis=axis, value=0.0, tag=j + 1)
     model.fix(u, on=face, component=j, value=0.0)
 model.fix(
-    u, on=mesh.face(domain, axis="x", value=size[0], tag=4), component=0, value=end * 1.5e-4
+    u,
+    on=mesh.face(domain, axis="x", value=size[0], tag=4),
+    component=0,
+    value=end * travel_per_unit,
 )
 
 # The original pseudo-time parameterizes the ramp; no rate dependence.
@@ -76,7 +80,15 @@ np.testing.assert_allclose(time, np.arange(1, count + 1) * end / count, atol=1.0
 result.add_quantity("tangent_relative_error", float(tangent.relative_error), unit="1")
 # Extract constituent 1 only, as in REDU ... MO1. Compare every step to the
 # independent *uniaxial* curve. The FE solver did not prescribe lateral strains.
+# A curve plotted against measured strain also fits a stationary specimen.
+# Check the imposed tension independently at every station before using it.
 eps = e[:, 0, 0]
+if not (travel_per_unit > 0.0 and end > 0.0):
+    raise ValueError("The tension benchmark needs a positive travel.")
+np.testing.assert_allclose(
+    eps, time * travel_per_unit / size[0], rtol=0.0, atol=1.0e-12,
+    err_msg="Axial strain does not follow the prescribed displacement ramp.",
+)
 sigma = s[:, 0, 0] - E2 * eps
 mu = np.sqrt(2 * a * a + b * b) / (a + b)
 exact = np.where(

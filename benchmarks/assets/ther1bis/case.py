@@ -17,15 +17,19 @@ run = project.current_run()
 width, height, interface = 3.0, 6.0, 4.0
 k, q, base_C = 100.0, 1000.0, 10.0  # W/(m K), W/m³, degC
 ny = 150
+base_K = base_C + 273.15
+row = interface * ny / height
+if not (0 < interface < height and np.isclose(row, round(row), rtol=0.0, atol=1.0e-10)):
+    raise ValueError("The start of the heated zone must coincide with an interior mesh row.")
 domain = mesh.rectangle((0.0, 0.0), (width, height), (50, ny), cell_type="quadrilateral")
 model = models.create(
     study=studies.steady_heat_transfer(dimension=2), mesh=domain, units=units.si()
 )
-T = model.field(fields.temperature(domain, value=base_C + 273.15))
+T = model.field(fields.temperature(domain, degree=1, value=base_K))
 # Only conductivity participates in this stationary heat equation.
 model.material(materials.ThermalConductivity(k))
 base = mesh.face(domain, axis="y", value=0.0, tag=1)
-model.prescribed_temperature(T, base_C + 273.15, on=base)
+model.prescribed_temperature(T, base_K, on=base)
 # Other edges are insulated; interface is aligned with an element row.
 upper = mesh.cells(domain, name="S2", where=mesh.layer("y", lower=interface - 1.0e-10))
 model.heat_source(q, target=T, measure=upper.measure)

@@ -73,6 +73,7 @@ times = result.histories["gp.S"].abscissa
 np.testing.assert_allclose(times, np.arange(1, count + 1) * dt)
 eps = times / end * travel / L
 s = result.histories["gp.S"].values[:, 0, 0]
+# PE[0] is signed axial plastic strain at cell 0, point 0, not PEEQ.
 p = result.histories["gp.PE"].values[:, 0]
 # Independent 1D equilibrium under zero transverse stress: tr(e)=(1-2nu)*(eps-p).
 if np.any(p <= 0.0):

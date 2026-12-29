@@ -26,18 +26,21 @@ if m < 1:
 # Preserve the 25 sectors of the first fan and the six top spans.
 pts = [(a, 0.0)]
 radii = a / 33 / m * np.array([1, 1.5, 2.25, 3.25, 4.5, 6, 8, 10.5, 13, 16, 20])
+fan_height = 0.5  # m; sector breaks point to the corners of the near-tip strip
+right_ray = np.arctan2(fan_height, W - a)
+left_ray = np.pi - np.arctan2(fan_height, a)
 theta = np.r_[
-    np.linspace(0, np.arctan2(0.5, 0.7), 7)[:-1],
-    np.linspace(np.arctan2(0.5, 0.7), np.pi - np.arctan2(0.5, 0.3), 14)[:-1],
-    np.linspace(np.pi - np.arctan2(0.5, 0.3), np.pi, 7),
+    np.linspace(0, right_ray, 7)[:-1],
+    np.linspace(right_ray, left_ray, 14)[:-1],
+    np.linspace(left_ray, np.pi, 7),
 ]
 for r in radii:
     pts.extend(zip(a + r * np.cos(theta), r * np.sin(theta)))
-for y in np.linspace(0.0, 0.5, 11 * m + 1):
+for y in np.linspace(0.0, fan_height, 11 * m + 1):
     for x in np.linspace(0.0, W, 20 * m + 1):
         if np.hypot(x - a, y) > radii[-1] + 0.02 / m:
             pts.append((x, y))
-for y in np.linspace(0.5, 1.5, 7 * m + 1)[1:]:
+for y in np.linspace(fan_height, 1.5, 7 * m + 1)[1:]:
     pts.extend((x, y) for x in np.linspace(0.0, W, 13 * m + 1))
 for y in np.linspace(1.75, H, 9):
     pts.extend((x, y) for x in np.linspace(0.0, W, 7))
@@ -73,6 +76,7 @@ edges = mesh.partition_boundaries(
     left=lambda x: np.isclose(x[0], 0.0),
     top=lambda x: np.isclose(x[1], H),
 )
+# Global restraints: ligament Uy/Rx, left edge Ux/Ry, top edge Uz/Rz.
 for name, trans, rot in [("symmetry", 1, 0), ("left", 0, 1), ("top", 2, 2)]:
     model.fix(u.displacement, on=edges[name], component=trans, name="u_" + name)
     model.fix(u.rotation, on=edges[name], component=rot, name="r_" + name)
