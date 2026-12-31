@@ -1,0 +1,70 @@
+[
+  {
+    "id": "sub3",
+    "deck": "sub3",
+    "source_label": "Needleman PSCOH · sub3",
+    "deck_url": "https://github.com/haoming-luo/agentfem/tree/d1571b8949f339283d0408d0d7c27677e42dd05b",
+    "commit": "ccbd732f30ed932c9286ffe9f6cd90f4552f72cf",
+    "version": "0.6.3.dev0",
+    "source_verified_commit": "d1571b8949f339283d0408d0d7c27677e42dd05b",
+    "requires_source_build": true,
+    "title": "Sub-Rayleigh Crack Growth · sub3",
+    "subtitle": "A 45 × 30 mm sheet with an 8 mm notch opens in tension. Each grip reaches 0.5 m/s. Peak interface traction is 175 kPa.",
+    "category": "Needleman PSCOH Mode I dynamic fracture cohesive zone",
+    "scope": "Plane stress. The lower half is mirrored. The front tracks connected segments that reached peak opening, not complete separation.",
+    "note": "The front reaches 33 mm. The fit uses seven advances.",
+    "comparison": {
+      "quantity": "Connected front speed over the final 1 mm",
+      "measured": 20.5189529322507,
+      "reference": 20.51895293225,
+      "unit": "m/s",
+      "comparison": "PSCOH reference"
+    },
+    "archive": [],
+    "poster": "assets/sub3/sub3.png",
+    "animation": "assets/sub3/sub3.gif",
+    "png_sha256": "c6c371f7d533dab769577c072f29706fefa45079ff2e1e43525eb0f0b7f52e4e",
+    "gif_sha256": "4e91dc2618387927a01bbe35e232146efa0d7683565cd15b605fae1f8732dba5",
+    "code": "assets/sub3/case.py",
+    "manifest": "assets/sub3/agentfem.toml",
+    "code_sha256": "d4568af690c931525af128c97864e6e53455d7c60fe0f3e0b3e1011ba4bd74d5",
+    "manifest_sha256": "4eeb982f0bf7488fcc1a1924115a0b2b0063ff2b2e9bc193b34ea2aed083a280",
+    "extra_files": {
+      "pscoh_ref.py": "8a37f42dd3620a5aac3c88e0000cd838124454dd37bf163c5e9900fbc120796b"
+    }
+  },
+  {
+    "id": "sup2",
+    "deck": "sup2",
+    "source_label": "Needleman PSCOH · sup2",
+    "deck_url": "https://github.com/haoming-luo/agentfem/tree/d1571b8949f339283d0408d0d7c27677e42dd05b",
+    "commit": "ccbd732f30ed932c9286ffe9f6cd90f4552f72cf",
+    "version": "0.6.3.dev0",
+    "source_verified_commit": "d1571b8949f339283d0408d0d7c27677e42dd05b",
+    "requires_source_build": true,
+    "title": "Supershear Crack Growth · sup2",
+    "subtitle": "A 45 × 30 mm sheet with an 8 mm notch opens in tension. Each grip reaches 0.5 m/s. Peak interface traction is 76 kPa.",
+    "category": "Needleman PSCOH Mode I dynamic fracture cohesive zone",
+    "scope": "Plane stress. The lower half is mirrored. The front tracks connected segments that reached peak opening, not complete separation.",
+    "note": "The front reaches 17.455 mm. The isolated crossing at 45 mm is excluded from the 12-point fit.",
+    "comparison": {
+      "quantity": "Connected front speed over the final 1 mm",
+      "measured": 30.162141968949438,
+      "reference": 30.162141968949,
+      "unit": "m/s",
+      "comparison": "PSCOH reference"
+    },
+    "archive": [],
+    "poster": "assets/sup2/sup2.png",
+    "animation": "assets/sup2/sup2.gif",
+    "png_sha256": "37d764d62a4bb40a5372a43d96cfa0a87b377fc2f8323a436acb4a2c5999f922",
+    "gif_sha256": "984de3fd088f29772404d3889ffd5dbe9acfeb2fe24ff3b99cba725c90d1f49d",
+    "code": "assets/sup2/case.py",
+    "manifest": "assets/sup2/agentfem.toml",
+    "code_sha256": "c6b784a50921d50b5e1e89d998d1390af793cedaf338d17b2b64c91c4631c282",
+    "manifest_sha256": "4eeb982f0bf7488fcc1a1924115a0b2b0063ff2b2e9bc193b34ea2aed083a280",
+    "extra_files": {
+      "pscoh_ref.py": "8a37f42dd3620a5aac3c88e0000cd838124454dd37bf163c5e9900fbc120796b"
+    }
+  }
+]

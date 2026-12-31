@@ -8,14 +8,46 @@
 <title>仿真验证案例 — AgentFEM</title><link rel="stylesheet" href="/benchmarks/library.css?v=6"></head>
 <body><header><a class="brand" href="/zh/">AgentFEM</a><a id="swap" href="/benchmarks/">EN</a></header>
 <main><section><div><h1>仿真验证案例</h1>
-<p>从建模到求解，对照 Cast3M 计算记录、解析解与题面基准。</p></div>
+<p>从建模到求解，对照 Cast3M、PSCOH 计算记录、解析解与题面基准。</p></div>
 <img src="/benchmarks/mesh.svg" alt=""></section>
 <div id="filters" hidden>
 <div class="topics"><button data-group="all">全部</button><button data-group="S">固体力学</button><button data-group="L">流体力学</button><button data-group="H">传热</button><button data-group="X">多物理场</button></div>
 <div class="tools"><input type="search" autocomplete="off" aria-label="搜索案例" placeholder="搜索问题、材料或题号"><button id="more" aria-expanded="false" aria-controls="tags">筛选 <span>＋</span></button><output aria-live="polite"></output></div>
 <div id="tags" hidden><button data-tag="E">弹性</button><button data-tag="P">塑性</button><button data-tag="C">接触与界面</button><button data-tag="F">断裂与损伤</button><button data-tag="D">动力学</button><button data-tag="v">黏性材料</button><button data-tag="p">黏塑性</button><button data-tag="c">蠕变</button><button data-tag="u">超弹性</button><button data-tag="t">瞬态</button><button data-tag="m">模态</button><button data-tag="b">屈曲</button><button data-tag="d2">二维</button><button data-tag="d3">三维</button><button data-tag="a">轴对称</button><button data-tag="code">可下载源码</button></div>
 <button id="clear" hidden>清空筛选 ×</button><div id="empty" hidden>没有符合条件的案例。</div></div>
-<div class="gallery"><details id="plas8" data-tags="S P d3 code" data-terms="plas8 plas8 Shell plasticity Elastoplastic bending of a shell A prescribed tip lift bends an ideal-plastic strip. Yielding starts at the support. 悬臂板的弹塑性弯曲 Solid Mechanics 固体力学 Plasticity 塑性 塑形 3D 三维 3d Downloadable 可下载源码 悬臂板的弹塑性弯曲 约束长板的一端，将另一端逐步抬高 10 厘米。此时需要多大的力？ 用壳单元模拟板的弯曲，分层计算塑性应变，求出加载端的总反力。 加载端反力 约束长板的一端，将另一端逐步抬高 10 厘米。此时需要多大的力？ 用壳单元模拟板的弯曲，分层计算塑性应变，求出加载端的总反力。"><summary><img loading="lazy" src="/benchmarks/assets/plas8/plas8.png" alt="">
+<div class="gallery"><details id="sub3" data-tags="S F D t C d2 code" data-terms="sub3 sub3 Needleman PSCOH Mode I dynamic fracture cohesive zone Sub-Rayleigh Crack Growth · sub3 A 45 × 30 mm sheet with an 8 mm notch opens in tension. Each grip reaches 0.5 m/s. Peak interface traction is 175 kPa. 亚瑞利裂纹扩展 · sub3 Solid Mechanics 固体力学 Fracture &amp; damage 断裂与损伤 Dynamics 动力学 振动 Transient 瞬态 Contact &amp; interfaces 接触与界面 2D 二维 2d Downloadable 可下载源码 亚瑞利裂纹扩展 · sub3 一块 45 × 30 mm 的薄片带有 8 mm 切口。两端各以 0.5 m/s 拉伸，界面峰值牵引为 175 kPa。 显式计算上半片，镜像显示下半片。连通前缘推进到 33 mm，取最后 1 mm 内的 7 次推进拟合速度，与初始瑞利波速对照。 一块 45 × 30 mm 的薄片带有 8 mm 切口。两端各以 0.5 m/s 拉伸，界面峰值牵引为 175 kPa。 显式计算上半片，镜像显示下半片。连通前缘推进到 33 mm，取最后 1 mm 内的 7 次推进拟合速度，与初始瑞利波速对照。"><summary><img loading="lazy" src="/benchmarks/assets/sub3/sub3.png" alt="">
+ <div class="caption"><h2>亚瑞利裂纹扩展 · sub3</h2><small><span aria-hidden="true">✅</span> 已核对 · PSCOH 参考值</small></div></summary>
+ <div class="spread"><div>
+ <button type="button" data-gif="/benchmarks/assets/sub3/sub3.gif"><img src="/benchmarks/assets/sub3/sub3.png" loading="lazy" alt="亚瑞利裂纹扩展 · sub3"><span>播放动图</span></button></div>
+ <div class="story"><h3>题目</h3><p>一块 45 × 30 mm 的薄片带有 8 mm 切口。两端各以 0.5 m/s 拉伸，界面峰值牵引为 175 kPa。</p><h3>仿真流程</h3><p>显式计算上半片，镜像显示下半片。连通前缘推进到 33 mm，取最后 1 mm 内的 7 次推进拟合速度，与初始瑞利波速对照。</p>
+ <div class="proof"><h3><span aria-hidden="true">✅</span> 已核对 · PSCOH 参考值</h3><p>末段 1 mm 连通前缘速度与基准值的相对偏差小于 0.001%。</p></div>
+ <div class="credit">来源 · Needleman PSCOH · sub3</div>
+ <details class="evidence"><summary>详细数据与适用范围</summary>
+ <dl><dt>对照量</dt><dd>末段 1 mm 连通前缘速度</dd>
+ <dt>AgentFEM</dt><dd>20.5189529 m/s</dd><dt>PSCOH 参考值</dt><dd>20.5189529 m/s</dd>
+
+ <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · ccbd732f</dd>
+<dt>下载包复算版本</dt><dd>d1571b89</dd>
+ <dt>适用范围与显示方式</dt><dd>平面应力。前缘标记连续达到峰值开度的位置，不表示完全分离。</dd></dl></details>
+ <p>需使用开发版 <a target="_blank" rel="noopener noreferrer" href="https://github.com/haoming-luo/agentfem/tree/d1571b8949f339283d0408d0d7c27677e42dd05b">d1571b89 ↗</a> · 仅串行</p>
+ <a class="project-zip" download="AgentFEM-sub3.zip" href="/benchmarks/downloads/AgentFEM-sub3.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
+<details id="sup2" data-tags="S F D t C d2 code" data-terms="sup2 sup2 Needleman PSCOH Mode I dynamic fracture cohesive zone Supershear Crack Growth · sup2 A 45 × 30 mm sheet with an 8 mm notch opens in tension. Each grip reaches 0.5 m/s. Peak interface traction is 76 kPa. 超剪切裂纹扩展 · sup2 Solid Mechanics 固体力学 Fracture &amp; damage 断裂与损伤 Dynamics 动力学 振动 Transient 瞬态 Contact &amp; interfaces 接触与界面 2D 二维 2d Downloadable 可下载源码 超剪切裂纹扩展 · sup2 一块 45 × 30 mm 的薄片带有 8 mm 切口。两端各以 0.5 m/s 拉伸，界面峰值牵引为 76 kPa。 显式计算上半片，镜像显示下半片。连通前缘推进到 17.455 mm，取最后 1 mm 内的 12 次推进拟合速度，排除 45 mm 处的孤立越阈点。 一块 45 × 30 mm 的薄片带有 8 mm 切口。两端各以 0.5 m/s 拉伸，界面峰值牵引为 76 kPa。 显式计算上半片，镜像显示下半片。连通前缘推进到 17.455 mm，取最后 1 mm 内的 12 次推进拟合速度，排除 45 mm 处的孤立越阈点。"><summary><img loading="lazy" src="/benchmarks/assets/sup2/sup2.png" alt="">
+ <div class="caption"><h2>超剪切裂纹扩展 · sup2</h2><small><span aria-hidden="true">✅</span> 已核对 · PSCOH 参考值</small></div></summary>
+ <div class="spread"><div>
+ <button type="button" data-gif="/benchmarks/assets/sup2/sup2.gif"><img src="/benchmarks/assets/sup2/sup2.png" loading="lazy" alt="超剪切裂纹扩展 · sup2"><span>播放动图</span></button></div>
+ <div class="story"><h3>题目</h3><p>一块 45 × 30 mm 的薄片带有 8 mm 切口。两端各以 0.5 m/s 拉伸，界面峰值牵引为 76 kPa。</p><h3>仿真流程</h3><p>显式计算上半片，镜像显示下半片。连通前缘推进到 17.455 mm，取最后 1 mm 内的 12 次推进拟合速度，排除 45 mm 处的孤立越阈点。</p>
+ <div class="proof"><h3><span aria-hidden="true">✅</span> 已核对 · PSCOH 参考值</h3><p>末段 1 mm 连通前缘速度与基准值的相对偏差小于 0.001%。</p></div>
+ <div class="credit">来源 · Needleman PSCOH · sup2</div>
+ <details class="evidence"><summary>详细数据与适用范围</summary>
+ <dl><dt>对照量</dt><dd>末段 1 mm 连通前缘速度</dd>
+ <dt>AgentFEM</dt><dd>30.162142 m/s</dd><dt>PSCOH 参考值</dt><dd>30.162142 m/s</dd>
+
+ <dt>计算版本</dt><dd>0.6.3.dev0 · 开发版 · ccbd732f</dd>
+<dt>下载包复算版本</dt><dd>d1571b89</dd>
+ <dt>适用范围与显示方式</dt><dd>平面应力。前缘标记连续达到峰值开度的位置，不表示完全分离。</dd></dl></details>
+ <p>需使用开发版 <a target="_blank" rel="noopener noreferrer" href="https://github.com/haoming-luo/agentfem/tree/d1571b8949f339283d0408d0d7c27677e42dd05b">d1571b89 ↗</a> · 仅串行</p>
+ <a class="project-zip" download="AgentFEM-sup2.zip" href="/benchmarks/downloads/AgentFEM-sup2.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载完整案例 <small>ZIP</small></a></div></div></details>
+<details id="plas8" data-tags="S P d3 code" data-terms="plas8 plas8 Shell plasticity Elastoplastic bending of a shell A prescribed tip lift bends an ideal-plastic strip. Yielding starts at the support. 悬臂板的弹塑性弯曲 Solid Mechanics 固体力学 Plasticity 塑性 塑形 3D 三维 3d Downloadable 可下载源码 悬臂板的弹塑性弯曲 约束长板的一端，将另一端逐步抬高 10 厘米。此时需要多大的力？ 用壳单元模拟板的弯曲，分层计算塑性应变，求出加载端的总反力。 加载端反力 约束长板的一端，将另一端逐步抬高 10 厘米。此时需要多大的力？ 用壳单元模拟板的弯曲，分层计算塑性应变，求出加载端的总反力。"><summary><img loading="lazy" src="/benchmarks/assets/plas8/plas8.png" alt="">
  <div class="caption"><h2>悬臂板的弹塑性弯曲</h2><small><span aria-hidden="true">✅</span> 已核对 · Cast3M 2026 计算记录</small></div></summary>
  <div class="spread"><div>
  <button type="button" data-gif="/benchmarks/assets/plas8/plas8.gif"><img src="/benchmarks/assets/plas8/plas8.png" loading="lazy" alt="悬臂板的弹塑性弯曲"><span>播放动图</span></button></div>
@@ -1689,7 +1721,7 @@
  <dt>适用范围与显示方式</dt><dd>仅对照指定时间步长下的完整工况。</dd></dl></details>
  </div></div></details></div>
 <aside>如何读懂对照结果</aside>
-<div class="guide"><article><h2>计算记录</h2><p>参考值来自 Cast3M 2026 的实际计算结果。先核对载荷、约束和单位，再比较数值。</p></article><article><h2>解析参考</h2><p>参考值由题目给出的方程或公式算出，不代表另一款软件的计算结果。</p></article><article><h2>适用范围</h2><p>等效建模和开发版本会单独标明。某个物理量吻合，不等于整个模型通过工业认证。</p></article></div></main>
+<div class="guide"><article><h2>计算记录</h2><p>参考值取自注明的 Cast3M 或 PSCOH 计算记录。先核对载荷、约束和单位，再比较数值。</p></article><article><h2>解析参考</h2><p>参考值由题目给出的方程或公式算出，不代表另一款软件的计算结果。</p></article><article><h2>适用范围</h2><p>等效建模和开发版本会单独标明。某个物理量吻合，不等于整个模型通过工业认证。</p></article></div></main>
 <dialog aria-labelledby="case-title"><div class="panel">
 <div class="top"><a href="/benchmarks/">EN</a><button type="button" aria-label="关闭" autofocus>×</button></div>
 <h2 id="case-title"></h2><div class="content"></div></div></dialog>

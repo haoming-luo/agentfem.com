@@ -5,13 +5,13 @@ import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 const root=new URL('../', import.meta.url);
 import {copy} from './benchmark-copy.mjs';
-const rows=JSON.parse(readFileSync(new URL('benchmarks.json',import.meta.url)));
+const rows=['benchmarks-external.json','benchmarks.json'].flatMap(file=>JSON.parse(readFileSync(new URL(file,import.meta.url))));
 const esc=s=>{assert(typeof s==='string' && s.trim() && !/file:|\/(Users|private|home|tmp)\//i.test(s));return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')};
 const topics = new Map(readFileSync(new URL('benchmark-topics.txt',import.meta.url),'utf8').trim().split('\n').map(line=>{
  const [id,tags,...words]=line.split('|')
  return [id,{tags:tags.split(' '),words}]
 }))
-const kinds={'Cast3M 2026 archive':'Cast3M 2026 计算记录','Deck reference':'Cast3M 题面参考值','Analytical reference':'解析解','Uniform compression':'均匀压缩解','NAFEMS T3':'NAFEMS T3','CEA full-run target':'CEA 完整计算目标值','Acceptance limit':'题设误差上限','Analytical solution':'解析解','Strict upper limit':'误差上限','ONERA reference':'ONERA 存档参考值','Input reference':'题面参考值','Legacy input':'旧版输入参考值','Cell field result':'单元压力计算结果','NAFEMS T4 reference':'NAFEMS T4','NAFEMS T3 reference':'NAFEMS T3','Pass limit for this schedule':'指定步长的误差上限'}
+const kinds={'PSCOH reference':'PSCOH 参考值','Cast3M 2026 archive':'Cast3M 2026 计算记录','Deck reference':'Cast3M 题面参考值','Analytical reference':'解析解','Uniform compression':'均匀压缩解','NAFEMS T3':'NAFEMS T3','CEA full-run target':'CEA 完整计算目标值','Acceptance limit':'题设误差上限','Analytical solution':'解析解','Strict upper limit':'误差上限','ONERA reference':'ONERA 存档参考值','Input reference':'题面参考值','Legacy input':'旧版输入参考值','Cell field result':'单元压力计算结果','NAFEMS T4 reference':'NAFEMS T4','NAFEMS T3 reference':'NAFEMS T3','Pass limit for this schedule':'指定步长的误差上限'}
 const groups={S:['Solid Mechanics','固体力学'],L:['Fluid Mechanics','流体力学'],H:['Heat Transfer','传热'],X:['Multiphysics','多物理场']}
 const hidden={G:['Geometry','几何'],damper:['Contact damping','接触阻尼'],pore:['Poromechanics','多孔介质 孔隙水压力']}
 const facets={E:['Elasticity','弹性'],P:['Plasticity','塑性','塑形'],C:['Contact & interfaces','接触与界面'],F:['Fracture & damage','断裂与损伤'],D:['Dynamics','动力学','振动'],v:['Viscous materials','黏性材料','viscosity viscous 粘性 黏性'],p:['Viscoplasticity','黏塑性','粘塑性 viscoplastic'],c:['Creep','蠕变'],u:['Hyperelasticity','超弹性'],t:['Transient','瞬态'],m:['Modal','模态'],b:['Buckling','屈曲'],d2:['2D','二维','2d'],d3:['3D','三维','3d'],a:['Axisymmetric','轴对称'],code:['Downloadable','可下载源码']}
@@ -33,6 +33,7 @@ for(const r of rows){
   assert(r.code==='assets/'+r.id+'/case.py'&&r.manifest==='assets/'+r.id+'/agentfem.toml')
   check(r.code,r.code_sha256)
   if(r.manifest)check(r.manifest,r.manifest_sha256)
+  for(const [name,sha] of Object.entries(r.extra_files||{}))check('assets/'+r.id+'/'+name,sha)
  }
 }
 for(const zh of [false,true]){
@@ -76,6 +77,9 @@ for(const zh of [false,true]){
   r.id==='dyna7'?tr('Both frequencies differ by less than 0.001%.','两种振型的频率相对偏差均小于 0.001%。'):
   tr(qty+' differs by '+diff+'.',qty+'与基准值的相对偏差'+diff+'。');
  const keywords=esc([r.id,r.deck,r.category,r.title,r.subtitle,name,aliases,...words.slice(0,3),...(copy[r.id]?.zh||[]),model,solve].join(' '))
+ const source=r.source_label||'Cast3M / '+r.deck
+ const build=r.requires_source_build?tr('Requires development build ','需使用开发版 ')+link(r.deck_url,r.source_verified_commit.slice(0,8))+tr(' · Serial only',' · 仅串行'):''
+ const command=r.requires_source_build?'agentfem run --local-runtime --run-id baseline --require-verified':'agentfem run --name baseline --require-verified'
  const zip='AgentFEM-'+r.id+'.zip'
  if(zh&&r.code){
   const readme=[
@@ -87,10 +91,13 @@ for(const zh of [false,true]){
    ...(r.source_verified_commit?['图示结果版本 / Original results: '+r.commit+'.']:[]),
    ...(r.id.startsWith('Contact')?['接触案例的场输出需要 XDMF/HDF5 支持。 / Contact field output requires XDMF/HDF5 support.']:[]),
    '开发版接口可能与正式版不同。 / Development APIs may differ from stable releases.',
+   ...(r.requires_source_build?['需使用上方开发提交及原生算子，仅限串行计算。正式版 0.6.3 不含这些接口。',
+    'Use this exact development build with native operators on one rank. Stable 0.6.3 lacks these APIs.',r.deck_url,
+    '只用于数值对照，未附带原程序。 / Numerical reference only. Original solver not included.']:[]),
    'https://github.com/haoming-luo/agentfem','',
    '解压后，在包含 agentfem.toml 的目录中运行以下命令，结果保存在 outputs/。',
    'Extract the ZIP and run these commands beside agentfem.toml. Results are saved in outputs/.','',
-   '    agentfem --version','    agentfem run --name baseline --require-verified','',
+   '    agentfem --version','    '+command,'',
    '## 对照 / Comparison','',
    qty+' / '+c.quantity,'',
    '- AgentFEM: '+c.measured+' '+c.unit,
@@ -99,7 +106,7 @@ for(const zh of [false,true]){
    '## 来源 / Sources','', 'https://agentfem.com/zh/benchmarks/#'+r.id,
    'https://agentfem.com/benchmarks/#'+r.id,r.deck_url,...(archive?[archive]:[]),''
   ].join('\n')
-  packages.push({id:r.id,readme,files:{'case.py':r.code_sha256,'agentfem.toml':r.manifest_sha256}})
+  packages.push({id:r.id,readme,files:{'case.py':r.code_sha256,'agentfem.toml':r.manifest_sha256,...r.extra_files}})
  }
  return `<details id="${r.id}" data-tags="${tags.join(" ")}" data-terms="${keywords}"><summary><img loading="lazy" src="/benchmarks/${r.poster}" alt="">
  <div class="caption"><h2>${name}</h2><small>${badge}</small></div></summary>
@@ -107,14 +114,14 @@ for(const zh of [false,true]){
  <button type="button" data-gif="/benchmarks/${r.animation}"><img src="/benchmarks/${r.poster}" loading="lazy" alt="${name}"><span>${tr('Play animation','播放动图')}</span></button></div>
  <div class="story"><h3>${tr('Problem','题目')}</h3><p>${model}</p><h3>${tr('Simulation','仿真流程')}</h3><p>${solve}</p>
  <div class="proof"><h3>${badge}</h3><p>${result}</p></div>
- <div class="credit">${tr('Source','来源')} · ${link(r.deck_url,'Cast3M / '+r.deck)}${archive?link(archive,tr('Pyrucast archive','Pyrucast 存档')):''}</div>
+ <div class="credit">${tr('Source','来源')} · ${r.source_label?esc(source):link(r.deck_url,source)}${archive?link(archive,tr('Pyrucast archive','Pyrucast 存档')):''}</div>
  <details class="evidence"><summary>${tr('Values and assumptions','详细数据与适用范围')}</summary>
  <dl>${entry(tr('Quantity','对照量'),qty)}
  ${entry('AgentFEM',fmt(c.measured)+' '+unit)}${entry(label,fmt(c.reference)+' '+unit)}${extra}
 ${enSize?entry(tr('Model size','计算规模'),tr(enSize,cnSize)):''}
  ${entry(tr('Build','计算版本'),r.version+' · '+tr('development','开发版')+' · '+r.commit.slice(0,8))}
 ${r.source_verified_commit?entry(tr('Download tested on','下载包复算版本'),r.source_verified_commit.slice(0,8))+'\n':''} ${entry(tr('Scope and display','适用范围与显示方式'),tr([r.scope,r.note].filter(Boolean).join(' '),note))}</dl></details>
- ${r.code?'<a class="project-zip" download="'+zip+'" href="/benchmarks/downloads/'+zip+'"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>'+tr('Download Example','下载完整案例')+' <small>ZIP</small></a>':''}</div></div></details>`
+ ${build?'<p>'+build+'</p>\n ':''}${r.code?'<a class="project-zip" download="'+zip+'" href="/benchmarks/downloads/'+zip+'"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>'+tr('Download Example','下载完整案例')+' <small>ZIP</small></a>':''}</div></div></details>`
  }).join('\n');
  const html=`<!doctype html>
 <html lang="${tr('en','zh-Hans')}"><head><meta charset="utf-8">
@@ -126,7 +133,7 @@ ${r.source_verified_commit?entry(tr('Download tested on','下载包复算版本'
 <title>${title} — AgentFEM</title><link rel="stylesheet" href="/benchmarks/library.css?v=6"></head>
 <body><header><a class="brand" href="${tr('/','/zh/')}">AgentFEM</a><a id="swap" href="${other}">${tr('中文','EN')}</a></header>
 <main><section><div><h1>${title}</h1>
-<p>${tr('Explore finite element models and compare results with archived runs, analytical solutions and published benchmarks.','从建模到求解，对照 Cast3M 计算记录、解析解与题面基准。')}</p></div>
+<p>${tr('Explore finite element models and compare results with archived runs, analytical solutions and published benchmarks.','从建模到求解，对照 Cast3M、PSCOH 计算记录、解析解与题面基准。')}</p></div>
 <img src="/benchmarks/mesh.svg" alt=""></section>
 <div id="filters" hidden>
 <div class="topics">${Object.entries({all:['All','全部'],...groups}).map(([id,t])=>'<button data-group="'+id+'">'+tr(t[0],t[1])+'</button>').join('')}</div>
@@ -136,7 +143,7 @@ ${r.source_verified_commit?entry(tr('Download tested on','下载包复算版本'
 <div class="gallery">${cards||'<p class="pending">'+tr('The first cases are under review.','首批案例正在审核中。')+'</p>'}</div>
 <aside>${tr('How to read a comparison','如何读懂对照结果')}</aside>
 <div class="guide">${[
- [tr('Archived runs','计算记录'),tr('The reference is a recorded Cast3M 2026 result. Check the loads, constraints and units before comparing values.','参考值来自 Cast3M 2026 的实际计算结果。先核对载荷、约束和单位，再比较数值。')],
+ [tr('Archived runs','计算记录'),tr('Compare against the specified Cast3M or PSCOH run. Check loads, constraints and units before comparing values.','参考值取自注明的 Cast3M 或 PSCOH 计算记录。先核对载荷、约束和单位，再比较数值。')],
  [tr('Analytical solutions','解析参考'),tr('The reference comes from the equations in the problem statement, not a second solver run.','参考值由题目给出的方程或公式算出，不代表另一款软件的计算结果。')],
  [tr('Scope','适用范围'),tr('Equivalent models and development builds are marked. Agreement on one quantity is not industrial certification.','等效建模和开发版本会单独标明。某个物理量吻合，不等于整个模型通过工业认证。')]
  ].map(([h,p])=>'<article><h2>'+h+'</h2><p>'+p+'</p></article>').join('')}</div></main>
