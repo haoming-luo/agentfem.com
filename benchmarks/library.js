@@ -20,7 +20,7 @@ function show(d){
  active=d.querySelector('summary')
  const hash='#'+d.id
  title.textContent=d.querySelector('h2').textContent
- modal.querySelector('a').href=document.querySelector('#swap').href+hash
+ modal.querySelector('.case-language').href=swap.href+hash
  content.replaceChildren(d.querySelector('.spread').cloneNode(true))
  const button=content.querySelector('button'),img=button.querySelector('img'),still=img.src
  const label=button.querySelector('span')
@@ -55,7 +55,7 @@ modal.querySelector('.top button').onclick=close
 modal.oncancel=e=>{e.preventDefault();close()}
 modal.onclick=e=>{if(e.target===modal)close()}
 const bar=document.querySelector('#filters')
-const input=bar.querySelector('input'), swap=document.querySelector('#swap')
+const input=bar.querySelector('input'), swap=document.querySelector('#lang')
 const more=bar.querySelector('#more'), panel=bar.querySelector('#tags')
 const topics=[...bar.querySelectorAll('[data-group]')]
 const facets=[...panel.querySelectorAll('[data-tag]')]

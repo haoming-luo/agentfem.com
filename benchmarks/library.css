@@ -1,12 +1,14 @@
 *{box-sizing:border-box}
 html{background:#06090e;color:#f5f8fc;color-scheme:dark;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"PingFang SC",sans-serif}
 body{margin:0;background:radial-gradient(ellipse at 78% 19%,#10284a,transparent 53%);min-height:100vh}
-header,main{width:min(88%,1320px);margin:auto}
-header,section{display:flex;align-items:center;justify-content:space-between}
-header{height:76px}
-a{color:#61daff;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
-.brand{font:650 26px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-1.35px;color:white}
-section{padding:5vw 0 4vw;position:relative}
+main{width:min(88%,1320px);margin:auto;padding-top:var(--head)}
+main a,dialog a{color:#61daff;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+section{display:flex;align-items:center;justify-content:space-between;padding:clamp(14px,2vw,38px) 0 4vw;position:relative}
+.back-home{gap:8px;font-size:15px;font-weight:500}
+.back-home:hover{color:white}
+.back-home span{font-size:20px}
+section .back-home{margin-bottom:10px}
+.top .back-home{border-radius:24px;padding:0 15px;white-space:nowrap}
 section div{width:51%;z-index:1}
 section img{width:48%;position:absolute;right:0;transform:rotate(-8deg);pointer-events:none}
 h1,h2,p,dd{margin:0}
@@ -41,7 +43,7 @@ dialog::backdrop{background:#020913b8;backdrop-filter:blur(12px);-webkit-backdro
 .top>*{justify-content:center;min-width:44px;font-size:15px;border-radius:50%;background:#152b42}
 button{border:0;font:inherit;color:inherit;cursor:pointer}
 .top button{position:static;width:44px;height:44px;background:#223850;font:300 26px/1 Arial}
-#case-title{font-size:clamp(23px,2.6vw,36px);max-width:calc(100% - 100px);text-wrap:balance}
+#case-title{font-size:clamp(23px,2.6vw,36px);max-width:calc(100% - 260px);text-wrap:balance}
 .spread{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px 32px;margin-top:22px;clear:both}
 .spread button{display:block;background:none;width:100%;padding:0;margin:0}
 .spread button span{display:inline-flex;align-items:center;min-height:44px;color:#9edfff;font-size:14px}
@@ -91,8 +93,9 @@ button{border:0;font:inherit;color:inherit;cursor:pointer}
 }
 @media(max-width:960px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.guide{gap:20px}}
 @media(max-width:720px){
-header{height:64px}.brand{font-size:23px}
-section{display:block;padding:36px 0 10px}section div{width:auto}
+section{display:block;padding:14px 0 10px}section div{width:auto}
+section .back-home{margin-bottom:6px}
+.top .back-home{margin-right:auto;padding:0 10px}
 section img{width:94%;position:static;margin:16px 3% 0}
 h1{font-size:clamp(38px,11vw,56px)}section p{margin-top:15px;font-size:16px}
 .gallery,.guide{grid-template-columns:1fr}aside{margin:34px 0 20px}
@@ -101,13 +104,13 @@ h2{font-size:20px;margin-bottom:6px}
 
 [hidden]{display:none!important}
 #filters{position:relative;margin:12px 0 26px}
-.topics,#tags,.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.topics,#tags,#filters .tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 #filters button,#filters input{border:1px solid #a4c9ed26;border-radius:24px;background:#12213696;font:inherit;font-size:14px;color:#cee0ee;min-height:44px;padding:8px 17px}
 #filters button[aria-pressed=true]{background:#d7f4ff;color:#0c1b29;border-color:transparent}
 #filters button:hover{border-color:#7fc9ed}
 #filters input{width:min(320px,45%);background:#06122296}
 #filters input::placeholder{color:#97adc1}
-.tools{margin-top:14px}
+#filters .tools{margin-top:14px}
 .tools output{margin-left:auto;color:#a8bfd6;font-size:14px}
 #tags{margin-top:12px}
 #filters #clear{padding-left:0;color:#82dcff;background:none;border:none}

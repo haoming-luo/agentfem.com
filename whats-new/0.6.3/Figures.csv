@@ -1,0 +1,16 @@
+project,x,y,span,view,field,source,displacement_factor,link
+elas2,795,100,230,"[32, 0, 71]",Displacement magnitude,shell.h5,1,https://agentfem.com/benchmarks/#elas2
+elas4,407,524,193,"[33, -25, 24]",Displacement magnitude,fold.h5,7,https://agentfem.com/benchmarks/#elas4
+elas8,665,337,111,"[33, 14, -25]",Displacement magnitude,membrane.h5,500,https://agentfem.com/benchmarks/#elas8
+ther7or,1457,360,159,"[23, 46, 28]","Temperature, convection",thermal.h5,see field,https://agentfem.com/benchmarks/#ther7or
+rupt8,345,755,242,"[40, -15, -68]",Displacement magnitude,shell.h5,200,https://agentfem.com/benchmarks/#rupt8
+comp2,858,796,212,"[64, 0, 25]",Displacement magnitude,shell.h5,2,https://agentfem.com/benchmarks/#comp2
+plas2,579,713,173,"[25, 0, -23]",Displacement magnitude,final.h5,45,https://agentfem.com/benchmarks/#plas2
+Contact3D,1085,97,128,"[-53, 36, 20]",Displacement magnitude,compression.h5,12,https://agentfem.com/benchmarks/#Contact3D
+elas11,156,613,160,"[11, 29, -43]",Displacement magnitude,solid.h5,90,https://agentfem.com/benchmarks/#elas11
+elas3,1341,140,209,"[-10, 34, 19]",Displacement magnitude,shell.h5,2,https://agentfem.com/benchmarks/#elas3
+rupt6,1388,668,298,"[-48, 38, 18]",Displacement magnitude,penny.h5,4,https://agentfem.com/benchmarks/#rupt6
+comp1,1127,737,211,"[-59, 0, -31]",Displacement magnitude,shell.h5,10000,https://agentfem.com/benchmarks/#comp1
+dyna9,686,519,266,"[50, 0, 18]","Mode 4, transverse amplitude, peak 0.56 for display",modes.csv,see field,https://agentfem.com/benchmarks/#dyna9
+vibr2,825,245,156,"[-20, 0, 4]","Hollow sphere radial mode 3; spherical reconstruction from averaged radial samples; signed amplitude, peak 0.42 m for display",modes.csv,see field,https://agentfem.com/benchmarks/#vibr2
+fsi4,1085,409,401,"[-31, 0, 15]","360-degree annulus; normalized pressure mode 2, cos(theta); wall peak 0.145 m for display",pressure.h5 + result.json,see field,https://agentfem.com/benchmarks/#fsi4

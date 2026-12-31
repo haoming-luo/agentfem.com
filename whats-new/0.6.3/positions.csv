@@ -1,0 +1,16 @@
+project,x,y,span,view,field,source,displacement_factor,link,anchorX,anchorY,left,top,right,bottom
+elas2,432,73,199,"[32, 0, 71]",Displacement magnitude,shell.h5,1,https://agentfem.com/benchmarks/#elas2,0.31429,0.046,0.2970238095238095,0.025333333333333333,0.4744047619047619,0.12066666666666667
+elas4,996,669,155,"[33, -25, 24]",Displacement magnitude,fold.h5,7,https://agentfem.com/benchmarks/#elas4,0.85357,0.686,0.8202380952380952,0.6293333333333333,0.9583333333333334,0.7086666666666667
+elas8,74,329,109,"[33, 14, -25]",Displacement magnitude,membrane.h5,500,https://agentfem.com/benchmarks/#elas8,0.06071,0.308,0.03005952380952381,0.27466666666666667,0.10208333333333333,0.38333333333333336
+ther7or,1010,269,120,"[23, 46, 28]","Temperature, convection",thermal.h5,see field,https://agentfem.com/benchmarks/#ther7or,0.88393,0.26,0.8485119047619047,0.21333333333333335,0.9550595238095239,0.32466666666666666
+rupt8,588,861,196,"[40, -15, -68]",Displacement magnitude,shell.h5,200,https://agentfem.com/benchmarks/#rupt8,0.58393,0.816,0.43779761904761905,0.7776666666666666,0.612202380952381,0.9443333333333334
+comp2,192,869,180,"[64, 0, 25]",Displacement magnitude,shell.h5,2,https://agentfem.com/benchmarks/#comp2,0.175,0.868,0.09136904761904761,0.8016666666666666,0.25148809523809523,0.9363333333333334
+plas2,871,806,172,"[25, 0, -23]",Displacement magnitude,final.h5,45,https://agentfem.com/benchmarks/#plas2,0.8,0.846,0.7282738095238095,0.7203333333333334,0.8270833333333333,0.8916666666666667
+Contact3D,687,89,127,"[-53, 36, 20]",Displacement magnitude,compression.h5,12,https://agentfem.com/benchmarks/#Contact3D,0.61429,0.088,0.5598214285714286,0.025666666666666667,0.6669642857142857,0.15233333333333332
+elas11,324,749,110,"[11, 29, -43]",Displacement magnitude,solid.h5,90,https://agentfem.com/benchmarks/#elas11,0.28036,0.75,0.24910714285714286,0.6943333333333334,0.32916666666666666,0.8036666666666666
+elas3,839,198,163,"[-10, 34, 19]",Displacement magnitude,shell.h5,2,https://agentfem.com/benchmarks/#elas3,0.7375,0.17,0.6791666666666667,0.11666666666666667,0.819047619047619,0.2793333333333333
+rupt6,142,634,233,"[-48, 38, 18]",Displacement magnitude,penny.h5,4,https://agentfem.com/benchmarks/#rupt6,0.125,0.63,0.022916666666666665,0.528,0.23065476190476192,0.74
+comp1,951,469,209,"[-59, 0, -31]",Displacement magnitude,shell.h5,10000,https://agentfem.com/benchmarks/#comp1,0.87679,0.43,0.7559523809523809,0.37333333333333335,0.9422619047619047,0.5646666666666667
+dyna9,234,337,171,"[50, 0, 18]","Mode 4, transverse amplitude, peak 0.56 for display",modes.csv,see field,https://agentfem.com/benchmarks/#dyna9,0.24643,0.338,0.13273809523809524,0.27466666666666667,0.2851190476190476,0.3993333333333333
+vibr2,227,153,184,"[-20, 0, 4]","Hollow sphere radial mode 3; spherical reconstruction from averaged radial samples; signed amplitude, peak 0.42 m for display",modes.csv,see field,https://agentfem.com/benchmarks/#vibr2,0.19821,0.136,0.12083333333333333,0.07366666666666667,0.2845238095238095,0.23233333333333334
+fsi4,571,477,480,"[-31, 0, 15]","360-degree annulus; normalized pressure mode 2, cos(theta); wall peak 0.145 m for display",pressure.h5 + result.json,see field,https://agentfem.com/benchmarks/#fsi4,0.51071,0.34,0.3068452380952381,0.23733333333333334,0.7127976190476191,0.7166666666666667

@@ -5,9 +5,29 @@
 <link rel="alternate" hreflang="en" href="https://agentfem.com/benchmarks/">
 <link rel="alternate" hreflang="zh-Hans" href="https://agentfem.com/zh/benchmarks/">
 <link rel="alternate" hreflang="x-default" href="https://agentfem.com/benchmarks/">
-<title>仿真验证案例 — AgentFEM</title><link rel="stylesheet" href="/benchmarks/library.css?v=6"></head>
-<body><header><a class="brand" href="/zh/">AgentFEM</a><a id="swap" href="/benchmarks/">EN</a></header>
-<main><section><div><h1>仿真验证案例</h1>
+<title>仿真验证案例 — AgentFEM</title>
+<link rel="stylesheet" href="/benchmarks/library.css?v=7">
+<link rel="stylesheet" href="/navigation.css">
+<script type="module" src="/navigation.js"></script></head>
+<body><header>
+<div class="wide bar">
+<a href="/zh/" class="brand">AgentFEM</a>
+<nav id="links">
+<a href="/zh/#physics" data-cn="仿真" data-en="Simulation">仿真</a>
+<a href="/zh/#examples" data-cn="设计" data-en="Design">设计</a>
+<a href="/zh/#memory" data-cn="材料" data-en="Materials">材料</a>
+<a aria-current="page" href="/zh/benchmarks/" data-enhref="/benchmarks/" data-zhref="/zh/benchmarks/" data-cn="验证案例" data-en="Benchmarks">验证案例</a>
+<a href="/zh/whats-new/" data-enhref="/whats-new/" data-zhref="/zh/whats-new/" data-cn="最新动态" data-en="What's New">最新动态</a>
+<a href="https://lab.haoming-luo.com/learn/" data-enhref="https://lab.haoming-luo.com/learn/en.html" target="_blank" rel="noopener" data-zhref="https://lab.haoming-luo.com/learn/" data-cn="教程" data-en="Learn">教程</a>
+<a href="https://haoming-luo.github.io/agentfem/" target="_blank" rel="noopener" data-cn="文档" data-en="Docs">文档</a>
+</nav>
+<div class="tools">
+<a id="lang" href="/benchmarks/" data-enhref="/zh/" data-zhref="/" hreflang="en" lang="en"><img src="/icons/Globe.svg" alt=""><span data-cn="EN" data-en="中文">EN</span></a>
+<a class="git" href="https://github.com/haoming-luo/agentfem" target="_blank" rel="noopener">GitHub <img src="/icons/ArrowUpRight.svg" alt=""></a>
+<button id="hamburger" aria-expanded="false" aria-controls="links" aria-label="菜单" data-enlabel="Menu" data-label="菜单"><img src="/icons/Menu.svg" alt=""></button>
+</div></div></header>
+<main><section><div><a class="back-home" href="/zh/"><span aria-hidden="true">←</span> 返回首页</a><h1>仿真验证案例</h1>
+
 <p>从建模到求解，对照 Cast3M、PSCOH 计算记录、解析解与题面基准。</p></div>
 <img src="/benchmarks/mesh.svg" alt=""></section>
 <div id="filters" hidden>
@@ -1723,6 +1743,6 @@
 <aside>如何读懂对照结果</aside>
 <div class="guide"><article><h2>计算记录</h2><p>参考值取自注明的 Cast3M 或 PSCOH 计算记录。先核对载荷、约束和单位，再比较数值。</p></article><article><h2>解析参考</h2><p>参考值由题目给出的方程或公式算出，不代表另一款软件的计算结果。</p></article><article><h2>适用范围</h2><p>等效建模和开发版本会单独标明。某个物理量吻合，不等于整个模型通过工业认证。</p></article></div></main>
 <dialog aria-labelledby="case-title"><div class="panel">
-<div class="top"><a href="/benchmarks/">EN</a><button type="button" aria-label="关闭" autofocus>×</button></div>
+<div class="top"><a class="back-home" href="/zh/"><span aria-hidden="true">←</span> 返回首页</a><a class="case-language" href="/benchmarks/">EN</a><button type="button" aria-label="关闭" autofocus>×</button></div>
 <h2 id="case-title"></h2><div class="content"></div></div></dialog>
-<script type="module" src="/benchmarks/library.js?v=5"></script></body></html>
+<script type="module" src="/benchmarks/library.js?v=6"></script></body></html>

@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 const root=new URL('../', import.meta.url);
 import {copy} from './benchmark-copy.mjs';
+import {navigation} from './navigation.mjs';
 const rows=['benchmarks-external.json','benchmarks.json'].flatMap(file=>JSON.parse(readFileSync(new URL(file,import.meta.url))));
 const esc=s=>{assert(typeof s==='string' && s.trim() && !/file:|\/(Users|private|home|tmp)\//i.test(s));return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')};
 const topics = new Map(readFileSync(new URL('benchmark-topics.txt',import.meta.url),'utf8').trim().split('\n').map(line=>{
@@ -40,6 +41,8 @@ for(const zh of [false,true]){
  const tr=(en,cn)=>zh?cn:en;
  const dir=tr('benchmarks/','zh/benchmarks/');
  const other=tr('/zh/benchmarks/','/benchmarks/');
+ const {header}=navigation(zh,'benchmarks');
+ const homeLink=`<a class="back-home" href="${tr('/','/zh/')}"><span aria-hidden="true">←</span> ${tr('Back to home','返回首页')}</a>`;
  const title=tr('Simulation Benchmarks','仿真验证案例');
  const cards=rows.map(r=>{
  const [,,,,enSize,cnSize]=r.zh||[];
@@ -130,9 +133,13 @@ ${r.source_verified_commit?entry(tr('Download tested on','下载包复算版本'
 <link rel="alternate" hreflang="en" href="https://agentfem.com/benchmarks/">
 <link rel="alternate" hreflang="zh-Hans" href="https://agentfem.com/zh/benchmarks/">
 <link rel="alternate" hreflang="x-default" href="https://agentfem.com/benchmarks/">
-<title>${title} — AgentFEM</title><link rel="stylesheet" href="/benchmarks/library.css?v=6"></head>
-<body><header><a class="brand" href="${tr('/','/zh/')}">AgentFEM</a><a id="swap" href="${other}">${tr('中文','EN')}</a></header>
-<main><section><div><h1>${title}</h1>
+<title>${title} — AgentFEM</title>
+<link rel="stylesheet" href="/benchmarks/library.css?v=7">
+<link rel="stylesheet" href="/navigation.css">
+<script type="module" src="/navigation.js"></script></head>
+<body>${header(other)}
+<main><section><div>${homeLink}<h1>${title}</h1>
+
 <p>${tr('Explore finite element models and compare results with archived runs, analytical solutions and published benchmarks.','从建模到求解，对照 Cast3M、PSCOH 计算记录、解析解与题面基准。')}</p></div>
 <img src="/benchmarks/mesh.svg" alt=""></section>
 <div id="filters" hidden>
@@ -148,9 +155,9 @@ ${r.source_verified_commit?entry(tr('Download tested on','下载包复算版本'
  [tr('Scope','适用范围'),tr('Equivalent models and development builds are marked. Agreement on one quantity is not industrial certification.','等效建模和开发版本会单独标明。某个物理量吻合，不等于整个模型通过工业认证。')]
  ].map(([h,p])=>'<article><h2>'+h+'</h2><p>'+p+'</p></article>').join('')}</div></main>
 <dialog aria-labelledby="case-title"><div class="panel">
-<div class="top"><a href="${other}">${tr('中文','EN')}</a><button type="button" aria-label="${tr('Close','关闭')}" autofocus>×</button></div>
+<div class="top">${homeLink}<a class="case-language" href="${other}">${tr('中文','EN')}</a><button type="button" aria-label="${tr('Close','关闭')}" autofocus>×</button></div>
 <h2 id="case-title"></h2><div class="content"></div></div></dialog>
-<script type="module" src="/benchmarks/library.js?v=5"></script></body></html>\n`;
+<script type="module" src="/benchmarks/library.js?v=6"></script></body></html>\n`;
  const file=new URL(dir+'index.html',root);
  if(process.argv.includes('--check'))assert.equal(readFileSync(file,'utf8'),html);
  else{mkdirSync(new URL(dir,root),{recursive:true});writeFileSync(file,html)}

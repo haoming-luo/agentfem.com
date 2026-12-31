@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentFEM 0.6.3 · CAE Verification at Scale</title>
+<meta name="description" content="With Cast3M Benchmarks. 75 runnable projects. All 266 scientific checks passed on both macOS and Linux.">
+<link rel="canonical" href="https://agentfem.com/whats-new/0.6.3/">
+<link rel="alternate" hreflang="en" href="https://agentfem.com/whats-new/0.6.3/">
+<link rel="alternate" hreflang="zh-Hans" href="https://agentfem.com/zh/whats-new/0.6.3/">
+<meta property="og:title" content="AgentFEM 0.6.3 · CAE Verification at Scale">
+<meta property="og:description" content="With Cast3M Benchmarks. 75 runnable projects. All 266 scientific checks passed on both macOS and Linux.">
+<meta property="og:url" content="https://agentfem.com/whats-new/0.6.3/">
+<meta property="og:image" content="https://agentfem.com/whats-new/0.6.3/Universe.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site.css?v=nav-7"><link rel="stylesheet" href="/navigation.css"><link rel="stylesheet" href="/whats-new/release.css?v=2">
+<script type="module" src="/navigation.js"></script><script type="module" src="/whats-new/release.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+<div class="wide bar">
+<a href="/" class="brand">AgentFEM</a>
+<nav id="links">
+<a href="/#physics" data-cn="仿真">Simulation</a>
+<a href="/#examples" data-cn="设计">Design</a>
+<a href="/#memory" data-cn="材料">Materials</a>
+<a href="/benchmarks/" data-zhref="/zh/benchmarks/" data-cn="验证案例">Benchmarks</a>
+<a aria-current="page" href="/whats-new/" data-zhref="/zh/whats-new/" data-cn="最新动态">What's New</a>
+<a href="https://lab.haoming-luo.com/learn/en.html" target="_blank" rel="noopener" data-zhref="https://lab.haoming-luo.com/learn/" data-cn="教程">Learn</a>
+<a href="https://haoming-luo.github.io/agentfem/" target="_blank" rel="noopener" data-cn="文档">Docs</a>
+</nav>
+<div class="tools">
+<a id="lang" href="/zh/whats-new/0.6.3/" data-zhref="/" hreflang="zh-Hans" lang="zh-Hans"><img src="/icons/Globe.svg" alt=""><span data-cn="EN">中文</span></a>
+<a class="git" href="https://github.com/haoming-luo/agentfem" target="_blank" rel="noopener">GitHub <img src="/icons/ArrowUpRight.svg" alt=""></a>
+<button id="hamburger" aria-expanded="false" aria-controls="links" aria-label="Menu" data-label="菜单"><img src="/icons/Menu.svg" alt=""></button>
+</div></div></header>
+<main id="content"><section class="opening"><div class="wide first">
+   <div class="headline">
+   <div class="eyebrow"><a href="/whats-new/">What's New</a> <i></i> AgentFEM 0.6.3</div>
+   <h1>CAE Verification at Scale</h1><p class="subline">With Cast3M Benchmarks</p>
+   <p class="summary">75 runnable projects. All 266 scientific checks passed on both macOS and Linux.</p>
+   <div class="actions"><a class="primary" href="#checks">Explore checks ↓</a>
+   <a href="https://github.com/haoming-luo/agentfem/releases/tag/v0.6.3">Release notes ↗</a></div></div>
+   <div class="models" data-focus="fsi4"><img fetchpriority="high" src="/whats-new/0.6.3/hero-1344.webp" alt="Fifteen simulation results. At the centre, a complete ring of water between two cylindrical shells is coloured by pressure." srcset="/whats-new/0.6.3/hero-784.webp 784w, /whats-new/0.6.3/hero-1344.webp 1344w, /whats-new/0.6.3/hero-2240.webp 2240w" sizes="(max-width: 850px) 94vw, 50vw"><a href="#check-elas2" class="spot" style="--x:38.57142857142857%;--y:7.300000000000001%;--w:17.738095238095237%;--h:9.533333333333333%;left:31.429000000000002%;top:4.6%;width:16%;height:9.533333333333333%" aria-label="Pinching a long cylindrical shell"><span>elas2</span></a><a href="#check-elas4" class="spot" style="--x:88.92857142857142%;--y:66.9%;--w:13.809523809523816%;--h:7.933333333333337%;left:85.357%;top:68.60000000000001%;width:13.809523809523816%;height:7.933333333333337%" aria-label="Torsion of a folded Z-section"><span>elas4</span></a><a href="#check-elas8" class="spot" style="--x:6.607142857142858%;--y:32.9%;--w:7.202380952380952%;--h:10.866666666666669%;left:6.071%;top:30.8%;width:7.202380952380952%;height:10.866666666666669%" aria-label="Stress around an elliptical opening"><span>elas8</span></a><a href="#check-ther7or" class="spot" style="--x:90.17857142857143%;--y:26.900000000000002%;--w:10.654761904761912%;--h:11.133333333333331%;left:88.393%;top:26%;width:10.654761904761912%;height:11.133333333333331%" aria-label="Heat flow in a tilted plate"><span>ther7or</span></a><a href="#check-rupt8" class="spot" style="--x:52.5%;--y:86.1%;--w:17.440476190476197%;--h:16.666666666666675%;left:58.392999999999994%;top:81.6%;width:16%;height:16.666666666666675%" aria-label="A cracked laminate in tension"><span>rupt8</span></a><a href="#check-comp2" class="spot" style="--x:17.142857142857142%;--y:86.9%;--w:16.01190476190476%;--h:13.466666666666672%;left:17.5%;top:86.8%;width:16%;height:13.466666666666672%" aria-label="Bending of a two-ply square plate"><span>comp2</span></a><a href="#check-plas2" class="spot" style="--x:77.76785714285714%;--y:80.60000000000001%;--w:9.88095238095238%;--h:17.133333333333333%;left:80%;top:84.6%;width:9.88095238095238%;height:17%" aria-label="Yielding of a hollow sphere"><span>plas2</span></a><a href="#check-Contact3D" class="spot" style="--x:61.33928571428571%;--y:8.9%;--w:10.71428571428571%;--h:12.666666666666664%;left:61.429%;top:8.799999999999999%;width:10.71428571428571%;height:12.666666666666664%" aria-label="Cube against a rigid plane · Initial Separation"><span>Contact3D</span></a><a href="#check-elas11" class="spot" style="--x:28.913690476190478%;--y:74.9%;--w:8.00595238095238%;--h:10.933333333333328%;left:28.036%;top:75%;width:8.00595238095238%;height:10.933333333333328%" aria-label="Thermal expansion of a curved vessel"><span>elas11</span></a><a href="#check-elas3" class="spot" style="--x:74.91071428571429%;--y:19.8%;--w:13.988095238095234%;--h:16.266666666666666%;left:73.75%;top:17%;width:13.988095238095234%;height:16.266666666666666%" aria-label="Pinching a short cylindrical shell"><span>elas3</span></a><a href="#check-rupt6" class="spot" style="--x:12.678571428571427%;--y:63.4%;--w:20.773809523809526%;--h:21.199999999999996%;left:12.5%;top:63%;width:16%;height:17%" aria-label="Three-dimensional penny crack"><span>rupt6</span></a><a href="#check-comp1" class="spot" style="--x:84.91071428571428%;--y:46.9%;--w:18.63095238095238%;--h:19.13333333333333%;left:87.679%;top:43%;width:16%;height:17%" aria-label="Expansion of a laminated cylinder"><span>comp1</span></a><a href="#check-dyna9" class="spot" style="--x:20.892857142857142%;--y:33.699999999999996%;--w:15.238095238095237%;--h:12.466666666666665%;left:24.643%;top:33.800000000000004%;width:15.238095238095237%;height:12.466666666666665%" aria-label="Natural Frequencies and Mode Shapes of a Cantilever Plate"><span>dyna9</span></a><a href="#check-vibr2" class="spot" style="--x:20.267857142857142%;--y:15.299999999999999%;--w:16.369047619047617%;--h:15.866666666666667%;left:19.820999999999998%;top:13.600000000000001%;width:16%;height:15.866666666666667%" aria-label="Radial modes of a hollow sphere"><span>vibr2</span></a><a href="#check-fsi4" class="spot" style="--x:50.98214285714286%;--y:47.699999999999996%;--w:40.595238095238095%;--h:47.93333333333333%;left:51.071%;top:34%;width:16%;height:17%" aria-label="Water between two flexible shells"><span>fsi4</span></a></div>
+  </div><p class="wide caption">15 projects, each on its own scale. Centre: normalized pressure in the water between two concentric cylindrical shells (fsi4, mode 2).</p></section><section class="wide screening" id="motion">
+   <div class="introline"><h2>Physics in Motion</h2><p>Water fills the ring between two cylindrical shells. Colour shows water pressure. Compare how the inner and outer walls move in the first two modes. The final clip shows a cantilever plate twisting.</p></div>
+   <video controls muted playsinline loop preload="none" poster="/whats-new/0.6.3/Motion.png" aria-label="Physics in Motion" src="/whats-new/0.6.3/Playback.mp4"></video>
+   <div class="chapters" hidden><button data-start="0"><small>fsi4 · 18.65 Hz</small>First mode</button><button data-start="4"><small>fsi4 · 56.05 Hz</small>Second mode</button><button data-start="8"><small>dyna9 · 1,183.88 Hz</small>Plate torsion</button></div>
+   <p class="caption">Computed modes. Motion and playback speed are scaled for viewing.</p></section><section class="comparison"><div class="wide split">
+   <div><h2>What Does a Pass Mean?</h2><p>In a separate heat conduction test, we left a term out of the boundary temperature for quadratic elements. All 30 solves converged. Comparing the temperature field with the analytical solution caught all 10 affected results.</p><a href="https://github.com/haoming-luo/agentfem/blob/v0.6.3/docs/release_063.md#run-an-independent-check">Repeat the heat test ↗</a></div>
+   <div class="dots"><div><strong>30<span> / 30</span></strong>Solver converged</div><div aria-hidden="true" style="--n:30"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><strong>20<span> / 30</span></strong>Field matched</div><div aria-hidden="true" style="--n:30"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i></div></div>
+  </div></section><section class="wide atlas" id="checks" data-initial="dyna9">
+ <div class="atlas-head"><div><h2>266 Scientific Checks</h2>
+ <p>Select a project to inspect its results. Each pair of dots marks one check passed on both platforms.</p></div>
+ <label class="find" hidden><input type="search" placeholder="Find a project" aria-label="Search projects and checks"></label></div>
+ <div class="key"><span>macOS</span><span>Linux</span><output aria-live="polite"></output></div>
+ <div class="matrix"><div class="group"><h3>Structures</h3><a href="#check-comp1" class="pair" data-project="comp1" aria-label="Expansion of a laminated cylinder · 1"><span>comp1</span><i aria-hidden="true"><b></b></i><small>1</small></a><a href="#check-elas2" class="pair" data-project="elas2" aria-label="Pinching a long cylindrical shell · 1"><span>elas2</span><i aria-hidden="true"><b></b></i><small>1</small></a><a href="#check-elas3" class="pair" data-project="elas3" aria-label="Pinching a short cylindrical shell · 1"><span>elas3</span><i aria-hidden="true"><b></b></i><small>1</small></a><a href="#check-elas4" class="pair" data-project="elas4" aria-label="Torsion of a folded Z-section · 1"><span>elas4</span><i aria-hidden="true"><b></b></i><small>1</small></a><a href="#check-comp2" class="pair" data-project="comp2" aria-label="Bending of a two-ply square plate · 1"><span>comp2</span><i aria-hidden="true"><b></b></i><small>1</small></a><a href="#check-orth6" class="pair" data-project="orth6" aria-label="Off-axis tension in a single ply · 2"><span>orth6</span><i aria-hidden="true"><b></b><b></b></i><small>2</small></a><a href="#check-elas1" class="pair" data-project="elas1" aria-label="Expansion of a hemispherical shell · 1"><span>elas1</span><i aria-hidden="true"><b></b></i><small>1</small></a><a href="#check-elas7" class="pair" data-project="elas7" aria-label="Cylinder and spherical cap junction · 1"><span>elas7</span><i aria-hidden="true"><b></b></i><small>1</small></a><a href="#check-elas8" class="pair" data-project="elas8" aria-label="Stress around an elliptical opening · 1"><span>elas8</span><i aria-hidden="true"><b></b></i><small>1</small></a><a href="#check-elas13" class="pair" data-project="elas13" aria-label="Beam on an elastic foundation · 6"><span>elas13</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><small>6</small></a><a href="#check-elas20" class="pair" data-project="elas20" aria-label="Expansion of a pressurized elbow · 5"><span>elas20</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><small>5</small></a><a href="#check-stru2" class="pair" data-project="stru2" aria-label="Anisotropy and lateral drift · 6"><span>stru2</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><small>6</small></a><a href="#check-stru4" class="pair" data-project="stru4" aria-label="Curved tube under an end load · 3"><span>stru4</span><i aria-hidden="true"><b></b><b></b><b></b></i><small>3</small></a><a href="#check-testICQ4" class="pair" data-project="testICQ4" aria-label="Nearly incompressible elasticity · 2"><span>testICQ4</span><i aria-hidden="true"><b></b><b></b></i><small>2</small></a><a href="#check-vsur1" class="pair" data-project="vsur1" aria-label="Normals on a discretized arc · 4"><span>vsur1</span><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><small>4</small></a></div><div class="group"><h3>Dynamics</h3><a href="#check-dyna9" class="pair" data-project="dyna9" aria-label="Natural Frequencies and Mode Shapes of a Cantilever Plate · 4"><span>dyna9</span><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><small>4</small></a><a href="#check-vibr13" class="pair" data-project="vibr13" aria-label="Bending Modes of a Cantilever Tube Under Tension · 20"><span>vibr13</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><small>20</small></a><a href="#check-dyna5" class="pair" data-project="dyna5" aria-label="Two bending planes of a fixed beam · 10"><span>dyna5</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><small>10</small></a><a href="#check-dyna6" class="pair" data-project="dyna6" aria-label="Bending modes of a cantilever · 16"><span>dyna6</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><small>16</small></a><a href="#check-vibr2" class="pair" data-project="vibr2" aria-label="Radial modes of a hollow sphere · 5"><span>vibr2</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><small>5</small></a><a href="#check-vibr6" class="pair" data-project="vibr6" aria-label="Onset of divergence in axial flow · 1"><span>vibr6</span><i aria-hidden="true"><b></b></i><small>1</small></a><a href="#check-vibr10" class="pair" data-project="vibr10" aria-label="Rotor response to an unbalanced load · 2"><span>vibr10</span><i aria-hidden="true"><b></b><b></b></i><small>2</small></a><a href="#check-flam1" class="pair" data-project="flam1" aria-label="Buckling of a compressed strip · 2"><span>flam1</span><i aria-hidden="true"><b></b><b></b></i><small>2</small></a><a href="#check-four1" class="pair" data-project="four1" aria-label="Pressure buckling of a thin cylinder · 2"><span>four1</span><i aria-hidden="true"><b></b><b></b></i><small>2</small></a><a href="#check-dyna12" class="pair" data-project="dyna12" aria-label="Free flight after an axial impulse · 2"><span>dyna12</span><i aria-hidden="true"><b></b><b></b></i><small>2</small></a><a href="#check-dy_devo3" class="pair" data-project="dy_devo3" aria-label="Wheel between preloaded planes · 2"><span>dy_devo3</span><i aria-hidden="true"><b></b><b></b></i><small>2</small></a><a href="#check-dy_devo5" class="pair" data-project="dy_devo5" aria-label="A spring-supported beam after a pulse · 4"><span>dy_devo5</span><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><small>4</small></a><a href="#check-dy_devo6" class="pair" data-project="dy_devo6" aria-label="Two impacts on a yielding stop · 1"><span>dy_devo6</span><i aria-hidden="true"><b></b></i><small>1</small></a><a href="#check-dyna_nl1" class="pair" data-project="dyna_nl1" aria-label="Release of a prestretched bar · 2"><span>dyna_nl1</span><i aria-hidden="true"><b></b><b></b></i><small>2</small></a><a href="#check-fsi4" class="pair" data-project="fsi4" aria-label="Water between two flexible shells · 2"><span>fsi4</span><i aria-hidden="true"><b></b><b></b></i><small>2</small></a></div><div class="group"><h3>Plasticity & creep</h3><a href="#check-plas2" class="pair" data-project="plas2" aria-label="Yielding of a hollow sphere · 2"><span>plas2</span><i aria-hidden="true"><b></b><b></b></i><small>2</small></a><a href="#check-plas8" class="pair" data-project="plas8" aria-label="End Reaction in Elastoplastic Shell Bending · 1"><span>plas8</span><i aria-hidden="true"><b></b></i><small>1</small></a><a href="#check-plas1" class="pair" data-project="plas1" aria-label="A strip in plastic bending · 2"><span>plas1</span><i aria-hidden="true"><b></b><b></b></i><small>2</small></a><a href="#check-plas6" class="pair" data-project="plas6" aria-label="Approaching the plastic moment · 9"><span>plas6</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><small>9</small></a><a href="#check-plas7" class="pair" data-project="plas7" aria-label="Bending stress across the thickness · 2"><span>plas7</span><i aria-hidden="true"><b></b><b></b></i><small>2</small></a><a href="#check-plas11" class="pair" data-project="plas11" aria-label="Moment sharing in a built-up section · 3"><span>plas11</span><i aria-hidden="true"><b></b><b></b><b></b></i><small>3</small></a><a href="#check-plas13" class="pair" data-project="plas13" aria-label="A column with a yielding base · 3"><span>plas13</span><i aria-hidden="true"><b></b><b></b><b></b></i><small>3</small></a><a href="#check-plas4" class="pair" data-project="plas4" aria-label="Stress reversal in a confined cube · 3"><span>plas4</span><i aria-hidden="true"><b></b><b></b><b></b></i><small>3</small></a><a href="#check-cube" class="pair" data-project="cube" aria-label="Residual stress at zero strain · 3"><span>cube</span><i aria-hidden="true"><b></b><b></b><b></b></i><small>3</small></a><a href="#check-plas5" class="pair" data-project="plas5" aria-label="Equal biaxial stretch after yield · 2"><span>plas5</span><i aria-hidden="true"><b></b><b></b></i><small>2</small></a><a href="#check-plas9" class="pair" data-project="plas9" aria-label="Softening under uniaxial tension · 1"><span>plas9</span><i aria-hidden="true"><b></b></i><small>1</small></a><a href="#check-plas10" class="pair" data-project="plas10" aria-label="Isotropic compaction of clay · 5"><span>plas10</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><small>5</small></a><a href="#check-norton_cis1" class="pair" data-project="norton_cis1" aria-label="Creep under steady shear · 2"><span>norton_cis1</span><i aria-hidden="true"><b></b><b></b></i><small>2</small></a><a href="#check-norton_tra1" class="pair" data-project="norton_tra1" aria-label="Axial creep at constant force · 2"><span>norton_tra1</span><i aria-hidden="true"><b></b><b></b></i><small>2</small></a><a href="#check-ohno2" class="pair" data-project="ohno2" aria-label="Shell and solid under a ring load · 1"><span>ohno2</span><i aria-hidden="true"><b></b></i><small>1</small></a></div><div class="group"><h3>Fracture & damage</h3><a href="#check-rupt1" class="pair" data-project="rupt1" aria-label="Circumferential crack in a tube · 3"><span>rupt1</span><i aria-hidden="true"><b></b><b></b><b></b></i><small>3</small></a><a href="#check-rupt2" class="pair" data-project="rupt2" aria-label="Thermally loaded edge crack · 3"><span>rupt2</span><i aria-hidden="true"><b></b><b></b><b></b></i><small>3</small></a><a href="#check-rupt3" class="pair" data-project="rupt3" aria-label="Opening under remote tension · 3"><span>rupt3</span><i aria-hidden="true"><b></b><b></b><b></b></i><small>3</small></a><a href="#check-rupt5" class="pair" data-project="rupt5" aria-label="Pressure inside a penny crack · 3"><span>rupt5</span><i aria-hidden="true"><b></b><b></b><b></b></i><small>3</small></a><a href="#check-rupt6" class="pair" data-project="rupt6" aria-label="Three-dimensional penny crack · 4"><span>rupt6</span><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><small>4</small></a><a href="#check-rupt7" class="pair" data-project="rupt7" aria-label="Mixed-mode loading of an inclined slit · 2"><span>rupt7</span><i aria-hidden="true"><b></b><b></b></i><small>2</small></a><a href="#check-rupt8" class="pair" data-project="rupt8" aria-label="A cracked laminate in tension · 2"><span>rupt8</span><i aria-hidden="true"><b></b><b></b></i><small>2</small></a><a href="#check-beton" class="pair" data-project="beton" aria-label="Softening across a fixed crack plane · 3"><span>beton</span><i aria-hidden="true"><b></b><b></b><b></b></i><small>3</small></a><a href="#check-endoaxi1" class="pair" data-project="endoaxi1" aria-label="A cylinder below damage onset · 6"><span>endoaxi1</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><small>6</small></a><a href="#check-endoaxi2" class="pair" data-project="endoaxi2" aria-label="Damage during heated extension · 12"><span>endoaxi2</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><small>12</small></a><a href="#check-endoaxi3" class="pair" data-project="endoaxi3" aria-label="Damage during heated compression · 6"><span>endoaxi3</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><small>6</small></a><a href="#check-endocp1" class="pair" data-project="endocp1" aria-label="A thin strip below damage onset · 6"><span>endocp1</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><small>6</small></a><a href="#check-preston1" class="pair" data-project="preston1" aria-label="Four points on the PTW hardening law · 2"><span>preston1</span><i aria-hidden="true"><b></b><b></b></i><small>2</small></a><a href="#check-zeril1" class="pair" data-project="zeril1" aria-label="Hardening in a BCC metal · 2"><span>zeril1</span><i aria-hidden="true"><b></b><b></b></i><small>2</small></a><a href="#check-pore1" class="pair" data-project="pore1" aria-label="Pore pressure after excavation · 2"><span>pore1</span><i aria-hidden="true"><b></b><b></b></i><small>2</small></a></div><div class="group"><h3>Heat & interfaces</h3><a href="#check-ther1bis" class="pair" data-project="ther1bis" aria-label="Internal heating in a wall · 1"><span>ther1bis</span><i aria-hidden="true"><b></b></i><small>1</small></a><a href="#check-ther7or" class="pair" data-project="ther7or" aria-label="Heat flow in a tilted plate · 7"><span>ther7or</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><small>7</small></a><a href="#check-ther-perm" class="pair" data-project="ther-perm" aria-label="A wall with variable conductivity · 1"><span>ther-perm</span><i aria-hidden="true"><b></b></i><small>1</small></a><a href="#check-elas11" class="pair" data-project="elas11" aria-label="Thermal expansion of a curved vessel · 1"><span>elas11</span><i aria-hidden="true"><b></b></i><small>1</small></a><a href="#check-thme1" class="pair" data-project="thme1" aria-label="Expansion during transient heating · 2"><span>thme1</span><i aria-hidden="true"><b></b><b></b></i><small>2</small></a><a href="#check-thpl1" class="pair" data-project="thpl1" aria-label="Radial growth between fixed ends · 4"><span>thpl1</span><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><small>4</small></a><a href="#check-plas12" class="pair" data-project="plas12" aria-label="A heated pipe under axial restraint · 1"><span>plas12</span><i aria-hidden="true"><b></b></i><small>1</small></a><a href="#check-joi22" class="pair" data-project="joi22" aria-label="Normal opening of a line joint · 2"><span>joi22</span><i aria-hidden="true"><b></b><b></b></i><small>2</small></a><a href="#check-joi44" class="pair" data-project="joi44" aria-label="Thermal loading of a square joint · 6"><span>joi44</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><small>6</small></a><a href="#check-joi45" class="pair" data-project="joi45" aria-label="Shear of an orthotropic joint · 3"><span>joi45</span><i aria-hidden="true"><b></b><b></b><b></b></i><small>3</small></a><a href="#check-Contact2D" class="pair" data-project="Contact2D" aria-label="Square against a rigid plane · Initial Separation · 5"><span>Contact2D</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><small>5</small></a><a href="#check-Contact2Djeu" class="pair" data-project="Contact2Djeu" aria-label="Square against a rigid plane · Prescribed Clearance · 5"><span>Contact2Djeu</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><small>5</small></a><a href="#check-Contact2Djeufaible" class="pair" data-project="Contact2Djeufaible" aria-label="Square against a rigid plane · Edge-Averaged Gap · 5"><span>Contact2Djeufaible</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><small>5</small></a><a href="#check-Contact3D" class="pair" data-project="Contact3D" aria-label="Cube against a rigid plane · Initial Separation · 6"><span>Contact3D</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><small>6</small></a><a href="#check-Contact3Djeu" class="pair" data-project="Contact3Djeu" aria-label="Frictionless Contact Between a Cube and a Rigid Plane · Prescribed Clearance · 6"><span>Contact3Djeu</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><small>6</small></a></div></div>
+ <p class="empty" hidden>No matching projects. <button>Clear search</button></p>
+ <div class="records"><article class="record" id="check-comp1" tabindex="-1">
+ <div class="recordtop"><div><small>A01 / comp1</small><h3>Expansion of a laminated cylinder</h3></div>
+ <a href="/benchmarks/#comp1">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="comp1">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">radial_PA</th><td data-label="Reference">6.415850000000001e-06</td><td data-label="macOS">6.1612819161761615e-06</td><td data-label="Linux">6.16128191617594e-06</td><td data-label="Criterion">allclose(rtol=0, atol=3.20793e-07)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>comp1.dgibi:174-191; CEA DEMT 85-482 LC8</p>
+ <p>macOS: 20261231T053558Z-99f0f6 · Linux: 20261231T054133Z-f4f421</p>
+ <a href="/benchmarks/downloads/AgentFEM-comp1.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-elas2" tabindex="-1">
+ <div class="recordtop"><div><small>A02 / elas2</small><h3>Pinching a long cylindrical shell</h3></div>
+ <a href="/benchmarks/#elas2">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="elas2">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">deflection</th><td data-label="Reference">-1.14</td><td data-label="macOS">-1.1394265095246872</td><td data-label="Linux">-1.139426509525222</td><td data-label="Criterion">allclose(rtol=0, atol=0.000684)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>Original DKT target; linear faceted shell</p>
+ <p>macOS: 20261231T053629Z-5e66f1 · Linux: 20261231T054151Z-86d9a5</p>
+ <a href="/benchmarks/downloads/AgentFEM-elas2.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-elas3" tabindex="-1">
+ <div class="recordtop"><div><small>A03 / elas3</small><h3>Pinching a short cylindrical shell</h3></div>
+ <a href="/benchmarks/#elas3">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="elas3">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">deflection</th><td data-label="Reference">-0.452</td><td data-label="macOS">-0.4521421983894288</td><td data-label="Linux">-0.4521421983889527</td><td data-label="Criterion">allclose(rtol=0, atol=0.0001808)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>Original DKT target; linear faceted shell</p>
+ <p>macOS: 20261231T053632Z-2d2740 · Linux: 20261231T054152Z-3fbcde</p>
+ <a href="/benchmarks/downloads/AgentFEM-elas3.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-elas4" tabindex="-1">
+ <div class="recordtop"><div><small>A04 / elas4</small><h3>Torsion of a folded Z-section</h3></div>
+ <a href="/benchmarks/#elas4">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="elas4">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">axial</th><td data-label="Reference">-108.0</td><td data-label="macOS">-108.29655192436684</td><td data-label="Linux">-108.29655192416337</td><td data-label="Criterion">allclose(rtol=0, atol=5.4)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>elas4: adjacent-element mean at A, MITC4+</p>
+ <p>macOS: 20261231T053633Z-2985b2 · Linux: 20261231T054153Z-86c6a3</p>
+ <a href="/benchmarks/downloads/AgentFEM-elas4.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-comp2" tabindex="-1">
+ <div class="recordtop"><div><small>A05 / comp2</small><h3>Bending of a two-ply square plate</h3></div>
+ <a href="/benchmarks/#comp2">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="comp2">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">center_deflection</th><td data-label="Reference">23.25</td><td data-label="macOS">23.125656960430735</td><td data-label="Linux">23.12565696042678</td><td data-label="Criterion">allclose(rtol=0, atol=0.2325)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>comp2.dgibi:121-123; centre deflection</p>
+ <p>macOS: 20261231T053601Z-e8f329 · Linux: 20261231T054133Z-9a5acc</p>
+ <a href="/benchmarks/downloads/AgentFEM-comp2.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-orth6" tabindex="-1">
+ <div class="recordtop"><div><small>A06 / orth6</small><h3>Off-axis tension in a single ply</h3></div>
+ <a href="/benchmarks/#orth6">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="orth6">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">including_VE</th><td data-label="Reference">0.0</td><td data-label="macOS">0.009110118283016222</td><td data-label="Linux">0.009110118283029323</td><td data-label="Criterion">allclose(rtol=0, atol=0.01)</td></tr><tr><th scope="row">original</th><td data-label="Reference">0.0</td><td data-label="macOS">0.009110118283016222</td><td data-label="Linux">0.009110118283029323</td><td data-label="Criterion">allclose(rtol=0, atol=0.01)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>orth6.dgibi</p>
+ <p>macOS: 20261231T053713Z-a60a7c · Linux: 20261231T054210Z-0b2535</p>
+ <a href="/benchmarks/downloads/AgentFEM-orth6.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-elas1" tabindex="-1">
+ <div class="recordtop"><div><small>A07 / elas1</small><h3>Expansion of a hemispherical shell</h3></div>
+ <a href="/benchmarks/#elas1">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="elas1">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">rim_displacement</th><td data-label="Reference">4.677</td><td data-label="macOS">4.668537283665738</td><td data-label="Linux">4.668537283666682</td><td data-label="Criterion">abs(actual - expected) &lt; atol + rtol * abs(expected)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>elas1: COQ2, radial rim displacement, SI</p>
+ <p>macOS: 20261231T053619Z-55b387 · Linux: 20261231T054147Z-baf581</p>
+ <a href="/benchmarks/downloads/AgentFEM-elas1.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-elas7" tabindex="-1">
+ <div class="recordtop"><div><small>A08 / elas7</small><h3>Cylinder and spherical cap junction</h3></div>
+ <a href="/benchmarks/#elas7">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="elas7">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">LE9</th><td data-label="Reference">-319.9</td><td data-label="macOS">-312.20753103368753</td><td data-label="Linux">-312.207531033687</td><td data-label="Criterion">allclose(rtol=0, atol=7.9975)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>elas7.dgibi:195-202,241; NAFEMS LE9</p>
+ <p>macOS: 20261231T053635Z-f37308 · Linux: 20261231T054155Z-9bc116</p>
+ <a href="/benchmarks/downloads/AgentFEM-elas7.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-elas8" tabindex="-1">
+ <div class="recordtop"><div><small>A09 / elas8</small><h3>Stress around an elliptical opening</h3></div>
+ <a href="/benchmarks/#elas8">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="elas8">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">Q9_continuum_target</th><td data-label="Reference">92.7</td><td data-label="macOS">92.94295683784443</td><td data-label="Linux">92.94295683785737</td><td data-label="Criterion">allclose(rtol=0, atol=0.927)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>elas8.dgibi, LE1; different element and nodal stress recovery</p>
+ <p>macOS: 20261231T053638Z-a37d87 · Linux: 20261231T054155Z-5fcbba</p>
+ <a href="/benchmarks/downloads/AgentFEM-elas8.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-elas13" tabindex="-1">
+ <div class="recordtop"><div><small>A10 / elas13</small><h3>Beam on an elastic foundation</h3></div>
+ <a href="/benchmarks/#elas13">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="elas13">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">fy_A</th><td data-label="Reference">11674.0</td><td data-label="macOS">11586.469571559937</td><td data-label="Linux">11586.469571559937</td><td data-label="Criterion">allclose(rtol=0, atol=583.7)</td></tr><tr><th scope="row">mz_D</th><td data-label="Reference">33840.0</td><td data-label="macOS">33452.8457765404</td><td data-label="Linux">33452.8457772949</td><td data-label="Criterion">allclose(rtol=0, atol=1692)</td></tr><tr><th scope="row">relative_force_balance_error</th><td data-label="Reference">0.0</td><td data-label="macOS">5.568263628106441e-09</td><td data-label="Linux">4.699243730714118e-09</td><td data-label="Criterion">allclose(rtol=0, atol=1e-07)</td></tr><tr><th scope="row">relative_moment_balance_error</th><td data-label="Reference">0.0</td><td data-label="macOS">2.486439019816731e-09</td><td data-label="Linux">3.751398731213458e-09</td><td data-label="Criterion">allclose(rtol=0, atol=1e-07)</td></tr><tr><th scope="row">rz_A</th><td data-label="Reference">-0.003045</td><td data-label="macOS">-0.0031560262121410752</td><td data-label="Linux">-0.0031560262128645725</td><td data-label="Criterion">allclose(rtol=0, atol=0.00015225)</td></tr><tr><th scope="row">uy_D</th><td data-label="Reference">-0.00423326</td><td data-label="macOS">-0.0043567908201075254</td><td data-label="Linux">-0.004356790820119919</td><td data-label="Criterion">allclose(rtol=0, atol=0.000211663)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>elas13.dgibi; section moment by equilibrium</p><p>independent force and torque equilibrium; includes nodal couples</p>
+ <p>macOS: 20261231T053624Z-cc6419 · Linux: 20261231T054149Z-31c9b9</p>
+ <a href="/benchmarks/downloads/AgentFEM-elas13.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-elas20" tabindex="-1">
+ <div class="recordtop"><div><small>A11 / elas20</small><h3>Expansion of a pressurized elbow</h3></div>
+ <a href="/benchmarks/#elas20">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="elas20">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">ux_B</th><td data-label="Reference">0.0008219999999999999</td><td data-label="macOS">0.0008226917947907181</td><td data-label="Linux">0.0008226917947900847</td><td data-label="Criterion">allclose(rtol=0, atol=4.11e-05)</td></tr><tr><th scope="row">ux_Bp</th><td data-label="Reference">0.00013700000000000002</td><td data-label="macOS">0.00013754356193646736</td><td data-label="Linux">0.00013754356193583403</td><td data-label="Criterion">allclose(rtol=0, atol=6.85e-06)</td></tr><tr><th scope="row">uy_Ap</th><td data-label="Reference">0.0006850000000000001</td><td data-label="macOS">0.0006851482328542627</td><td data-label="Linux">0.0006851482328542558</td><td data-label="Criterion">allclose(rtol=0, atol=3.425e-05)</td></tr><tr><th scope="row">uy_B</th><td data-label="Reference">0.0008219999999999999</td><td data-label="macOS">0.0008226917947885171</td><td data-label="Linux">0.0008226917947894919</td><td data-label="Criterion">allclose(rtol=0, atol=4.11e-05)</td></tr><tr><th scope="row">uy_Bp</th><td data-label="Reference">0.0008219999999999999</td><td data-label="macOS">0.0008226917947897401</td><td data-label="Linux">0.0008226917947898952</td><td data-label="Criterion">allclose(rtol=0, atol=4.11e-05)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>elas20.dgibi: 5%</p>
+ <p>macOS: 20261231T053630Z-4c1df8 · Linux: 20261231T054151Z-b8474a</p>
+ <a href="/benchmarks/downloads/AgentFEM-elas20.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-stru2" tabindex="-1">
+ <div class="recordtop"><div><small>A12 / stru2</small><h3>Anisotropy and lateral drift</h3></div>
+ <a href="/benchmarks/#stru2">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="stru2">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">ux_A</th><td data-label="Reference">0.00010980000000000001</td><td data-label="macOS">0.00010996077420333283</td><td data-label="Linux">0.0001099607742033302</td><td data-label="Criterion">allclose(rtol=0, atol=5.49e-06)</td></tr><tr><th scope="row">ux_D</th><td data-label="Reference">0.0001003</td><td data-label="macOS">9.950824071473434e-05</td><td data-label="Linux">9.950824071473793e-05</td><td data-label="Criterion">allclose(rtol=0, atol=5.015e-06)</td></tr><tr><th scope="row">ux_E</th><td data-label="Reference">4.7680000000000004e-05</td><td data-label="macOS">4.766797288674626e-05</td><td data-label="Linux">4.766797288674575e-05</td><td data-label="Criterion">allclose(rtol=0, atol=2.384e-06)</td></tr><tr><th scope="row">uy_A</th><td data-label="Reference">-0.0001309</td><td data-label="macOS">-0.00013127634053968908</td><td data-label="Linux">-0.00013127634053968282</td><td data-label="Criterion">allclose(rtol=0, atol=6.545e-06)</td></tr><tr><th scope="row">uy_D</th><td data-label="Reference">-7.134e-05</td><td data-label="macOS">-7.17063927847778e-05</td><td data-label="Linux">-7.170639278477054e-05</td><td data-label="Criterion">allclose(rtol=0, atol=3.567e-06)</td></tr><tr><th scope="row">uy_E</th><td data-label="Reference">-4.965e-05</td><td data-label="macOS">-4.981224589529624e-05</td><td data-label="Linux">-4.9812245895293314e-05</td><td data-label="Criterion">allclose(rtol=0, atol=2.4825e-06)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>stru2.dgibi</p><p>stru2.dgibi additional check</p>
+ <p>macOS: 20261231T053807Z-521e3c · Linux: 20261231T054242Z-d0cf94</p>
+ <a href="/benchmarks/downloads/AgentFEM-stru2.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-stru4" tabindex="-1">
+ <div class="recordtop"><div><small>A13 / stru4</small><h3>Curved tube under an end load</h3></div>
+ <a href="/benchmarks/#stru4">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="stru4">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">rz_B</th><td data-label="Reference">0.16539243751223623</td><td data-label="macOS">0.16532532208008488</td><td data-label="Linux">0.16532532214889728</td><td data-label="Criterion">allclose(rtol=0, atol=0.00826962)</td></tr><tr><th scope="row">ux_B</th><td data-label="Reference">0.3790786112975103</td><td data-label="macOS">0.3785601342132002</td><td data-label="Linux">0.37856013440107655</td><td data-label="Criterion">allclose(rtol=0, atol=0.0189539)</td></tr><tr><th scope="row">uy_B</th><td data-label="Reference">0.2417334394060806</td><td data-label="macOS">0.24161635583215063</td><td data-label="Linux">0.2416163559709354</td><td data-label="Criterion">allclose(rtol=0, atol=0.0120867)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>stru4.dgibi, analytical beam</p>
+ <p>macOS: 20261231T053808Z-5f1c4d · Linux: 20261231T054244Z-4e2d3a</p>
+ <a href="/benchmarks/downloads/AgentFEM-stru4.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-testICQ4" tabindex="-1">
+ <div class="recordtop"><div><small>A14 / testICQ4</small><h3>Nearly incompressible elasticity</h3></div>
+ <a href="/benchmarks/#testICQ4">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="testICQ4">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">mean_stress_max</th><td data-label="Reference">-100000.0</td><td data-label="macOS">-99748.2366207994</td><td data-label="Linux">-99748.23662076899</td><td data-label="Criterion">allclose(rtol=0, atol=1000)</td></tr><tr><th scope="row">uy_corner</th><td data-label="Reference">1.4990000000000002e-05</td><td data-label="macOS">1.4859387634823694e-05</td><td data-label="Linux">1.4859387634822462e-05</td><td data-label="Criterion">allclose(rtol=0, atol=1.499e-07)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>testICQ4.dgibi / in-plane B-bar</p>
+ <p>macOS: 20261231T053810Z-9f41d7 · Linux: 20261231T054246Z-55cfb0</p>
+ <a href="/benchmarks/downloads/AgentFEM-testICQ4.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-vsur1" tabindex="-1">
+ <div class="recordtop"><div><small>A15 / vsur1</small><h3>Normals on a discretized arc</h3></div>
+ <a href="/benchmarks/#vsur1">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="vsur1">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">norm_minus_jacobian</th><td data-label="Reference">0.0</td><td data-label="macOS">4.440892098500626e-16</td><td data-label="Linux">4.440892098500626e-16</td><td data-label="Criterion">allclose(rtol=0, atol=1e-06)</td></tr><tr><th scope="row">normal_max</th><td data-label="Reference">1.0</td><td data-label="macOS">1.0000000000000004</td><td data-label="Linux">1.0000000000000004</td><td data-label="Criterion">allclose(rtol=0, atol=1e-06)</td></tr><tr><th scope="row">normal_min</th><td data-label="Reference">1.0</td><td data-label="macOS">0.9999999999999998</td><td data-label="Linux">0.9999999999999998</td><td data-label="Criterion">allclose(rtol=0, atol=1e-06)</td></tr><tr><th scope="row">range</th><td data-label="Reference">0.0</td><td data-label="macOS">6.661338147750939e-16</td><td data-label="Linux">6.661338147750939e-16</td><td data-label="Criterion">allclose(rtol=0, atol=1e-06)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>vsur1: norm identities, UFL on SEG2</p>
+ <p>macOS: 20261231T053839Z-eec122 · Linux: 20261231T054303Z-acd73b</p>
+ <a href="/benchmarks/downloads/AgentFEM-vsur1.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-dyna9" tabindex="-1">
+ <div class="recordtop"><div><small>B01 / dyna9</small><h3>Natural Frequencies and Mode Shapes of a Cantilever Plate</h3></div>
+ <a href="/benchmarks/#dyna9">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="dyna9">
+ <table><thead><tr><th>Check (Hz)</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Error &lt; 1% · macOS / Linux</th></tr></thead>
+ <tbody><tr><th scope="row">f1</th><td data-label="Reference (Hz)" title="84.6">84.6</td><td data-label="macOS" title="83.91819345943021">83.9182</td><td data-label="Linux" title="83.91819348917018">83.9182</td><td data-label="Error &lt; 1%">0.806% / 0.806%</td></tr><tr><th scope="row">f2</th><td data-label="Reference (Hz)" title="363.8">363.8</td><td data-label="macOS" title="361.2417471652672">361.242</td><td data-label="Linux" title="361.2417471766678">361.242</td><td data-label="Error &lt; 1%">0.703% / 0.703%</td></tr><tr><th scope="row">f3</th><td data-label="Reference (Hz)" title="526.6">526.6</td><td data-label="macOS" title="527.6483639347964">527.648</td><td data-label="Linux" title="527.6483639402625">527.648</td><td data-label="Error &lt; 1%">0.199% / 0.199%</td></tr><tr><th scope="row">f4</th><td data-label="Reference (Hz)" title="1187.0">1187</td><td data-label="macOS" title="1183.8815512060976">1183.88</td><td data-label="Linux" title="1183.8815512060478">1183.88</td><td data-label="Error &lt; 1%">0.263% / 0.263%</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>dyna9.dgibi: M.V. Barton 1951, each error &lt; 1%.</p>
+ <p>macOS: 20261231T053616Z-9b570b · Linux: 20261231T054145Z-cc4b08</p>
+ <a href="/benchmarks/downloads/AgentFEM-dyna9.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-vibr13" tabindex="-1">
+ <div class="recordtop"><div><small>B02 / vibr13</small><h3>Bending Modes of a Cantilever Tube Under Tension</h3></div>
+ <a href="/benchmarks/#vibr13">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="vibr13">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">POUT_f1</th><td data-label="Reference">37.24</td><td data-label="macOS">37.24720393209382</td><td data-label="Linux">37.24720393873644</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr><tr><th scope="row">POUT_f10</th><td data-label="Reference">5275.0</td><td data-label="macOS">5482.030728774827</td><td data-label="Linux">5482.030728770902</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr><tr><th scope="row">POUT_f2</th><td data-label="Reference">184.35</td><td data-label="macOS">184.6593762771136</td><td data-label="Linux">184.65937627672258</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr><tr><th scope="row">POUT_f3</th><td data-label="Reference">489.36</td><td data-label="macOS">491.4156626009043</td><td data-label="Linux">491.41566260079475</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr><tr><th scope="row">POUT_f4</th><td data-label="Reference">942.76</td><td data-label="macOS">950.1098076633169</td><td data-label="Linux">950.1098076623022</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr><tr><th scope="row">POUT_f5</th><td data-label="Reference">1541.4</td><td data-label="macOS">1560.4844305185486</td><td data-label="Linux">1560.4844305192573</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr><tr><th scope="row">POUT_f6</th><td data-label="Reference">1934.2</td><td data-label="macOS">1934.1059086115263</td><td data-label="Linux">1934.105908611765</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr><tr><th scope="row">POUT_f7</th><td data-label="Reference">2280.0</td><td data-label="macOS">2320.844551889813</td><td data-label="Linux">2320.844551890457</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr><tr><th scope="row">POUT_f8</th><td data-label="Reference">3152.7</td><td data-label="macOS">3229.3502467830076</td><td data-label="Linux">3229.3502467825047</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr><tr><th scope="row">POUT_f9</th><td data-label="Reference">4153.3</td><td data-label="macOS">4283.877569681127</td><td data-label="Linux">4283.877569681344</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr><tr><th scope="row">TIMO_f1</th><td data-label="Reference">37.24</td><td data-label="macOS">37.22965335854481</td><td data-label="Linux">37.22965335935715</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr><tr><th scope="row">TIMO_f10</th><td data-label="Reference">5275.0</td><td data-label="macOS">5271.96806851974</td><td data-label="Linux">5271.96806851983</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr><tr><th scope="row">TIMO_f2</th><td data-label="Reference">184.35</td><td data-label="macOS">184.25158675545035</td><td data-label="Linux">184.251586755326</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr><tr><th scope="row">TIMO_f3</th><td data-label="Reference">489.36</td><td data-label="macOS">488.966070708441</td><td data-label="Linux">488.9660707084478</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr><tr><th scope="row">TIMO_f4</th><td data-label="Reference">942.76</td><td data-label="macOS">941.7809701359249</td><td data-label="Linux">941.7809701361629</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr><tr><th scope="row">TIMO_f5</th><td data-label="Reference">1541.4</td><td data-label="macOS">1539.5666296670474</td><td data-label="Linux">1539.5666296671254</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr><tr><th scope="row">TIMO_f6</th><td data-label="Reference">1934.2</td><td data-label="macOS">1934.105908611857</td><td data-label="Linux">1934.1059086118648</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr><tr><th scope="row">TIMO_f7</th><td data-label="Reference">2280.0</td><td data-label="macOS">2277.214089466483</td><td data-label="Linux">2277.2140894663476</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr><tr><th scope="row">TIMO_f8</th><td data-label="Reference">3152.7</td><td data-label="macOS">3149.158856141993</td><td data-label="Linux">3149.15885614207</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr><tr><th scope="row">TIMO_f9</th><td data-label="Reference">4153.3</td><td data-label="macOS">4149.451421965693</td><td data-label="Linux">4149.451421965609</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>vibr13.dgibi: LisFreqT (VITAMINE except axial), first 10, each &lt; 5%.</p>
+ <p>macOS: 20261231T053832Z-22f913 · Linux: 20261231T054259Z-5dfc40</p>
+ <a href="/benchmarks/downloads/AgentFEM-vibr13.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-dyna5" tabindex="-1">
+ <div class="recordtop"><div><small>B03 / dyna5</small><h3>Two bending planes of a fixed beam</h3></div>
+ <a href="/benchmarks/#dyna5">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="dyna5">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">f1</th><td data-label="Reference">0.65</td><td data-label="macOS">0.650309539751046</td><td data-label="Linux">0.6503095397511287</td><td data-label="Criterion">allclose(rtol=0, atol=0.0325)</td></tr><tr><th scope="row">fixed_fixed_1</th><td data-label="Reference">0.65</td><td data-label="macOS">0.6508300289495437</td><td data-label="Linux">0.6508300289493728</td><td data-label="Criterion">allclose(rtol=0, atol=0.0325)</td></tr><tr><th scope="row">fixed_fixed_4</th><td data-label="Reference">0.65</td><td data-label="macOS">0.6503287496550241</td><td data-label="Linux">0.6503287496516653</td><td data-label="Criterion">allclose(rtol=0, atol=0.0325)</td></tr><tr><th scope="row">fixed_fixed_8</th><td data-label="Reference">0.65</td><td data-label="macOS">0.6503120827478737</td><td data-label="Linux">0.6503120827498837</td><td data-label="Criterion">allclose(rtol=0, atol=0.0325)</td></tr><tr><th scope="row">fixed_free_1</th><td data-label="Reference">0.65</td><td data-label="macOS">0.6505820910039688</td><td data-label="Linux">0.6505820910037968</td><td data-label="Criterion">allclose(rtol=0, atol=0.0325)</td></tr><tr><th scope="row">fixed_free_4</th><td data-label="Reference">0.65</td><td data-label="macOS">0.6503192548309913</td><td data-label="Linux">0.650319254832393</td><td data-label="Criterion">allclose(rtol=0, atol=0.0325)</td></tr><tr><th scope="row">fixed_free_8</th><td data-label="Reference">0.65</td><td data-label="macOS">0.650310811306382</td><td data-label="Linux">0.6503108113029665</td><td data-label="Criterion">allclose(rtol=0, atol=0.0325)</td></tr><tr><th scope="row">free_free_1</th><td data-label="Reference">0.65</td><td data-label="macOS">0.6503348019908173</td><td data-label="Linux">0.6503348019906451</td><td data-label="Criterion">allclose(rtol=0, atol=0.0325)</td></tr><tr><th scope="row">free_free_4</th><td data-label="Reference">0.65</td><td data-label="macOS">0.6503097609662506</td><td data-label="Linux">0.6503097609638075</td><td data-label="Criterion">allclose(rtol=0, atol=0.0325)</td></tr><tr><th scope="row">free_free_8</th><td data-label="Reference">0.65</td><td data-label="macOS">0.6503095398775389</td><td data-label="Linux">0.6503095398744808</td><td data-label="Criterion">allclose(rtol=0, atol=0.0325)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>dyna5: full-span frequency only</p><p>Cast3M dyna5.dgibi</p><p>Modal retention sensitivity against dyna5</p>
+ <p>macOS: 20261231T053614Z-c59ae7 · Linux: 20261231T054143Z-e0c9ac</p>
+ <a href="/benchmarks/downloads/AgentFEM-dyna5.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-dyna6" tabindex="-1">
+ <div class="recordtop"><div><small>B04 / dyna6</small><h3>Bending modes of a cantilever</h3></div>
+ <a href="/benchmarks/#dyna6">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="dyna6">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">arnoldi_f1</th><td data-label="Reference">17.71</td><td data-label="macOS">17.703575177928364</td><td data-label="Linux">17.703575177932123</td><td data-label="Criterion">allclose(rtol=0, atol=0.1771)</td></tr><tr><th scope="row">arnoldi_f2</th><td data-label="Reference">110.98</td><td data-label="macOS">110.70685825746861</td><td data-label="Linux">110.70685825746975</td><td data-label="Criterion">allclose(rtol=0, atol=1.1098)</td></tr><tr><th scope="row">arnoldi_uz_q2</th><td data-label="Reference">0.0</td><td data-label="macOS">0.00047705461575473575</td><td data-label="Linux">0.0004770546157544517</td><td data-label="Criterion">allclose(rtol=0, atol=0.01)</td></tr><tr><th scope="row">f1</th><td data-label="Reference">17.71</td><td data-label="macOS">17.703575178076672</td><td data-label="Linux">17.703575178074022</td><td data-label="Criterion">allclose(rtol=0, atol=0.1771)</td></tr><tr><th scope="row">f2</th><td data-label="Reference">110.98</td><td data-label="macOS">110.70685825749018</td><td data-label="Linux">110.70685825749146</td><td data-label="Criterion">allclose(rtol=0, atol=1.1098)</td></tr><tr><th scope="row">interval_f1</th><td data-label="Reference">17.71</td><td data-label="macOS">17.703575182939968</td><td data-label="Linux">17.703575182939968</td><td data-label="Criterion">allclose(rtol=0, atol=0.1771)</td></tr><tr><th scope="row">interval_f2</th><td data-label="Reference">110.98</td><td data-label="macOS">110.70685825971451</td><td data-label="Linux">110.70685825971451</td><td data-label="Criterion">allclose(rtol=0, atol=1.1098)</td></tr><tr><th scope="row">interval_uz_q2</th><td data-label="Reference">0.0</td><td data-label="macOS">0.00047705461593379385</td><td data-label="Linux">0.0004770546158010926</td><td data-label="Criterion">allclose(rtol=0, atol=0.01)</td></tr><tr><th scope="row">lanczos_f1</th><td data-label="Reference">17.71</td><td data-label="macOS">17.703575177928364</td><td data-label="Linux">17.703575177932127</td><td data-label="Criterion">allclose(rtol=0, atol=0.1771)</td></tr><tr><th scope="row">lanczos_f2</th><td data-label="Reference">110.98</td><td data-label="macOS">110.70685825746868</td><td data-label="Linux">110.70685825746975</td><td data-label="Criterion">allclose(rtol=0, atol=1.1098)</td></tr><tr><th scope="row">lanczos_uz_q2</th><td data-label="Reference">0.0</td><td data-label="macOS">0.0004770546157547799</td><td data-label="Linux">0.0004770546157543442</td><td data-label="Criterion">allclose(rtol=0, atol=0.01)</td></tr><tr><th scope="row">mass_node</th><td data-label="Reference">0.0</td><td data-label="macOS">0.0004770546157248922</td><td data-label="Linux">0.0004770546156866949</td><td data-label="Criterion">allclose(rtol=0, atol=0.01)</td></tr><tr><th scope="row">proximity_f1</th><td data-label="Reference">17.71</td><td data-label="macOS">17.703575178128286</td><td data-label="Linux">17.703575178162993</td><td data-label="Criterion">allclose(rtol=0, atol=0.1771)</td></tr><tr><th scope="row">proximity_f2</th><td data-label="Reference">110.98</td><td data-label="macOS">110.70685825749244</td><td data-label="Linux">110.70685825748987</td><td data-label="Criterion">allclose(rtol=0, atol=1.1098)</td></tr><tr><th scope="row">proximity_uz_q2</th><td data-label="Reference">0.0</td><td data-label="macOS">0.00047705461575102756</td><td data-label="Linux">0.0004770546157492106</td><td data-label="Criterion">allclose(rtol=0, atol=0.01)</td></tr><tr><th scope="row">relative_node</th><td data-label="Reference">0.0</td><td data-label="macOS">0.0029882895154977047</td><td data-label="Linux">0.0029882895152573796</td><td data-label="Criterion">allclose(rtol=0, atol=0.01)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>dyna6.dgibi</p><p>dyna6.dgibi x/L=.783</p><p>dyna6: frequency of bending about axis 1</p><p>second mode at x/L=0.783</p>
+ <p>macOS: 20261231T053614Z-4c2f2a · Linux: 20261231T054144Z-908c1c</p>
+ <a href="/benchmarks/downloads/AgentFEM-dyna6.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-vibr2" tabindex="-1">
+ <div class="recordtop"><div><small>B05 / vibr2</small><h3>Radial modes of a hollow sphere</h3></div>
+ <a href="/benchmarks/#vibr2">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="vibr2">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">f1</th><td data-label="Reference">369.91</td><td data-label="macOS">368.6170119473279</td><td data-label="Linux">368.61701194732564</td><td data-label="Criterion">allclose(rtol=0, atol=7.3982)</td></tr><tr><th scope="row">f2</th><td data-label="Reference">838.03</td><td data-label="macOS">834.919363023126</td><td data-label="Linux">834.9193630231242</td><td data-label="Criterion">allclose(rtol=0, atol=16.7606)</td></tr><tr><th scope="row">f3</th><td data-label="Reference">1451.2</td><td data-label="macOS">1447.545537607134</td><td data-label="Linux">1447.5455376071325</td><td data-label="Criterion">allclose(rtol=0, atol=29.024)</td></tr><tr><th scope="row">f4</th><td data-label="Reference">2117.0</td><td data-label="macOS">2123.6941010468922</td><td data-label="Linux">2123.6941010468922</td><td data-label="Criterion">allclose(rtol=0, atol=42.34)</td></tr><tr><th scope="row">f5</th><td data-label="Reference">2795.8</td><td data-label="macOS">2841.978443160135</td><td data-label="Linux">2841.978443160135</td><td data-label="Criterion">allclose(rtol=0, atol=55.916)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>vibr2.dgibi</p>
+ <p>macOS: 20261231T053835Z-3e891f · Linux: 20261231T054301Z-b88270</p>
+ <a href="/benchmarks/downloads/AgentFEM-vibr2.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-vibr6" tabindex="-1">
+ <div class="recordtop"><div><small>B06 / vibr6</small><h3>Onset of divergence in axial flow</h3></div>
+ <a href="/benchmarks/#vibr6">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="vibr6">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">v_crit</th><td data-label="Reference">25.0</td><td data-label="macOS">24.5</td><td data-label="Linux">24.5</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>vibr6.dgibi:337</p>
+ <p>macOS: 20261231T053837Z-ea9f2b · Linux: 20261231T054301Z-fd6732</p>
+ <a href="/benchmarks/downloads/AgentFEM-vibr6.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-vibr10" tabindex="-1">
+ <div class="recordtop"><div><small>B07 / vibr10</small><h3>Rotor response to an unbalanced load</h3></div>
+ <a href="/benchmarks/#vibr10">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="vibr10">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">YR1</th><td data-label="Reference">9.464020252370071e-08</td><td data-label="macOS">9.464020252370075e-08</td><td data-label="Linux">9.464020252370075e-08</td><td data-label="Criterion">allclose(rtol=0, atol=9.46402e-11)</td></tr><tr><th scope="row">ZR1</th><td data-label="Reference">-9.464020252370071e-08</td><td data-label="macOS">-9.464020252370075e-08</td><td data-label="Linux">-9.464020252370075e-08</td><td data-label="Criterion">allclose(rtol=0, atol=9.46402e-11)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>vibr10.dgibi: sine response amplitude at P1</p>
+ <p>macOS: 20261231T053831Z-7d6374 · Linux: 20261231T054257Z-40b735</p>
+ <a href="/benchmarks/downloads/AgentFEM-vibr10.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-flam1" tabindex="-1">
+ <div class="recordtop"><div><small>B08 / flam1</small><h3>Buckling of a compressed strip</h3></div>
+ <a href="/benchmarks/#flam1">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="flam1">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">Euler_limit</th><td data-label="Reference">41.123</td><td data-label="macOS">41.123386398813544</td><td data-label="Linux">41.123386398815285</td><td data-label="Criterion">abs(actual - expected) &lt; atol + rtol * abs(expected)</td></tr><tr><th scope="row">clamp_mode_error</th><td data-label="Reference">0.0</td><td data-label="macOS">9.38935133879227e-18</td><td data-label="Linux">0.0</td><td data-label="Criterion">allclose(rtol=0, atol=1.42109e-14)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>flam1, 0.001 percent</p><p>Fixed bottom end: zero mode translation and rotation, relative to end motion</p>
+ <p>macOS: 20261231T053651Z-1a836d · Linux: 20261231T054201Z-55998f</p>
+ <a href="/benchmarks/downloads/AgentFEM-flam1.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-four1" tabindex="-1">
+ <div class="recordtop"><div><small>B09 / four1</small><h3>Pressure buckling of a thin cylinder</h3></div>
+ <a href="/benchmarks/#four1">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="four1">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">lambda_1</th><td data-label="Reference">6.6666666666666675e-06</td><td data-label="macOS">6.6666666660859e-06</td><td data-label="Linux">6.666666666085899e-06</td><td data-label="Criterion">abs(actual - expected) &lt; atol + rtol * abs(expected)</td></tr><tr><th scope="row">lambda_2</th><td data-label="Reference">5e-06</td><td data-label="macOS">4.999999582897793e-06</td><td data-label="Linux">4.999999582897792e-06</td><td data-label="Criterion">abs(actual - expected) &lt; atol + rtol * abs(expected)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>four1: ERRMAX &lt; 2e-5 percent</p>
+ <p>macOS: 20261231T053655Z-fc5c0b · Linux: 20261231T054202Z-d77e0d</p>
+ <a href="/benchmarks/downloads/AgentFEM-four1.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-dyna12" tabindex="-1">
+ <div class="recordtop"><div><small>B10 / dyna12</small><h3>Free flight after an axial impulse</h3></div>
+ <a href="/benchmarks/#dyna12">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="dyna12">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">time_1</th><td data-label="Reference">10.89972</td><td data-label="macOS">10.660164873725808</td><td data-label="Linux">10.660164873725808</td><td data-label="Criterion">allclose(rtol=0, atol=0.544986)</td></tr><tr><th scope="row">time_2</th><td data-label="Reference">11.73228</td><td data-label="macOS">11.288586287500488</td><td data-label="Linux">11.288586287500486</td><td data-label="Criterion">allclose(rtol=0, atol=0.586614)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>dyna12.dgibi</p>
+ <p>macOS: 20261231T053610Z-b3e959 · Linux: 20261231T054142Z-3dbc83</p>
+ <a href="/benchmarks/downloads/AgentFEM-dyna12.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-dy_devo3" tabindex="-1">
+ <div class="recordtop"><div><small>B11 / dy_devo3</small><h3>Wheel between preloaded planes</h3></div>
+ <a href="/benchmarks/#dy_devo3">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="dy_devo3">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">rot_1</th><td data-label="Reference">16.000000000000004</td><td data-label="macOS">16.014127511767505</td><td data-label="Linux">16.014127511767505</td><td data-label="Criterion">allclose(rtol=0.01, atol=0)</td></tr><tr><th scope="row">rot_2</th><td data-label="Reference">16.000000000000004</td><td data-label="macOS">16.06396799999949</td><td data-label="Linux">16.06396799999949</td><td data-label="Criterion">allclose(rtol=0.01, atol=0)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>dy_devo3.dgibi:332-361</p>
+ <p>macOS: 20261231T053602Z-e99dec · Linux: 20261231T054135Z-15b7bc</p>
+ <a href="/benchmarks/downloads/AgentFEM-dy_devo3.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-dy_devo5" tabindex="-1">
+ <div class="recordtop"><div><small>B12 / dy_devo5</small><h3>A spring-supported beam after a pulse</h3></div>
+ <a href="/benchmarks/#dy_devo5">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="dy_devo5">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">w_1</th><td data-label="Reference">0.23382</td><td data-label="macOS">0.23514085932020706</td><td data-label="Linux">0.2351408593202337</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr><tr><th scope="row">w_1_implicit</th><td data-label="Reference">0.23382</td><td data-label="macOS">0.23314587653610966</td><td data-label="Linux">0.23314587653613647</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr><tr><th scope="row">w_2</th><td data-label="Reference">-0.24283</td><td data-label="macOS">-0.2374411787552726</td><td data-label="Linux">-0.23744117875529835</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr><tr><th scope="row">w_2_implicit</th><td data-label="Reference">-0.24283</td><td data-label="macOS">-0.2398913140547411</td><td data-label="Linux">-0.23989131405476483</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>dy_devo5.dgibi:197-233</p>
+ <p>macOS: 20261231T053605Z-e601d7 · Linux: 20261231T054137Z-ba8766</p>
+ <a href="/benchmarks/downloads/AgentFEM-dy_devo5.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-dy_devo6" tabindex="-1">
+ <div class="recordtop"><div><small>B13 / dy_devo6</small><h3>Two impacts on a yielding stop</h3></div>
+ <a href="/benchmarks/#dy_devo6">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="dy_devo6">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">gap_max</th><td data-label="Reference">0.0</td><td data-label="macOS">0.003501932570228905</td><td data-label="Linux">0.003501932570228905</td><td data-label="Criterion">allclose(rtol=0, atol=0.005)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>dy_devo6.dgibi:265-283</p>
+ <p>macOS: 20261231T053610Z-ab4825 · Linux: 20261231T054140Z-3649cf</p>
+ <a href="/benchmarks/downloads/AgentFEM-dy_devo6.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-dyna_nl1" tabindex="-1">
+ <div class="recordtop"><div><small>B14 / dyna_nl1</small><h3>Release of a prestretched bar</h3></div>
+ <a href="/benchmarks/#dyna_nl1">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="dyna_nl1">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">amplitude</th><td data-label="Reference">0.2</td><td data-label="macOS">0.1999218222790183</td><td data-label="Linux">0.1999218222790183</td><td data-label="Criterion">allclose(rtol=0.001, atol=0)</td></tr><tr><th scope="row">period</th><td data-label="Reference">0.2648</td><td data-label="macOS">0.266</td><td data-label="Linux">0.266</td><td data-label="Criterion">allclose(rtol=0.005, atol=0)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>dyna_nl1.dgibi:113-144, complet = vrai</p>
+ <p>macOS: 20261231T053616Z-6c54b9 · Linux: 20261231T054146Z-84534c</p>
+ <a href="/benchmarks/downloads/AgentFEM-dyna_nl1.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-fsi4" tabindex="-1">
+ <div class="recordtop"><div><small>B15 / fsi4</small><h3>Water between two flexible shells</h3></div>
+ <a href="/benchmarks/#fsi4">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="fsi4">
+ <table><thead><tr><th>Check (Hz)</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">f1</th><td data-label="Reference (Hz)">18.88</td><td data-label="macOS">18.646899085187925</td><td data-label="Linux">18.646899085187314</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr><tr><th scope="row">f2</th><td data-label="Reference (Hz)">55.278</td><td data-label="macOS">56.04693287573799</td><td data-label="Linux">56.046932875738044</td><td data-label="Criterion">allclose(rtol=0.05, atol=0)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>fsi4.dgibi:141-142, 171-188</p>
+ <p>macOS: 20261231T053655Z-f12e7e · Linux: 20261231T054203Z-9ea22e</p>
+ <a href="/benchmarks/downloads/AgentFEM-fsi4.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-plas2" tabindex="-1">
+ <div class="recordtop"><div><small>C01 / plas2</small><h3>Yielding of a hollow sphere</h3></div>
+ <a href="/benchmarks/#plas2">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="plas2">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">ur_A_1</th><td data-label="Reference">0.4</td><td data-label="macOS">0.39821150583252163</td><td data-label="Linux">0.39821150583253023</td><td data-label="Criterion">allclose(rtol=0, atol=0.014)</td></tr><tr><th scope="row">ur_A_2</th><td data-label="Reference">2.83</td><td data-label="macOS">2.7406348760449806</td><td data-label="Linux">2.7406348760449566</td><td data-label="Criterion">allclose(rtol=0, atol=0.09905)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>plas2.dgibi: inner equatorial displacement</p>
+ <p>macOS: 20261231T053726Z-3917d4 · Linux: 20261231T054216Z-477f5b</p>
+ <a href="/benchmarks/downloads/AgentFEM-plas2.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-plas8" tabindex="-1">
+ <div class="recordtop"><div><small>C02 / plas8</small><h3>End Reaction in Elastoplastic Shell Bending</h3></div>
+ <a href="/benchmarks/#plas8">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="plas8">
+ <table><thead><tr><th>Check (N)</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">limit_force</th><td data-label="Reference (N)">2500000.0</td><td data-label="macOS">2695584.6027631657</td><td data-label="Linux">2695584.6027736086</td><td data-label="Criterion">allclose(rtol=0, atol=212500)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>plas8.dgibi:178-202, full calculation</p>
+ <p>macOS: 20261231T053737Z-4c4883 · Linux: 20261231T054222Z-81ec71</p>
+ <a href="/benchmarks/downloads/AgentFEM-plas8.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-plas1" tabindex="-1">
+ <div class="recordtop"><div><small>C03 / plas1</small><h3>A strip in plastic bending</h3></div>
+ <a href="/benchmarks/#plas1">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="plas1">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">M1</th><td data-label="Reference">805.0</td><td data-label="macOS">811.0817307692308</td><td data-label="Linux">811.0817307692308</td><td data-label="Criterion">allclose(rtol=0, atol=12.075)</td></tr><tr><th scope="row">M2</th><td data-label="Reference">1074.0</td><td data-label="macOS">1085.0539355217459</td><td data-label="Linux">1085.0539355217459</td><td data-label="Criterion">allclose(rtol=0, atol=16.11)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>Original strip per unit width</p>
+ <p>macOS: 20261231T053720Z-2ec6a4 · Linux: 20261231T054211Z-c21217</p>
+ <a href="/benchmarks/downloads/AgentFEM-plas1.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-plas6" tabindex="-1">
+ <div class="recordtop"><div><small>C04 / plas6</small><h3>Approaching the plastic moment</h3></div>
+ <a href="/benchmarks/#plas6">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="plas6">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">M_1</th><td data-label="Reference">805.0</td><td data-label="macOS">806.8055138221151</td><td data-label="Linux">806.8055138221156</td><td data-label="Criterion">allclose(rtol=0, atol=4.025)</td></tr><tr><th scope="row">M_2</th><td data-label="Reference">1074.0</td><td data-label="macOS">1076.6049023722978</td><td data-label="Linux">1076.604902372298</td><td data-label="Criterion">allclose(rtol=0, atol=5.37)</td></tr><tr><th scope="row">M_3</th><td data-label="Reference">1174.0</td><td data-label="macOS">1176.569948269834</td><td data-label="Linux">1176.569948269834</td><td data-label="Criterion">allclose(rtol=0, atol=5.87)</td></tr><tr><th scope="row">M_4</th><td data-label="Reference">1193.0</td><td data-label="macOS">1195.256601908769</td><td data-label="Linux">1195.256601908769</td><td data-label="Criterion">allclose(rtol=0, atol=5.965)</td></tr><tr><th scope="row">M_5</th><td data-label="Reference">1199.0</td><td data-label="macOS">1201.9147365094746</td><td data-label="Linux">1201.9147365094746</td><td data-label="Criterion">allclose(rtol=0, atol=5.995)</td></tr><tr><th scope="row">M_6</th><td data-label="Reference">1204.0</td><td data-label="macOS">1206.655728835541</td><td data-label="Linux">1206.6557288355407</td><td data-label="Criterion">allclose(rtol=0, atol=6.02)</td></tr><tr><th scope="row">M_7</th><td data-label="Reference">1205.0</td><td data-label="macOS">1208.4097348584564</td><td data-label="Linux">1208.4097348584564</td><td data-label="Criterion">allclose(rtol=0, atol=6.025)</td></tr><tr><th scope="row">M_8</th><td data-label="Reference">1206.0</td><td data-label="macOS">1209.521175823712</td><td data-label="Linux">1209.5211758237122</td><td data-label="Criterion">allclose(rtol=0, atol=6.03)</td></tr><tr><th scope="row">M_9</th><td data-label="Reference">1207.5</td><td data-label="macOS">1210.378781132154</td><td data-label="Linux">1210.3787811321542</td><td data-label="Criterion">allclose(rtol=0, atol=6.0375)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>Original strip per unit width</p>
+ <p>macOS: 20261231T053731Z-3ec24c · Linux: 20261231T054219Z-6b3d36</p>
+ <a href="/benchmarks/downloads/AgentFEM-plas6.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-plas7" tabindex="-1">
+ <div class="recordtop"><div><small>C05 / plas7</small><h3>Bending stress across the thickness</h3></div>
+ <a href="/benchmarks/#plas7">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="plas7">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">cell_mean</th><td data-label="Reference">0.0</td><td data-label="macOS">0.03122257297358977</td><td data-label="Linux">0.031222572973584772</td><td data-label="Criterion">allclose(rtol=0, atol=0.05)</td></tr><tr><th scope="row">extrapolated</th><td data-label="Reference">0.0</td><td data-label="macOS">0.04933044819487198</td><td data-label="Linux">0.04933044819487731</td><td data-label="Criterion">allclose(rtol=0, atol=0.05)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>plas7: 7 moments, A at step 1 and A2 at step 7</p>
+ <p>macOS: 20261231T053734Z-54634d · Linux: 20261231T054220Z-da883c</p>
+ <a href="/benchmarks/downloads/AgentFEM-plas7.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-plas11" tabindex="-1">
+ <div class="recordtop"><div><small>C06 / plas11</small><h3>Moment sharing in a built-up section</h3></div>
+ <a href="/benchmarks/#plas11">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="plas11">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">max_curvature_error_PG</th><td data-label="Reference">0.0</td><td data-label="macOS">0.0</td><td data-label="Linux">0.0</td><td data-label="Criterion">allclose(rtol=0, atol=0)</td></tr><tr><th scope="row">max_curvature_error_PG1</th><td data-label="Reference">0.0</td><td data-label="macOS">0.0</td><td data-label="Linux">0.0</td><td data-label="Criterion">allclose(rtol=0, atol=0)</td></tr><tr><th scope="row">sum_of_controls</th><td data-label="Reference">3859305058.875</td><td data-label="macOS">3851528741.695871</td><td data-label="Linux">3851528741.6958714</td><td data-label="Criterion">allclose(rtol=0, atol=1.92965e+07)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>Same prescribed curvature at every station</p><p>plas11.dgibi PG+PG1 controls</p>
+ <p>macOS: 20261231T053722Z-b5b7c7 · Linux: 20261231T054213Z-10f716</p>
+ <a href="/benchmarks/downloads/AgentFEM-plas11.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-plas13" tabindex="-1">
+ <div class="recordtop"><div><small>C07 / plas13</small><h3>A column with a yielding base</h3></div>
+ <a href="/benchmarks/#plas13">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="plas13">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">base_reaction</th><td data-label="Reference">21401.0</td><td data-label="macOS">21398.99999999988</td><td data-label="Linux">21398.999999999884</td><td data-label="Criterion">allclose(rtol=0.001, atol=0)</td></tr><tr><th scope="row">hinge_response</th><td data-label="Reference">0.02446372315018667</td><td data-label="macOS">0.024463723150186478</td><td data-label="Linux">0.02446372315018648</td><td data-label="Criterion">allclose(rtol=0, atol=1e-12)</td></tr><tr><th scope="row">weight_balance</th><td data-label="Reference">0.0</td><td data-label="macOS">0.0</td><td data-label="Linux">0.0</td><td data-label="Criterion">allclose(rtol=0, atol=1e-07)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>plas13.dgibi:162-170</p><p>Tabulated total rotation less initial elastic rotation at Fy × H</p><p>Total vertical support force equals column weight at every station</p>
+ <p>macOS: 20261231T053722Z-0760b4 · Linux: 20261231T054215Z-c7a178</p>
+ <a href="/benchmarks/downloads/AgentFEM-plas13.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-plas4" tabindex="-1">
+ <div class="recordtop"><div><small>C08 / plas4</small><h3>Stress reversal in a confined cube</h3></div>
+ <a href="/benchmarks/#plas4">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="plas4">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">all_gauss_max_abs_Pa</th><td data-label="Reference">0.0</td><td data-label="macOS">9.313225746154785e-10</td><td data-label="Linux">9.313225746154785e-10</td><td data-label="Criterion">allclose(rtol=0, atol=0.01)</td></tr><tr><th scope="row">cube_all_12</th><td data-label="Reference">0.0</td><td data-label="macOS">0.0040000000000003245</td><td data-label="Linux">0.004000000000000186</td><td data-label="Criterion">allclose(rtol=0, atol=0.05)</td></tr><tr><th scope="row">plas4_first_9</th><td data-label="Reference">0.0</td><td data-label="macOS">0.0016025641025639533</td><td data-label="Linux">0.0016025641025639533</td><td data-label="Criterion">allclose(rtol=0, atol=0.005)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>independent J2 solution</p><p>cube.dgibi</p><p>plas4.dgibi RESID</p>
+ <p>macOS: 20261231T053729Z-6b338f · Linux: 20261231T054217Z-4a9566</p>
+ <a href="/benchmarks/downloads/AgentFEM-plas4.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-cube" tabindex="-1">
+ <div class="recordtop"><div><small>C09 / cube</small><h3>Residual stress at zero strain</h3></div>
+ <a href="/benchmarks/#cube">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="cube">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">all_gauss_max_abs_Pa</th><td data-label="Reference">0.0</td><td data-label="macOS">9.313225746154785e-10</td><td data-label="Linux">9.313225746154785e-10</td><td data-label="Criterion">allclose(rtol=0, atol=0.01)</td></tr><tr><th scope="row">cube_all_12</th><td data-label="Reference">0.0</td><td data-label="macOS">0.0040000000000003245</td><td data-label="Linux">0.004000000000000186</td><td data-label="Criterion">allclose(rtol=0, atol=0.05)</td></tr><tr><th scope="row">plas4_first_9</th><td data-label="Reference">0.0</td><td data-label="macOS">0.0016025641025639533</td><td data-label="Linux">0.0016025641025639533</td><td data-label="Criterion">allclose(rtol=0, atol=0.005)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>independent J2 solution</p><p>cube.dgibi</p><p>plas4.dgibi RESID</p>
+ <p>macOS: 20261231T053602Z-547cc0 · Linux: 20261231T054135Z-0fa7fe</p>
+ <a href="/benchmarks/downloads/AgentFEM-cube.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-plas5" tabindex="-1">
+ <div class="recordtop"><div><small>C10 / plas5</small><h3>Equal biaxial stretch after yield</h3></div>
+ <a href="/benchmarks/#plas5">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="plas5">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">sxx</th><td data-label="Reference">1.871713985278654</td><td data-label="macOS">1.8717139852786542</td><td data-label="Linux">1.8717139852786548</td><td data-label="Criterion">allclose(rtol=0, atol=1.87171e-12)</td></tr><tr><th scope="row">syy</th><td data-label="Reference">1.871713985278654</td><td data-label="macOS">1.871713985278654</td><td data-label="Linux">1.8717139852786548</td><td data-label="Criterion">allclose(rtol=0, atol=1.87171e-12)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>Ultimate surface; original final stress, 1e-10 percent</p>
+ <p>macOS: 20261231T053730Z-3b0c56 · Linux: 20261231T054218Z-e01621</p>
+ <a href="/benchmarks/downloads/AgentFEM-plas5.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-plas9" tabindex="-1">
+ <div class="recordtop"><div><small>C11 / plas9</small><h3>Softening under uniaxial tension</h3></div>
+ <a href="/benchmarks/#plas9">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="plas9">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">curve_gap</th><td data-label="Reference">0.0</td><td data-label="macOS">2.6459998636596538e-09</td><td data-label="Linux">2.6459998636596538e-09</td><td data-label="Criterion">allclose(rtol=0, atol=5e-05)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>plas9.dgibi:115-157, all 40 increments</p>
+ <p>macOS: 20261231T053738Z-4bab47 · Linux: 20261231T054225Z-2a5df2</p>
+ <a href="/benchmarks/downloads/AgentFEM-plas9.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-plas10" tabindex="-1">
+ <div class="recordtop"><div><small>C12 / plas10</small><h3>Isotropic compaction of clay</h3></div>
+ <a href="/benchmarks/#plas10">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="plas10">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">evp_200</th><td data-label="Reference">-0.007193685600000001</td><td data-label="macOS">-0.007193685381604888</td><td data-label="Linux">-0.007193685381604888</td><td data-label="Criterion">allclose(rtol=1e-06, atol=0)</td></tr><tr><th scope="row">evp_path</th><td data-label="Reference"><details><summary>20 ×</summary>[-0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0007193683416048896, -0.0014387369016048888, -0.0021581054616048884, -0.0028774740216048885, -0.0035968425816048887, -0.004316211141604889, -0.005035579701604889, -0.005754948261604889, -0.006474316821604889, -0.007193685381604888]</details></td><td data-label="macOS"><details><summary>20 ×</summary>[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.000719368341604889, -0.001438736901604888, -0.0021581054616048906, -0.0028774740216048885, -0.003596842581604887, -0.004316211141604889, -0.005035579701604889, -0.005754948261604891, -0.006474316821604891, -0.007193685381604888]</details></td><td data-label="Linux"><details><summary>20 ×</summary>[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.000719368341604889, -0.001438736901604888, -0.0021581054616048876, -0.0028774740216048894, -0.0035968425816048878, -0.004316211141604892, -0.005035579701604889, -0.005754948261604891, -0.006474316821604891, -0.007193685381604888]</details></td><td data-label="Criterion">allclose(rtol=1e-09, atol=1e-13)</td></tr><tr><th scope="row">sxx_200</th><td data-label="Reference">-6.490398832766808</td><td data-label="macOS">-6.490398781877845</td><td data-label="Linux">-6.490398781877845</td><td data-label="Criterion">allclose(rtol=1e-06, atol=0)</td></tr><tr><th scope="row">sxx_path</th><td data-label="Reference">macOS <details><summary>20 ×</summary>[-0.1354908029788008, -0.3076971213412821, -0.5265681844096746, -0.8047492796459874, -1.1583123348164808, -1.607684474484351, -2.1788281982320234, -2.904741365473446, -3.827363648559719, -4.999999599608976, -5.133478132691138, -5.270195655007763, -5.410231141904732, -5.553665116264331, -5.700580055159258, -5.851060437278414, -6.005192791503613, -6.163065746665238, -6.324770082505393, -6.4903987818778415]</details>Linux <details><summary>20 ×</summary>[-0.1354908029788008, -0.3076971213412821, -0.5265681844096746, -0.8047492796459874, -1.1583123348164808, -1.607684474484351, -2.1788281982320234, -2.904741365473446, -3.827363648559719, -4.999999599608976, -5.133478132691138, -5.270195655007763, -5.410231141904732, -5.553665116264331, -5.700580055159259, -5.851060437278414, -6.005192791503612, -6.163065746665238, -6.324770082505393, -6.4903987818778415]</details></td><td data-label="macOS"><details><summary>20 ×</summary>[-0.1354908029788008, -0.3076971213412823, -0.5265681844096745, -0.8047492796459877, -1.1583123348164805, -1.6076844744843506, -2.178828198232024, -2.904741365473447, -3.827363648559719, -4.999999599608976, -5.13347813269114, -5.270195655007766, -5.410231141904735, -5.553665116264331, -5.700580055159263, -5.8510604372784165, -6.005192791503615, -6.16306574666524, -6.3247700825053945, -6.490398781877845]</details></td><td data-label="Linux"><details><summary>20 ×</summary>[-0.13549080297880095, -0.30769712134128235, -0.5265681844096746, -0.8047492796459881, -1.1583123348164805, -1.6076844744843508, -2.178828198232024, -2.904741365473449, -3.827363648559719, -4.999999599608976, -5.13347813269114, -5.270195655007767, -5.410231141904733, -5.553665116264331, -5.700580055159263, -5.851060437278418, -6.005192791503614, -6.16306574666524, -6.3247700825053945, -6.490398781877845]</details></td><td data-label="Criterion">allclose(rtol=1e-09, atol=1e-13)</td></tr><tr><th scope="row">yield_station</th><td data-label="Reference">100.0</td><td data-label="macOS">100.00000303592795</td><td data-label="Linux">100.00000303592795</td><td data-label="Criterion">allclose(rtol=1e-06, atol=0)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>plas10.dgibi:133-155</p><p>Isotropic compression, elastic and virgin compression branches</p>
+ <p>macOS: 20261231T053721Z-1e5fe8 · Linux: 20261231T054212Z-4e9b0e</p>
+ <a href="/benchmarks/downloads/AgentFEM-plas10.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-norton_cis1" tabindex="-1">
+ <div class="recordtop"><div><small>C13 / norton_cis1</small><h3>Creep under steady shear</h3></div>
+ <a href="/benchmarks/#norton_cis1">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="norton_cis1">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">all_times</th><td data-label="Reference">0.0</td><td data-label="macOS">2.500232243463074e-10</td><td data-label="Linux">2.500230023017025e-10</td><td data-label="Criterion">allclose(rtol=0, atol=0.0025)</td></tr><tr><th scope="row">force_balance</th><td data-label="Reference">0.0</td><td data-label="macOS">0.004613146185874939</td><td data-label="Linux">0.004613161087036133</td><td data-label="Criterion">allclose(rtol=0, atol=0.07001)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>norton_cis1.dgibi: strain only after creep exceeds 10% of total; stress from total shear</p><p>Horizontal equilibrium per unit depth: support + upper + lower = 0</p>
+ <p>macOS: 20261231T053708Z-234fab · Linux: 20261231T054207Z-0a082b</p>
+ <a href="/benchmarks/downloads/AgentFEM-norton_cis1.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-norton_tra1" tabindex="-1">
+ <div class="recordtop"><div><small>C14 / norton_tra1</small><h3>Axial creep at constant force</h3></div>
+ <a href="/benchmarks/#norton_tra1">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="norton_tra1">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">max_creep_error</th><td data-label="Reference">0.0</td><td data-label="macOS">3.175237850427948e-14</td><td data-label="Linux">3.241851231905457e-14</td><td data-label="Criterion">allclose(rtol=0, atol=0.0012)</td></tr><tr><th scope="row">max_stress_error</th><td data-label="Reference">0.0</td><td data-label="macOS">1.439959262938828e-13</td><td data-label="Linux">1.439959262938828e-13</td><td data-label="Criterion">allclose(rtol=0, atol=0.0012)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>norton_tra1.dgibi:152-188, each active comparison &lt;= 0.12 percent</p>
+ <p>macOS: 20261231T053709Z-41a0f8 · Linux: 20261231T054208Z-bd3d1b</p>
+ <a href="/benchmarks/downloads/AgentFEM-norton_tra1.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-ohno2" tabindex="-1">
+ <div class="recordtop"><div><small>C15 / ohno2</small><h3>Shell and solid under a ring load</h3></div>
+ <a href="/benchmarks/#ohno2">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="ohno2">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">max_history_gap</th><td data-label="Reference">0.0</td><td data-label="macOS">0.0021608433432871326</td><td data-label="Linux">0.0021608433428407883</td><td data-label="Criterion">allclose(rtol=0, atol=0.003)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>ohno2.dgibi:234-264</p>
+ <p>macOS: 20261231T053712Z-252691 · Linux: 20261231T054209Z-d64130</p>
+ <a href="/benchmarks/downloads/AgentFEM-ohno2.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-rupt1" tabindex="-1">
+ <div class="recordtop"><div><small>D01 / rupt1</small><h3>Circumferential crack in a tube</h3></div>
+ <a href="/benchmarks/#rupt1">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="rupt1">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">ring0</th><td data-label="Reference">1.0854910377822107</td><td data-label="macOS">1.0843562647603007</td><td data-label="Linux">1.0843562644073357</td><td data-label="Criterion">allclose(rtol=0, atol=0.0108549)</td></tr><tr><th scope="row">ring1</th><td data-label="Reference">1.0854910377822107</td><td data-label="macOS">1.0843427363808624</td><td data-label="Linux">1.0843427360281956</td><td data-label="Criterion">allclose(rtol=0, atol=0.0108549)</td></tr><tr><th scope="row">ring2</th><td data-label="Reference">1.0854910377822107</td><td data-label="macOS">1.0843437529456765</td><td data-label="Linux">1.0843437525931612</td><td data-label="Criterion">allclose(rtol=0, atol=0.0108549)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>rupt1 Zahoor; R/B=10, a/B=0.5</p>
+ <p>macOS: 20261231T053741Z-25e74f · Linux: 20261231T054232Z-444ae1</p>
+ <a href="/benchmarks/downloads/AgentFEM-rupt1.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-rupt2" tabindex="-1">
+ <div class="recordtop"><div><small>D02 / rupt2</small><h3>Thermally loaded edge crack</h3></div>
+ <a href="/benchmarks/#rupt2">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="rupt2">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">ring0</th><td data-label="Reference">130.1487541950622</td><td data-label="macOS">125.81546037012983</td><td data-label="Linux">125.81546036967195</td><td data-label="Criterion">allclose(rtol=0, atol=6.50744)</td></tr><tr><th scope="row">ring1</th><td data-label="Reference">130.1487541950622</td><td data-label="macOS">125.81420297680951</td><td data-label="Linux">125.8142029763689</td><td data-label="Criterion">allclose(rtol=0, atol=6.50744)</td></tr><tr><th scope="row">ring2</th><td data-label="Reference">130.1487541950622</td><td data-label="macOS">125.81416507299564</td><td data-label="Linux">125.81416507257342</td><td data-label="Criterion">allclose(rtol=0, atol=6.50744)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>rupt2: shape factor F=0.514</p>
+ <p>macOS: 20261231T053742Z-e198e7 · Linux: 20261231T054233Z-c8c284</p>
+ <a href="/benchmarks/downloads/AgentFEM-rupt2.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-rupt3" tabindex="-1">
+ <div class="recordtop"><div><small>D03 / rupt3</small><h3>Opening under remote tension</h3></div>
+ <a href="/benchmarks/#rupt3">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="rupt3">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">ring0</th><td data-label="Reference">20.8426</td><td data-label="macOS">21.024583688069015</td><td data-label="Linux">21.024583688076945</td><td data-label="Criterion">allclose(rtol=0, atol=1.04213)</td></tr><tr><th scope="row">ring1</th><td data-label="Reference">20.8426</td><td data-label="macOS">21.024378716229567</td><td data-label="Linux">21.024378716237475</td><td data-label="Criterion">allclose(rtol=0, atol=1.04213)</td></tr><tr><th scope="row">ring2</th><td data-label="Reference">20.8426</td><td data-label="macOS">21.024125221029067</td><td data-label="Linux">21.024125221036904</td><td data-label="Criterion">allclose(rtol=0, atol=1.04213)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>rupt3.dgibi: domain J on Q9 mesh</p>
+ <p>macOS: 20261231T053750Z-cc1c2e · Linux: 20261231T054234Z-6d1328</p>
+ <a href="/benchmarks/downloads/AgentFEM-rupt3.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-rupt5" tabindex="-1">
+ <div class="recordtop"><div><small>D04 / rupt5</small><h3>Pressure inside a penny crack</h3></div>
+ <a href="/benchmarks/#rupt5">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="rupt5">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">ring0</th><td data-label="Reference">2.4215</td><td data-label="macOS">2.4068164282403552</td><td data-label="Linux">2.4068164282395577</td><td data-label="Criterion">allclose(rtol=0, atol=0.121075)</td></tr><tr><th scope="row">ring1</th><td data-label="Reference">2.4215</td><td data-label="macOS">2.406872153613694</td><td data-label="Linux">2.4068721536130955</td><td data-label="Criterion">allclose(rtol=0, atol=0.121075)</td></tr><tr><th scope="row">ring2</th><td data-label="Reference">2.4215</td><td data-label="macOS">2.4068856425602916</td><td data-label="Linux">2.4068856425599083</td><td data-label="Criterion">allclose(rtol=0, atol=0.121075)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>rupt5.dgibi</p>
+ <p>macOS: 20261231T053752Z-676f21 · Linux: 20261231T054235Z-a09a17</p>
+ <a href="/benchmarks/downloads/AgentFEM-rupt5.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-rupt6" tabindex="-1">
+ <div class="recordtop"><div><small>D05 / rupt6</small><h3>Three-dimensional penny crack</h3></div>
+ <a href="/benchmarks/#rupt6">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="rupt6">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">corner</th><td data-label="Reference">638.47</td><td data-label="macOS">637.2317013022234</td><td data-label="Linux">637.2317013024</td><td data-label="Criterion">allclose(rtol=0, atol=5.73509)</td></tr><tr><th scope="row">mid</th><td data-label="Reference">638.47</td><td data-label="macOS">637.2651851377581</td><td data-label="Linux">637.2651851379311</td><td data-label="Criterion">allclose(rtol=0, atol=5.09812)</td></tr><tr><th scope="row">opening_corner</th><td data-label="Reference">638.47</td><td data-label="macOS">633.0361760614436</td><td data-label="Linux">633.0361760616768</td><td data-label="Criterion">allclose(rtol=0, atol=34.817)</td></tr><tr><th scope="row">opening_mid</th><td data-label="Reference">638.47</td><td data-label="macOS">633.0748205561737</td><td data-label="Linux">633.0748205563685</td><td data-label="Criterion">allclose(rtol=0, atol=69.6382)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>rupt6 G_THETA, denominator computed K; independent 3D front projection</p><p>rupt6 SIF; absolute rather than signed error</p>
+ <p>macOS: 20261231T053755Z-e76303 · Linux: 20261231T054236Z-43db0c</p>
+ <a href="/benchmarks/downloads/AgentFEM-rupt6.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-rupt7" tabindex="-1">
+ <div class="recordtop"><div><small>D06 / rupt7</small><h3>Mixed-mode loading of an inclined slit</h3></div>
+ <a href="/benchmarks/#rupt7">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="rupt7">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">K1</th><td data-label="Reference">2.4097029969444543</td><td data-label="macOS">2.39591095380815</td><td data-label="Linux">2.3959109538106715</td><td data-label="Criterion">allclose(rtol=0, atol=0.024097)</td></tr><tr><th scope="row">K2</th><td data-label="Reference">-2.4097029969444543</td><td data-label="macOS">-2.278221754157015</td><td data-label="Linux">-2.2782217541558474</td><td data-label="Criterion">allclose(rtol=0, atol=0.144582)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>rupt7: mixed-mode targets</p>
+ <p>macOS: 20261231T053758Z-199b23 · Linux: 20261231T054237Z-cbb8cd</p>
+ <a href="/benchmarks/downloads/AgentFEM-rupt7.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-rupt8" tabindex="-1">
+ <div class="recordtop"><div><small>D07 / rupt8</small><h3>A cracked laminate in tension</h3></div>
+ <a href="/benchmarks/#rupt8">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="rupt8">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">opening_sign</th><td data-label="Reference">1.0</td><td data-label="macOS">1.0</td><td data-label="Linux">1.0</td><td data-label="Criterion">allclose(rtol=0, atol=0)</td></tr><tr><th scope="row">seven_rings</th><td data-label="Reference">5010000.0</td><td data-label="macOS">5084214.73549914</td><td data-label="Linux">5084877.067317737</td><td data-label="Criterion">allclose(rtol=0, atol=250500)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>Mode I tension must separate the two lips at the slit centre</p><p>rupt8: DKT, 41 layers, global J, seven rings</p>
+ <p>macOS: 20261231T053804Z-edeb47 · Linux: 20261231T054240Z-6798d5</p>
+ <a href="/benchmarks/downloads/AgentFEM-rupt8.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-beton" tabindex="-1">
+ <div class="recordtop"><div><small>D08 / beton</small><h3>Softening across a fixed crack plane</h3></div>
+ <a href="/benchmarks/#beton">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="beton">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">crack_strain</th><td data-label="Reference">0.00015</td><td data-label="macOS">0.00015000000000000007</td><td data-label="Linux">0.00015000000000000001</td><td data-label="Criterion">allclose(rtol=0, atol=1e-10)</td></tr><tr><th scope="row">szz_B3</th><td data-label="Reference">2.0</td><td data-label="macOS">1.999999999999999</td><td data-label="Linux">1.9999999999999991</td><td data-label="Criterion">allclose(rtol=0, atol=1e-06)</td></tr><tr><th scope="row">szz_step1</th><td data-label="Reference">4.0</td><td data-label="macOS">3.9999999999999996</td><td data-label="Linux">4.0</td><td data-label="Criterion">allclose(rtol=0, atol=1e-06)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>Additional guard: imposed strain minus elastic part</p><p>beton.dgibi:129-151, top corner B3</p><p>Additional guard: first station must reach LTR1</p>
+ <p>macOS: 20261231T053557Z-76abf6 · Linux: 20261231T054131Z-19838f</p>
+ <a href="/benchmarks/downloads/AgentFEM-beton.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-endoaxi1" tabindex="-1">
+ <div class="recordtop"><div><small>D09 / endoaxi1</small><h3>A cylinder below damage onset</h3></div>
+ <a href="/benchmarks/#endoaxi1">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="endoaxi1">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">D_1</th><td data-label="Reference">0.0</td><td data-label="macOS">0.0</td><td data-label="Linux">0.0</td><td data-label="Criterion">allclose(rtol=0, atol=5e-05)</td></tr><tr><th scope="row">D_2</th><td data-label="Reference">0.0</td><td data-label="macOS">0.0</td><td data-label="Linux">0.0</td><td data-label="Criterion">allclose(rtol=0, atol=5e-05)</td></tr><tr><th scope="row">p_1</th><td data-label="Reference">0.000546</td><td data-label="macOS">0.0005464208036277179</td><td data-label="Linux">0.000546420803627677</td><td data-label="Criterion">allclose(rtol=0, atol=2.73e-05)</td></tr><tr><th scope="row">p_2</th><td data-label="Reference">0.0112694</td><td data-label="macOS">0.011159035063163777</td><td data-label="Linux">0.011159035063163621</td><td data-label="Criterion">allclose(rtol=0, atol=0.00056347)</td></tr><tr><th scope="row">s_1</th><td data-label="Reference">354300000.0</td><td data-label="macOS">354327265.44888294</td><td data-label="Linux">354327265.44888264</td><td data-label="Criterion">allclose(rtol=0, atol=1.7715e+07)</td></tr><tr><th scope="row">s_2</th><td data-label="Reference">407984000.0</td><td data-label="macOS">407674893.59758914</td><td data-label="Linux">407674893.59758896</td><td data-label="Criterion">allclose(rtol=0, atol=2.03992e+07)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>endoaxi1.dgibi:110-191, complet=faux</p>
+ <p>macOS: 20261231T053639Z-908a55 · Linux: 20261231T054156Z-70e06b</p>
+ <a href="/benchmarks/downloads/AgentFEM-endoaxi1.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-endoaxi2" tabindex="-1">
+ <div class="recordtop"><div><small>D10 / endoaxi2</small><h3>Damage during heated extension</h3></div>
+ <a href="/benchmarks/#endoaxi2">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="endoaxi2">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">D_1</th><td data-label="Reference">0.02197</td><td data-label="macOS">0.022138523442958562</td><td data-label="Linux">0.02213852344295833</td><td data-label="Criterion">allclose(rtol=0, atol=0.0010985)</td></tr><tr><th scope="row">D_2</th><td data-label="Reference">0.03417</td><td data-label="macOS">0.034363957143744295</td><td data-label="Linux">0.03436395714374409</td><td data-label="Criterion">allclose(rtol=0, atol=0.0017085)</td></tr><tr><th scope="row">D_3</th><td data-label="Reference">0.06337</td><td data-label="macOS">0.06410832538552551</td><td data-label="Linux">0.06410832538552505</td><td data-label="Criterion">allclose(rtol=0, atol=0.0031685)</td></tr><tr><th scope="row">D_4</th><td data-label="Reference">0.08131</td><td data-label="macOS">0.08144338176252361</td><td data-label="Linux">0.08144338176252287</td><td data-label="Criterion">allclose(rtol=0, atol=0.0040655)</td></tr><tr><th scope="row">p_1</th><td data-label="Reference">0.03646</td><td data-label="macOS">0.03654703714371776</td><td data-label="Linux">0.03654703714371739</td><td data-label="Criterion">allclose(rtol=0, atol=0.001823)</td></tr><tr><th scope="row">p_2</th><td data-label="Reference">0.05443</td><td data-label="macOS">0.05446281162270332</td><td data-label="Linux">0.05446281162270302</td><td data-label="Criterion">allclose(rtol=0, atol=0.0027215)</td></tr><tr><th scope="row">p_3</th><td data-label="Reference">0.09296</td><td data-label="macOS">0.09353145191627728</td><td data-label="Linux">0.09353145191627663</td><td data-label="Criterion">allclose(rtol=0, atol=0.004648)</td></tr><tr><th scope="row">p_4</th><td data-label="Reference">0.1143</td><td data-label="macOS">0.11413445095815125</td><td data-label="Linux">0.11413445095815027</td><td data-label="Criterion">allclose(rtol=0, atol=0.005715)</td></tr><tr><th scope="row">s_1</th><td data-label="Reference">368900000.0</td><td data-label="macOS">368876576.4891539</td><td data-label="Linux">368876576.48915374</td><td data-label="Criterion">allclose(rtol=0, atol=1.8445e+07)</td></tr><tr><th scope="row">s_2</th><td data-label="Reference">376000000.0</td><td data-label="macOS">376003048.22236717</td><td data-label="Linux">376003048.22236866</td><td data-label="Criterion">allclose(rtol=0, atol=1.88e+07)</td></tr><tr><th scope="row">s_3</th><td data-label="Reference">386400000.0</td><td data-label="macOS">386452254.73109</td><td data-label="Linux">386452254.7310904</td><td data-label="Criterion">allclose(rtol=0, atol=1.932e+07)</td></tr><tr><th scope="row">s_4</th><td data-label="Reference">389200000.0</td><td data-label="macOS">389062377.735009</td><td data-label="Linux">389062377.73501253</td><td data-label="Criterion">allclose(rtol=0, atol=1.946e+07)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>endoaxi2.dgibi: REF_P, REF_D and REF_S; ERR &lt;= 0.05</p>
+ <p>macOS: 20261231T053645Z-ea0cdf · Linux: 20261231T054157Z-1bc49a</p>
+ <a href="/benchmarks/downloads/AgentFEM-endoaxi2.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-endoaxi3" tabindex="-1">
+ <div class="recordtop"><div><small>D11 / endoaxi3</small><h3>Damage during heated compression</h3></div>
+ <a href="/benchmarks/#endoaxi3">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="endoaxi3">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">D_1</th><td data-label="Reference">0.00352404</td><td data-label="macOS">0.0035071749095962786</td><td data-label="Linux">0.003507174909595998</td><td data-label="Criterion">allclose(rtol=0, atol=0.000176202)</td></tr><tr><th scope="row">D_2</th><td data-label="Reference">0.0124384</td><td data-label="macOS">0.012372128574821626</td><td data-label="Linux">0.012372128574821261</td><td data-label="Criterion">allclose(rtol=0, atol=0.00062192)</td></tr><tr><th scope="row">p_1</th><td data-label="Reference">0.00575205</td><td data-label="macOS">0.005750235494702445</td><td data-label="Linux">0.005750235494701987</td><td data-label="Criterion">allclose(rtol=0, atol=0.000287602)</td></tr><tr><th scope="row">p_2</th><td data-label="Reference">0.0197372</td><td data-label="macOS">0.019726921136598546</td><td data-label="Linux">0.019726921136597977</td><td data-label="Criterion">allclose(rtol=0, atol=0.00098686)</td></tr><tr><th scope="row">s_1</th><td data-label="Reference">-352473000.0</td><td data-label="macOS">-352421802.7402598</td><td data-label="Linux">-352421802.7402597</td><td data-label="Criterion">allclose(rtol=0, atol=1.76236e+07)</td></tr><tr><th scope="row">s_2</th><td data-label="Reference">-357838000.0</td><td data-label="macOS">-357842392.6825559</td><td data-label="Linux">-357842392.6825558</td><td data-label="Criterion">allclose(rtol=0, atol=1.78919e+07)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>endoaxi3.dgibi: REF_P, REF_D and REF_S; ERR &lt;= 0.05</p>
+ <p>macOS: 20261231T053645Z-b8cdc2 · Linux: 20261231T054158Z-75d1e1</p>
+ <a href="/benchmarks/downloads/AgentFEM-endoaxi3.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-endocp1" tabindex="-1">
+ <div class="recordtop"><div><small>D12 / endocp1</small><h3>A thin strip below damage onset</h3></div>
+ <a href="/benchmarks/#endocp1">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="endocp1">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">D_1</th><td data-label="Reference">0.0</td><td data-label="macOS">0.0</td><td data-label="Linux">0.0</td><td data-label="Criterion">allclose(rtol=0, atol=5e-05)</td></tr><tr><th scope="row">D_2</th><td data-label="Reference">0.0</td><td data-label="macOS">0.0</td><td data-label="Linux">0.0</td><td data-label="Criterion">allclose(rtol=0, atol=5e-05)</td></tr><tr><th scope="row">p_1</th><td data-label="Reference">0.000546</td><td data-label="macOS">0.0005464208036269528</td><td data-label="Linux">0.0005464208036269285</td><td data-label="Criterion">allclose(rtol=0, atol=2.73e-05)</td></tr><tr><th scope="row">p_2</th><td data-label="Reference">0.0112694</td><td data-label="macOS">0.01115903503388494</td><td data-label="Linux">0.011159035033884886</td><td data-label="Criterion">allclose(rtol=0, atol=0.00056347)</td></tr><tr><th scope="row">s_1</th><td data-label="Reference">354300000.0</td><td data-label="macOS">354327265.4488748</td><td data-label="Linux">354327265.4488746</td><td data-label="Criterion">allclose(rtol=0, atol=1.7715e+07)</td></tr><tr><th scope="row">s_2</th><td data-label="Reference">407984000.0</td><td data-label="macOS">407674893.4780152</td><td data-label="Linux">407674893.47801507</td><td data-label="Criterion">allclose(rtol=0, atol=2.03992e+07)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>endocp1.dgibi:110-191, complet=faux</p>
+ <p>macOS: 20261231T053651Z-d3fee5 · Linux: 20261231T054200Z-8e4f82</p>
+ <a href="/benchmarks/downloads/AgentFEM-endocp1.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-preston1" tabindex="-1">
+ <div class="recordtop"><div><small>D13 / preston1</small><h3>Four points on the PTW hardening law</h3></div>
+ <a href="/benchmarks/#preston1">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="preston1">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">strain_gap_max</th><td data-label="Reference">0.0</td><td data-label="macOS">1.4020414115066219e-12</td><td data-label="Linux">9.222518662779567e-13</td><td data-label="Criterion">allclose(rtol=0, atol=0.05)</td></tr><tr><th scope="row">stress_gap_max</th><td data-label="Reference">0.0</td><td data-label="macOS">2.0183791075492496e-11</td><td data-label="Linux">1.9399478611113916e-11</td><td data-label="Criterion">allclose(rtol=0, atol=0.05)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>preston1.dgibi:193-439, complet=faux, zero-rate limit; all four stations</p>
+ <p>macOS: 20261231T053739Z-881bab · Linux: 20261231T054229Z-d73017</p>
+ <a href="/benchmarks/downloads/AgentFEM-preston1.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-zeril1" tabindex="-1">
+ <div class="recordtop"><div><small>D14 / zeril1</small><h3>Hardening in a BCC metal</h3></div>
+ <a href="/benchmarks/#zeril1">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="zeril1">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">strain_gap_max</th><td data-label="Reference">0.0</td><td data-label="macOS">0.00013805313301732487</td><td data-label="Linux">0.00013805313152397318</td><td data-label="Criterion">allclose(rtol=0, atol=1)</td></tr><tr><th scope="row">stress_gap_max</th><td data-label="Reference">0.0</td><td data-label="macOS">0.000569951017245942</td><td data-label="Linux">0.0005699510207157014</td><td data-label="Criterion">allclose(rtol=0, atol=1)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>zeril1.dgibi:126-289; static BCC, all ten stations</p>
+ <p>macOS: 20261231T053839Z-5085ba · Linux: 20261231T054303Z-3e1a20</p>
+ <a href="/benchmarks/downloads/AgentFEM-zeril1.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-pore1" tabindex="-1">
+ <div class="recordtop"><div><small>D15 / pore1</small><h3>Pore pressure after excavation</h3></div>
+ <a href="/benchmarks/#pore1">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="pore1">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">conv</th><td data-label="Reference">-0.266</td><td data-label="macOS">-0.26586227396521683</td><td data-label="Linux">-0.26586227396519524</td><td data-label="Criterion">allclose(rtol=0, atol=0.00532)</td></tr><tr><th scope="row">stt</th><td data-label="Reference">-3470000.0</td><td data-label="macOS">-3466668.529156424</td><td data-label="Linux">-3466668.529157994</td><td data-label="Criterion">allclose(rtol=0, atol=69400)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>pore1.dgibi:138-148,165-170 (comment 2%; executable 5)</p>
+ <p>macOS: 20261231T053739Z-a950dd · Linux: 20261231T054227Z-dcefd4</p>
+ <a href="/benchmarks/downloads/AgentFEM-pore1.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-ther1bis" tabindex="-1">
+ <div class="recordtop"><div><small>E01 / ther1bis</small><h3>Internal heating in a wall</h3></div>
+ <a href="/benchmarks/#ther1bis">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="ther1bis">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">top_temperature</th><td data-label="Reference">110.0</td><td data-label="macOS">109.99999999988307</td><td data-label="Linux">110.00000000012113</td><td data-label="Criterion">allclose(rtol=0, atol=1.1)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>ther1bis.dgibi:128-146; C2, degC</p>
+ <p>macOS: 20261231T053816Z-5ced29 · Linux: 20261231T054250Z-aa7b25</p>
+ <a href="/benchmarks/downloads/AgentFEM-ther1bis.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-ther7or" tabindex="-1">
+ <div class="recordtop"><div><small>E02 / ther7or</small><h3>Heat flow in a tilted plate</h3></div>
+ <a href="/benchmarks/#ther7or">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="ther7or">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">convection</th><td data-label="Reference">0.0</td><td data-label="macOS">0.019528897810458586</td><td data-label="Linux">0.019528897810547285</td><td data-label="Criterion">allclose(rtol=0, atol=0.05)</td></tr><tr><th scope="row">flux</th><td data-label="Reference">0.0</td><td data-label="macOS">0.02230728269636516</td><td data-label="Linux">0.02230728269658224</td><td data-label="Criterion">allclose(rtol=0, atol=0.05)</td></tr><tr><th scope="row">shell_convection</th><td data-label="Reference">0.0</td><td data-label="macOS">0.01952131077971147</td><td data-label="Linux">0.019521310779680664</td><td data-label="Criterion">allclose(rtol=0, atol=0.05)</td></tr><tr><th scope="row">shell_flux</th><td data-label="Reference">0.0</td><td data-label="macOS">0.022307580021810526</td><td data-label="Linux">0.022307580021778396</td><td data-label="Criterion">allclose(rtol=0, atol=0.05)</td></tr><tr><th scope="row">shell_source</th><td data-label="Reference">0.0</td><td data-label="macOS">0.030235294117511764</td><td data-label="Linux">0.0302352941174796</td><td data-label="Criterion">allclose(rtol=0, atol=0.05)</td></tr><tr><th scope="row">source</th><td data-label="Reference">0.0</td><td data-label="macOS">0.03023529411673823</td><td data-label="Linux">0.030235294116985095</td><td data-label="Criterion">allclose(rtol=0, atol=0.05)</td></tr><tr><th scope="row">volume_control</th><td data-label="Reference"><details><summary>5 ×</summary>[10.0, 50.0, 70.0, 90.0, 110.0]</details></td><td data-label="macOS"><details><summary>5 ×</summary>[9.999999999999998, 50.000000000044025, 70.0000000000619, 90.00000000007486, 110.00000000008575]</details></td><td data-label="Linux"><details><summary>5 ×</summary>[10.000000000000007, 50.000000000032124, 70.00000000004418, 90.00000000005348, 110.00000000006176]</details></td><td data-label="Criterion">allclose(rtol=0, atol=1e-07)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>ther7or.dgibi:235-266 |T - Tref| / |T|</p><p>ther7or.dgibi:235-266, thermal shell</p><p>1D heat equation, QH04 only</p>
+ <p>macOS: 20261231T053818Z-f05a7f · Linux: 20261231T054251Z-f7d702</p>
+ <a href="/benchmarks/downloads/AgentFEM-ther7or.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-ther-perm" tabindex="-1">
+ <div class="recordtop"><div><small>E03 / ther-perm</small><h3>A wall with variable conductivity</h3></div>
+ <a href="/benchmarks/#ther-perm">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="ther-perm">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">gap</th><td data-label="Reference">0.0</td><td data-label="macOS">3.910827217623591e-14</td><td data-label="Linux">1.6370904631912707e-14</td><td data-label="Criterion">allclose(rtol=0, atol=1e-05)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>ther-perm.dgibi: max dimensionless nodal gap</p>
+ <p>macOS: 20261231T053814Z-e38369 · Linux: 20261231T054248Z-470543</p>
+ <a href="/benchmarks/downloads/AgentFEM-ther-perm.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-elas11" tabindex="-1">
+ <div class="recordtop"><div><small>E04 / elas11</small><h3>Thermal expansion of a curved vessel</h3></div>
+ <a href="/benchmarks/#elas11">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="elas11">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">LE11</th><td data-label="Reference">-105.0</td><td data-label="macOS">-104.64345305480843</td><td data-label="Linux">-104.64345305481386</td><td data-label="Criterion">allclose(rtol=0, atol=2.1)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>elas11: direct element corner stress</p>
+ <p>macOS: 20261231T053620Z-b9014e · Linux: 20261231T054149Z-0b001c</p>
+ <a href="/benchmarks/downloads/AgentFEM-elas11.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-thme1" tabindex="-1">
+ <div class="recordtop"><div><small>E05 / thme1</small><h3>Expansion during transient heating</h3></div>
+ <a href="/benchmarks/#thme1">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="thme1">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">T</th><td data-label="Reference">0.0</td><td data-label="macOS">0.010267710589818346</td><td data-label="Linux">0.010267710589809784</td><td data-label="Criterion">allclose(rtol=0, atol=0.02)</td></tr><tr><th scope="row">u</th><td data-label="Reference">0.0</td><td data-label="macOS">0.006683053350683463</td><td data-label="Linux">0.006683053350687904</td><td data-label="Criterion">allclose(rtol=0, atol=0.05)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>thme1.dgibi, 80 through 150 s</p>
+ <p>macOS: 20261231T053827Z-d553a1 · Linux: 20261231T054253Z-91857c</p>
+ <a href="/benchmarks/downloads/AgentFEM-thme1.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-thpl1" tabindex="-1">
+ <div class="recordtop"><div><small>E06 / thpl1</small><h3>Radial growth between fixed ends</h3></div>
+ <a href="/benchmarks/#thpl1">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="thpl1">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">epzz</th><td data-label="Reference">-0.004455</td><td data-label="macOS">-0.004455445544554324</td><td data-label="Linux">-0.004455445544554429</td><td data-label="Criterion">allclose(rtol=0, atol=1.3365e-06)</td></tr><tr><th scope="row">epzz_max_gauss_error</th><td data-label="Reference">0.0</td><td data-label="macOS">4.455445545750031e-07</td><td data-label="Linux">4.455445544743891e-07</td><td data-label="Criterion">allclose(rtol=0, atol=1.3365e-06)</td></tr><tr><th scope="row">szz</th><td data-label="Reference">-309.0</td><td data-label="macOS">-308.9108910891068</td><td data-label="Linux">-308.91089108910876</td><td data-label="Criterion">allclose(rtol=0, atol=0.0927)</td></tr><tr><th scope="row">szz_max_gauss_error</th><td data-label="Reference">0.0</td><td data-label="macOS">0.08910891089357165</td><td data-label="Linux">0.08910891089203687</td><td data-label="Criterion">allclose(rtol=0, atol=0.0927)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>thpl1.dgibi: PA nodal recovery, 0.03 percent</p><p>thpl1: largest error over all integration points at 500 °C</p>
+ <p>macOS: 20261231T053827Z-d8256e · Linux: 20261231T054255Z-aabbe6</p>
+ <a href="/benchmarks/downloads/AgentFEM-thpl1.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-plas12" tabindex="-1">
+ <div class="recordtop"><div><small>E07 / plas12</small><h3>A heated pipe under axial restraint</h3></div>
+ <a href="/benchmarks/#plas12">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="plas12">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">area</th><td data-label="Reference">32.93364186746763</td><td data-label="macOS">32.933641867467486</td><td data-label="Linux">32.93364186746746</td><td data-label="Criterion">allclose(rtol=0, atol=0.181135)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>plas12.dgibi:157-202 (axial equivalent, not TUYA)</p>
+ <p>macOS: 20261231T053722Z-3aab2b · Linux: 20261231T054214Z-d0dd93</p>
+ <a href="/benchmarks/downloads/AgentFEM-plas12.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-joi22" tabindex="-1">
+ <div class="recordtop"><div><small>E08 / joi22</small><h3>Normal opening of a line joint</h3></div>
+ <a href="/benchmarks/#joi22">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="joi22">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">ux_A1</th><td data-label="Reference">0.0</td><td data-label="macOS">0.0</td><td data-label="Linux">0.0</td><td data-label="Criterion">allclose(rtol=0, atol=1e-14)</td></tr><tr><th scope="row">uy_A1</th><td data-label="Reference">1.190476e-06</td><td data-label="macOS">1.1904761904761902e-06</td><td data-label="Linux">1.1904761904761906e-06</td><td data-label="Criterion">allclose(rtol=0, atol=1.19048e-10)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>Cast3M rounded reference displacement at the specified loaded corner</p>
+ <p>macOS: 20261231T053658Z-7fc8e8 · Linux: 20261231T054204Z-0114ca</p>
+ <a href="/benchmarks/downloads/AgentFEM-joi22.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-joi44" tabindex="-1">
+ <div class="recordtop"><div><small>E09 / joi44</small><h3>Thermal loading of a square joint</h3></div>
+ <a href="/benchmarks/#joi44">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="joi44">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">THET_mesh</th><td data-label="Reference">1.05e+24</td><td data-label="macOS">1.05e+24</td><td data-label="Linux">1.05e+24</td><td data-label="Criterion">allclose(rtol=0, atol=1.05e+20)</td></tr><tr><th scope="row">THET_model</th><td data-label="Reference">1.05e+24</td><td data-label="macOS">1.05e+24</td><td data-label="Linux">1.05e+24</td><td data-label="Criterion">allclose(rtol=0, atol=1.05e+20)</td></tr><tr><th scope="row">face_loads_mesh</th><td data-label="Reference"><details><summary>6 ×</summary>[0.0, 0.0, -4.2e+24, 0.0, 0.0, 4.2e+24]</details></td><td data-label="macOS"><details><summary>6 ×</summary>[0.0, 0.0, -4.2000000000000013e+24, 0.0, 0.0, 4.2000000000000013e+24]</details></td><td data-label="Linux"><details><summary>6 ×</summary>[0.0, 0.0, -4.2e+24, 0.0, 0.0, 4.2e+24]</details></td><td data-label="Criterion">allclose(rtol=1e-12, atol=1e-12)</td></tr><tr><th scope="row">face_loads_model</th><td data-label="Reference"><details><summary>6 ×</summary>[0.0, 0.0, -4.2e+24, 0.0, 0.0, 4.2e+24]</details></td><td data-label="macOS"><details><summary>6 ×</summary>[0.0, 0.0, -4.2000000000000013e+24, 0.0, 0.0, 4.2000000000000013e+24]</details></td><td data-label="Linux"><details><summary>6 ×</summary>[0.0, 0.0, -4.2e+24, 0.0, 0.0, 4.2e+24]</details></td><td data-label="Criterion">allclose(rtol=1e-12, atol=1e-12)</td></tr><tr><th scope="row">nodal_opening_mesh</th><td data-label="Reference">2500.0</td><td data-label="macOS"><details><summary>4 ×</summary>[2500.0, 2500.000000000001, 2500.000000000001, 2499.9999999999995]</details></td><td data-label="Linux"><details><summary>4 ×</summary>[2500.0000000000005, 2499.999999999999, 2500.0, 2499.9999999999995]</details></td><td data-label="Criterion">allclose(rtol=1e-10, atol=0)</td></tr><tr><th scope="row">nodal_opening_model</th><td data-label="Reference">2500.0</td><td data-label="macOS"><details><summary>4 ×</summary>[2500.0, 2500.000000000001, 2500.000000000001, 2499.9999999999995]</details></td><td data-label="Linux"><details><summary>4 ×</summary>[2500.0000000000005, 2499.999999999999, 2500.0, 2499.9999999999995]</details></td><td data-label="Criterion">allclose(rtol=1e-10, atol=0)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>joi44.dgibi: MAXI SI ABS</p><p>Signed thermal loads on the negative and positive faces, nominal heating</p><p>Free joint opening at every positive-face node, nominal heating</p>
+ <p>macOS: 20261231T053659Z-7f0457 · Linux: 20261231T054205Z-3ac852</p>
+ <a href="/benchmarks/downloads/AgentFEM-joi44.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-joi45" tabindex="-1">
+ <div class="recordtop"><div><small>E10 / joi45</small><h3>Shear of an orthotropic joint</h3></div>
+ <a href="/benchmarks/#joi45">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="joi45">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">ux_IA1</th><td data-label="Reference">3.416e-07</td><td data-label="macOS">3.4161418044932157e-07</td><td data-label="Linux">3.4161418044930055e-07</td><td data-label="Criterion">allclose(rtol=0, atol=3.416e-10)</td></tr><tr><th scope="row">uy_IA1</th><td data-label="Reference">4.875e-07</td><td data-label="macOS">4.874509854581785e-07</td><td data-label="Linux">4.874509854581922e-07</td><td data-label="Criterion">allclose(rtol=0, atol=4.875e-10)</td></tr><tr><th scope="row">uz_IA1</th><td data-label="Reference">0.0</td><td data-label="macOS">0.0</td><td data-label="Linux">0.0</td><td data-label="Criterion">allclose(rtol=0, atol=1e-14)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>Cast3M rounded reference displacement at the specified loaded corner</p>
+ <p>macOS: 20261231T053703Z-8b6185 · Linux: 20261231T054206Z-b6eb5b</p>
+ <a href="/benchmarks/downloads/AgentFEM-joi45.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-Contact2D" tabindex="-1">
+ <div class="recordtop"><div><small>E11 / Contact2D</small><h3>Square against a rigid plane · Initial Separation</h3></div>
+ <a href="/benchmarks/#Contact2D">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="Contact2D">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">box_error</th><td data-label="Reference">0.0</td><td data-label="macOS"><details><summary>2 ×</summary>[8.881784197001253e-17, 4.4408920985006264e-17]</details></td><td data-label="Linux"><details><summary>2 ×</summary>[0.0, 1.1102230246251566e-17]</details></td><td data-label="Criterion">allclose(rtol=0, atol=1e-10)</td></tr><tr><th scope="row">deck_error</th><td data-label="Reference">0.0</td><td data-label="macOS">9.999899950284554e-06</td><td data-label="Linux">9.999899951151915e-06</td><td data-label="Criterion">allclose(rtol=0, atol=0.001)</td></tr><tr><th scope="row">field_and_force</th><td data-label="Reference">0.0</td><td data-label="macOS">2.333310125989683e-05</td><td data-label="Linux">2.3333100150134593e-05</td><td data-label="Criterion">allclose(rtol=0, atol=0.001)</td></tr><tr><th scope="row">max_error_ux</th><td data-label="Reference">0.0</td><td data-label="macOS">4.2690460541616737e-19</td><td data-label="Linux">3.7947076036992655e-19</td><td data-label="Criterion">allclose(rtol=0, atol=1.59999e-11)</td></tr><tr><th scope="row">max_error_uy</th><td data-label="Reference">0.0</td><td data-label="macOS">2.0328790734103208e-19</td><td data-label="Linux">2.168404344971009e-19</td><td data-label="Criterion">allclose(rtol=0, atol=2.99998e-11)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>Each end coordinate relative to its design span</p><p>Contact2D.dgibi: max(ERR1,ERR2)</p><p>Non-cancelling fields, effective floor and normal reaction at nominal travel</p><p>Uniform compression with finite normal penalty</p>
+ <p>macOS: 20261231T053542Z-6f4a6d · Linux: 20261231T054127Z-c57ef4</p>
+ <a href="/benchmarks/downloads/AgentFEM-Contact2D.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-Contact2Djeu" tabindex="-1">
+ <div class="recordtop"><div><small>E12 / Contact2Djeu</small><h3>Square against a rigid plane · Prescribed Clearance</h3></div>
+ <a href="/benchmarks/#Contact2Djeu">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="Contact2Djeu">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">box_error</th><td data-label="Reference">0.0</td><td data-label="macOS"><details><summary>2 ×</summary>[8.881784197001253e-17, 4.4408920985006264e-17]</details></td><td data-label="Linux"><details><summary>2 ×</summary>[0.0, 1.1102230246251566e-17]</details></td><td data-label="Criterion">allclose(rtol=0, atol=1e-10)</td></tr><tr><th scope="row">deck_error</th><td data-label="Reference">0.0</td><td data-label="macOS">9.99989989616118e-06</td><td data-label="Linux">9.999899897028541e-06</td><td data-label="Criterion">allclose(rtol=0, atol=0.001)</td></tr><tr><th scope="row">field_and_force</th><td data-label="Reference">0.0</td><td data-label="macOS">1.9999802016037278e-05</td><td data-label="Linux">1.999980035150234e-05</td><td data-label="Criterion">allclose(rtol=0, atol=0.001)</td></tr><tr><th scope="row">max_error_ux</th><td data-label="Reference">0.0</td><td data-label="macOS">3.2051726724102725e-18</td><td data-label="Linux">3.1882320134651865e-18</td><td data-label="Criterion">allclose(rtol=0, atol=1.3e-11)</td></tr><tr><th scope="row">max_error_uy</th><td data-label="Reference">0.0</td><td data-label="macOS">1.1099519740820352e-17</td><td data-label="Linux">1.1085967213664283e-17</td><td data-label="Criterion">allclose(rtol=0, atol=1.99999e-11)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>Each end coordinate relative to its design span</p><p>Contact2Djeu.dgibi: max(ERR1,ERR2)</p><p>Non-cancelling fields, effective floor and normal reaction at nominal travel</p><p>Uniform compression with finite normal penalty</p>
+ <p>macOS: 20261231T053542Z-339f90 · Linux: 20261231T054127Z-cffc98</p>
+ <a href="/benchmarks/downloads/AgentFEM-Contact2Djeu.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-Contact2Djeufaible" tabindex="-1">
+ <div class="recordtop"><div><small>E13 / Contact2Djeufaible</small><h3>Square against a rigid plane · Edge-Averaged Gap</h3></div>
+ <a href="/benchmarks/#Contact2Djeufaible">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="Contact2Djeufaible">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">box_error</th><td data-label="Reference">0.0</td><td data-label="macOS"><details><summary>2 ×</summary>[8.881784197001253e-17, 4.4408920985006264e-17]</details></td><td data-label="Linux"><details><summary>2 ×</summary>[0.0, 1.1102230246251566e-17]</details></td><td data-label="Criterion">allclose(rtol=0, atol=1e-10)</td></tr><tr><th scope="row">deck_error</th><td data-label="Reference">0.0</td><td data-label="macOS">9.999900647122972e-06</td><td data-label="Linux">9.999900591438349e-06</td><td data-label="Criterion">allclose(rtol=0, atol=0.001)</td></tr><tr><th scope="row">field_and_force</th><td data-label="Reference">0.0</td><td data-label="macOS">1.999980284953396e-05</td><td data-label="Linux">1.999980112749836e-05</td><td data-label="Criterion">allclose(rtol=0, atol=0.001)</td></tr><tr><th scope="row">max_error_ux</th><td data-label="Reference">0.0</td><td data-label="macOS">6.264655677892805e-18</td><td data-label="Linux">1.2424279270326077e-17</td><td data-label="Criterion">allclose(rtol=0, atol=1.3e-11)</td></tr><tr><th scope="row">max_error_uy</th><td data-label="Reference">0.0</td><td data-label="macOS">2.7606497816912157e-17</td><td data-label="Linux">2.7403209909571125e-17</td><td data-label="Criterion">allclose(rtol=0, atol=1.99999e-11)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>Each end coordinate relative to its design span</p><p>Contact2Djeufaible.dgibi: max(ERR1,ERR2)</p><p>Non-cancelling fields, effective floor and normal reaction at nominal travel</p><p>Uniform compression with finite normal penalty</p>
+ <p>macOS: 20261231T053548Z-302a1b · Linux: 20261231T054129Z-f3be27</p>
+ <a href="/benchmarks/downloads/AgentFEM-Contact2Djeufaible.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-Contact3D" tabindex="-1">
+ <div class="recordtop"><div><small>E14 / Contact3D</small><h3>Cube against a rigid plane · Initial Separation</h3></div>
+ <a href="/benchmarks/#Contact3D">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="Contact3D">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">box_error</th><td data-label="Reference">0.0</td><td data-label="macOS"><details><summary>3 ×</summary>[8.881784197001253e-17, 1.7763568394002506e-16, 1.7763568394002506e-16]</details></td><td data-label="Linux"><details><summary>3 ×</summary>[8.881784197001253e-17, 1.7763568394002506e-16, 1.7763568394002506e-16]</details></td><td data-label="Criterion">allclose(rtol=0, atol=1e-10)</td></tr><tr><th scope="row">deck_error</th><td data-label="Reference">0.0</td><td data-label="macOS">1.0107309097511156e-05</td><td data-label="Linux">1.0107309418847186e-05</td><td data-label="Criterion">allclose(rtol=0, atol=0.0001)</td></tr><tr><th scope="row">field_and_force</th><td data-label="Reference">0.0</td><td data-label="macOS">1.0196318109931514e-05</td><td data-label="Linux">1.019631843386159e-05</td><td data-label="Criterion">allclose(rtol=0, atol=0.0001)</td></tr><tr><th scope="row">max_error_ux</th><td data-label="Reference">0.0</td><td data-label="macOS">3.745918505937418e-17</td><td data-label="Linux">4.575333167888829e-17</td><td data-label="Criterion">allclose(rtol=0, atol=3.99997e-11)</td></tr><tr><th scope="row">max_error_uy</th><td data-label="Reference">0.0</td><td data-label="macOS">4.3259666682171627e-17</td><td data-label="Linux">2.1033522146218786e-17</td><td data-label="Criterion">allclose(rtol=0, atol=3.99997e-11)</td></tr><tr><th scope="row">max_error_uz</th><td data-label="Reference">0.0</td><td data-label="macOS">2.7755575615628914e-17</td><td data-label="Linux">4.163336342344337e-17</td><td data-label="Criterion">allclose(rtol=0, atol=1.09999e-10)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>Each end coordinate relative to its design span</p><p>Contact3D.dgibi: max(0,ERR1+ERR2+ERR3); signed ERR1 recorded in raw_err0</p><p>Non-cancelling fields, effective floor and normal reaction at nominal travel</p><p>Uniform compression with finite normal penalty</p>
+ <p>macOS: 20261231T053548Z-ca50a6 · Linux: 20261231T054129Z-da9435</p>
+ <a href="/benchmarks/downloads/AgentFEM-Contact3D.zip" download>Download project (ZIP)</a></details></article>
+<article class="record" id="check-Contact3Djeu" tabindex="-1">
+ <div class="recordtop"><div><small>E15 / Contact3Djeu</small><h3>Frictionless Contact Between a Cube and a Rigid Plane · Prescribed Clearance</h3></div>
+ <a href="/benchmarks/#Contact3Djeu">View project →</a></div>
+ <div class="tablebox" tabindex="0" role="region" aria-label="Contact3Djeu">
+ <table><thead><tr><th>Check</th><th>Reference</th><th>macOS</th><th>Linux</th>
+ <th>Criterion</th></tr></thead>
+ <tbody><tr><th scope="row">box_error</th><td data-label="Reference">0.0</td><td data-label="macOS"><details><summary>3 ×</summary>[8.881784197001253e-17, 1.7763568394002506e-16, 1.7763568394002506e-16]</details></td><td data-label="Linux"><details><summary>3 ×</summary>[8.881784197001253e-17, 1.7763568394002506e-16, 1.7763568394002506e-16]</details></td><td data-label="Criterion">allclose(rtol=0, atol=1e-10)</td></tr><tr><th scope="row">deck_error</th><td data-label="Reference">0.0</td><td data-label="macOS">0.0</td><td data-label="Linux">0.0</td><td data-label="Criterion">allclose(rtol=0, atol=0.0001)</td></tr><tr><th scope="row">field_and_force</th><td data-label="Reference">0.0</td><td data-label="macOS">1.1087407225976785e-05</td><td data-label="Linux">1.1087407464264417e-05</td><td data-label="Criterion">allclose(rtol=0, atol=0.0001)</td></tr><tr><th scope="row">max_error_ux</th><td data-label="Reference">0.0</td><td data-label="macOS">3.371868756429919e-17</td><td data-label="Linux">4.662069341687669e-17</td><td data-label="Criterion">allclose(rtol=0, atol=3.99997e-11)</td></tr><tr><th scope="row">max_error_uy</th><td data-label="Reference">0.0</td><td data-label="macOS">4.33138767907959e-17</td><td data-label="Linux">1.8648277366750676e-17</td><td data-label="Criterion">allclose(rtol=0, atol=3.99997e-11)</td></tr><tr><th scope="row">max_error_uz</th><td data-label="Reference">0.0</td><td data-label="macOS">2.7755575615628914e-17</td><td data-label="Linux">4.163336342344337e-17</td><td data-label="Criterion">allclose(rtol=0, atol=1.09999e-10)</td></tr></tbody></table></div>
+ <details class="trace"><summary>References and run IDs</summary>
+ <p>Each end coordinate relative to its design span</p><p>Contact3Djeu.dgibi: max(0,ERR1+ERR2+ERR3); signed ERR1 recorded in raw_err0</p><p>Non-cancelling fields, effective floor and normal reaction at nominal travel</p><p>Uniform compression with finite normal penalty</p>
+ <p>macOS: 20261231T053554Z-503703 · Linux: 20261231T054131Z-5b881c</p>
+ <a href="/benchmarks/downloads/AgentFEM-Contact3Djeu.zip" download>Download project (ZIP)</a></details></article></div>
+ <div class="datasets"><a href="#checks">Back to projects ↑</a><a href="/whats-new/0.6.3/Checks.csv" download>All checks (CSV)</a><a href="/whats-new/0.6.3/Projects.csv" download>Project index (CSV)</a></div>
+ </section><section class="wide split updates" id="updates">
+  <h2>Inside the Solver</h2><div><details><summary>Mixed solids</summary><p>Solve for displacement and pressure together in nearly incompressible solids.</p><a href="https://github.com/haoming-luo/agentfem/blob/v0.6.3/docs/reference/solid_verification_extensions.md">Technical notes ↗</a></details><details><summary>Laminates and vibration</summary><p>Define material and orientation by ply. Isolate vibration modes under constraints.</p><a href="https://github.com/haoming-luo/agentfem/blob/v0.6.3/docs/reference/solid_verification_extensions.md">Technical notes ↗</a></details><details><summary>Heat transfer</summary><p>Compare three cell-centred finite-volume methods and check heat balance across cell faces.</p><a href="https://github.com/haoming-luo/agentfem/blob/v0.6.3/docs/guide/cell_heat.md">Technical notes ↗</a></details><details><summary>Deformed geometry</summary><p>Colour the deformed mesh by stress or velocity while keeping distinct displacements on either side of a joint.</p><a href="https://github.com/haoming-luo/agentfem/blob/v0.6.3/docs/guide/results.md">Technical notes ↗</a></details><details><summary>Sheet forming</summary><p>The experimental one-point Q4 shell tracks through-thickness plastic history during sliding and unloading.</p><a href="https://github.com/haoming-luo/agentfem/blob/v0.6.3/docs/reference/plastic_shell_development.md">Technical notes ↗</a></details></div></section><section class="exercise"><div class="wide split">
+   <figure><img loading="lazy" src="/benchmarks/assets/plas8/plas8.png" alt="plas8"><figcaption class="caption">Archived example · Equivalent plastic strain, displacement ×38.</figcaption></figure>
+   <div><h2>How Much Force Does It Take?</h2><p>The model prescribes a 10 cm lift. The calculated reaction is 2.696 MN, about 7.8% above the 2.50 MN plastic limit load. What changes if you lift it just 1 mm?</p>
+   <blockquote id="prompt">Run plas8 and record F_end. Predict the reaction at 1 mm lift. In a copy of case.py, change only the prescribed z displacement named &quot;tip&quot; from 0.1 m to 0.001 m. Use a new run ID. Compare F_end with 3EIδ/L³ and inspect the equivalent plastic strain for yielding. Is the plastic limit still the right check?</blockquote>
+   <div class="actions"><button hidden id="copyPrompt" class="primary" aria-live="polite">Copy AI prompt</button><a href="/benchmarks/downloads/AgentFEM-plas8.zip" download>Download plas8 ↓</a></div></div>
+  </div></section><section class="wide provenance"><h2>Explore Further</h2>
+   <div class="datasets"><a href="/benchmarks/">All benchmarks →</a>
+   <a href="https://github.com/haoming-luo/agentfem/blob/v0.6.3/validation/cast3m/ledger.tsv">Source index · 164 Cast3M input decks ↗</a><a href="https://github.com/haoming-luo/agentfem/blob/v0.6.3/validation/cast3m/evidence/2026-12-31-freeze/README.md">Verification record ↗</a><a href="/whats-new/0.6.3/Figures.csv">Field and geometry key ↗</a></div>
+   <p>This release draws on Cast3M’s longstanding collection of public benchmarks.</p>
+   <time datetime="2026-12-31">AgentFEM 0.6.3 · December 31, 2026</time></section></main>
+<footer><div class="wide"><a href="/" class="brand">AgentFEM</a><nav>
+<a href="https://lab.haoming-luo.com/material-memory/" target="_blank" rel="noopener" data-cn="材料实验室">Materials Lab</a>
+<a href="https://lab.haoming-luo.com/gallery/en.html" target="_blank" rel="noopener" data-zhref="https://lab.haoming-luo.com/gallery/" data-cn="浏览案例库">Examples</a>
+<a href="https://lab.haoming-luo.com/open-science/" target="_blank" rel="noopener" data-cn="数据与模型">Data &amp; Models</a>
+<a href="https://lab.haoming-luo.com/ai-finite-element/" target="_blank" rel="noopener" data-cn="AI 与有限元">AI &amp; FEA</a>
+<a href="https://github.com/haoming-luo/agentfem/discussions" target="_blank" rel="noopener" data-cn="社区">Community</a>
+<a href="https://github.com/haoming-luo/agentfem" target="_blank" rel="noopener">GitHub</a>
+</nav></div>
+</footer>
+</body></html>
