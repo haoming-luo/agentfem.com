@@ -43,7 +43,7 @@ for(const [html,path,other,locale] of [[en,'/','/zh/','en'],[zh,'/zh/','/','zh-H
  const film=html.match(/<video id="filmNative"[^>]*>/)[0];
  assert(!film.includes(' src=')&&film.includes('preload="none"'));
  assert(film.includes('data-en-id="KiW8yl1ZhrI4pa01POneulqNKTVgXM6gNxt5WuKyAjFY"'));
- assert(film.includes('data-zh-id="YQlN5yMpQfDTukqgTdT02y01Hby01etKB59EfR7LKoMOg4"'));
+ assert(film.includes('data-zh-id="165hiql9l02hJs7ZbejOVga8aUVppk6HcB02cNoI3Hyck"'));
  const backup=locale==='en'?'https://youtu.be/9WUUBJEE_mE':'https://www.bilibili.com/video/BV1ADUXzfEdh/';
  assert(html.includes('id="filmDirect" href="'+backup+'"'));
  assert(sitemap.includes('<loc>'+url+'</loc>'));
