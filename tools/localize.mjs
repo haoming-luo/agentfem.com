@@ -1,7 +1,8 @@
 // Edit index.html (including its data-* translations), then run
-// node tools/localize.mjs. Commit both pages; no server-side routing is needed.
+// node tools/localize.mjs. Commit both homepages and both generated About pages.
 import {readFileSync, mkdirSync, writeFileSync, statSync} from 'node:fs';
 import assert from 'node:assert/strict';
+import {aboutPage} from './about.mjs';
 const root=new URL('../',import.meta.url);
 const read=path=>readFileSync(new URL(path,root),'utf8');
 const en=read('index.html');
@@ -25,12 +26,35 @@ for(const [attr,key,backup] of attrs){
  });
 }
 const sitemap=read('sitemap.xml');
+const jsonld=html=>JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
+for(const file of ['about/about.js','about/about.css','about/knot.webp','about/knot-1008.webp']){
+ assert(statSync(new URL(file,root)).size>0,file);
+}
 const player=read('main.js');
 assert(!/min[_-]resolution/.test(player+en),'Allow adaptive film playback');
 assert(player.includes("addEventListener('playing'")&&player.includes('filmNative.play()'));
 assert(statSync(new URL(player.match(/import\('(\.\/vendor\/hls-[^']+)'\)/)[1],root)).size>0);
 for(const [html,path,other,locale] of [[en,'/','/zh/','en'],[zh,'/zh/','/','zh-Hans']]){
  const url='https://agentfem.com'+path;
+ const dir=path.slice(1)+'about/',about=aboutPage(locale!=='en',html);
+ assert(sitemap.includes('<loc>'+url+'about/</loc>'));
+ assert(about.includes('rel="canonical" href="'+url+'about/"'));
+ assert(about.includes('id="lang" href="'+other+'about/"'));
+ const graph=jsonld(about)['@graph'],person=graph.find(e=>e['@type']==='Person');
+ assert.equal(person.name,'Haoming Luo');
+ assert.equal(person.alternateName,'罗昊鸣');
+ assert(person.sameAs.includes('https://github.com/haoming-luo'));
+ assert.equal(jsonld(html).creator['@id'],person['@id']);
+ assert.equal(person['@id'],'https://agentfem.com/about/#haoming-luo');
+ const copy=about.match(/<p id="summary">(.+?)<\/p>/)[1].replace(/<[^>]+>/g,'');
+ assert.equal(copy,graph.find(e=>e['@type']==='AboutPage').description);
+ assert(copy.includes(locale==='en'?'Haoming Luo (罗昊鸣)':'罗昊鸣（Haoming Luo）'));
+ if(process.argv.includes('--check')){
+  assert.equal(read(dir+'index.html'),about,'Regenerate '+dir);
+ }else{
+  mkdirSync(new URL(dir,root),{recursive:true});
+  writeFileSync(new URL(dir+'index.html',root),about);
+ }
  assert(html.includes('<html lang="'+locale+'">'));
  assert(html.includes('rel="canonical" href="'+url+'"'));
  assert(html.includes('property="og:url" content="'+url+'"'));
@@ -56,7 +80,7 @@ for(const [html,path,other,locale] of [[en,'/','/zh/','en'],[zh,'/zh/','/','zh-H
   const path=asset.slice(1).split(/[?#]/)[0];
   assert(statSync(new URL(path.endsWith('/')?path+'index.html':path,root)).isFile(),asset);
  }
- JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
+
 }
 const file=new URL('zh/index.html',root);
 if(process.argv.includes('--check')){
