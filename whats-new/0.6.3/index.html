@@ -11,21 +11,29 @@
 <meta property="og:url" content="https://agentfem.com/whats-new/0.6.3/">
 <meta property="og:image" content="https://agentfem.com/whats-new/0.6.3/Universe.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/site.css?v=nav-7"><link rel="stylesheet" href="/navigation.css"><link rel="stylesheet" href="/whats-new/release.css?v=5">
-<script type="module" src="/navigation.js"></script><script type="module" src="/whats-new/release.js?v=5"></script>
+<link rel="stylesheet" href="/site.css?v=nav-7"><link rel="stylesheet" href="/navigation.css?v=2"><link rel="stylesheet" href="/whats-new/release.css?v=5">
+<script type="module" src="/navigation.js?v=2"></script><script type="module" src="/whats-new/release.js?v=5"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header>
 <div class="wide bar">
 <a href="/" class="brand">AgentFEM</a>
-<nav id="links">
+<nav id="links" aria-label="Main" data-label="主导航">
+<details class="product">
+<summary data-cn="产品">Product</summary>
+<div class="product-links">
 <a href="/#physics" data-cn="仿真">Simulation</a>
 <a href="/#examples" data-cn="设计">Design</a>
 <a href="/#memory" data-cn="材料">Materials</a>
+<a href="https://lab.haoming-luo.com/learn/en.html" target="_blank" rel="noopener" data-zhref="https://lab.haoming-luo.com/learn/" data-cn="教程">Learn</a>
+</div>
+</details>
+<a href="/get-started/" data-zhref="/zh/get-started/" data-cn="快速开始">Get Started</a>
 <a href="/benchmarks/" data-zhref="/zh/benchmarks/" data-cn="验证案例">Benchmarks</a>
 <a aria-current="page" href="/whats-new/" data-zhref="/zh/whats-new/" data-cn="最新动态">What's New</a>
-<a href="https://lab.haoming-luo.com/learn/en.html" target="_blank" rel="noopener" data-zhref="https://lab.haoming-luo.com/learn/" data-cn="教程">Learn</a>
-<a href="https://haoming-luo.github.io/agentfem/" target="_blank" rel="noopener" data-cn="文档">Docs</a>
+<a href="/docs/" data-zhref="/zh/docs/" data-cn="技术文档">Docs</a>
+<a href="/research/" data-zhref="/zh/research/" data-cn="前沿研究">Research</a>
+<a href="/about/" data-zhref="/zh/about/" data-cn="关于我们">About</a>
 </nav>
 <div class="tools">
 <a id="lang" href="/zh/whats-new/0.6.3/" data-zhref="/" hreflang="zh-Hans" lang="zh-Hans"><img src="/icons/Globe.svg" alt=""><span data-cn="EN">中文</span></a>
@@ -125,11 +133,12 @@
    <div class="chapters" hidden><button data-start="0">First mode</button><button data-start="4">Second mode</button><button data-start="8">Plate twist</button></div>
   </section><div class="wide provenance"><p>This release draws on Cast3M’s longstanding collection of public benchmarks.</p>
    <time datetime="2026-12-31">AgentFEM 0.6.3 · December 31, 2026</time></div></main>
-<footer><div class="wide"><a href="/" class="brand">AgentFEM</a><nav>
-<a href="https://lab.haoming-luo.com/material-memory/" target="_blank" rel="noopener" data-cn="材料实验室">Materials Lab</a>
-<a href="https://lab.haoming-luo.com/gallery/en.html" target="_blank" rel="noopener" data-zhref="https://lab.haoming-luo.com/gallery/" data-cn="浏览案例库">Examples</a>
-<a href="https://lab.haoming-luo.com/open-science/" target="_blank" rel="noopener" data-cn="数据与模型">Data &amp; Models</a>
-<a href="https://lab.haoming-luo.com/ai-finite-element/" target="_blank" rel="noopener" data-cn="AI 与有限元">AI &amp; FEA</a>
+<footer><div class="wide"><a href="/" class="brand">AgentFEM</a><nav aria-label="Resources" data-label="资源">
+<a href="/get-started/" data-zhref="/zh/get-started/" data-cn="快速开始">Get Started</a>
+<a href="/benchmarks/" data-zhref="/zh/benchmarks/" data-cn="验证案例">Benchmarks</a>
+<a href="/docs/" data-zhref="/zh/docs/" data-cn="技术文档">Documentation</a>
+<a href="/research/" data-zhref="/zh/research/" data-cn="前沿研究">Research</a>
+<a aria-current="page" href="/whats-new/" data-zhref="/zh/whats-new/" data-cn="最新动态">What's New</a>
 <a href="/about/" data-zhref="/zh/about/" data-cn="关于我们">About</a>
 <a href="https://github.com/haoming-luo/agentfem/discussions" target="_blank" rel="noopener" data-cn="社区">Community</a>
 <a href="https://github.com/haoming-luo/agentfem" target="_blank" rel="noopener">GitHub</a>

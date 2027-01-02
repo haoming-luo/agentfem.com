@@ -1,5 +1,6 @@
 // Edit index.html (including its data-* translations), then run
-// node tools/localize.mjs. Commit both homepages and both generated About pages.
+// node tools/localize.mjs. Commit both homepages and all generated sections.
+import {hubPage} from './sections.mjs';
 import {readFileSync, mkdirSync, writeFileSync, statSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {aboutPage} from './about.mjs';
@@ -36,6 +37,15 @@ assert(player.includes("addEventListener('playing'")&&player.includes('filmNativ
 assert(statSync(new URL(player.match(/import\('(\.\/vendor\/hls-[^']+)'\)/)[1],root)).size>0);
 for(const [html,path,other,locale] of [[en,'/','/zh/','en'],[zh,'/zh/','/','zh-Hans']]){
  const url='https://agentfem.com'+path;
+ for(const section of ['get-started','docs','research']){
+  const name=path.slice(1)+section+'/',page=hubPage(section,locale!=='en',html);
+  assert(sitemap.includes('<loc>'+url+section+'/</loc>'));
+  if(process.argv.includes('--check'))assert(read(name+'index.html')===page,'Regenerate '+name);
+  else{
+   mkdirSync(new URL(name,root),{recursive:true});
+   writeFileSync(new URL(name+'index.html',root),page);
+  }
+ }
  const dir=path.slice(1)+'about/',about=aboutPage(locale!=='en',html);
  assert(sitemap.includes('<loc>'+url+'about/</loc>'));
  assert(about.includes('rel="canonical" href="'+url+'about/"'));

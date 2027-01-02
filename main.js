@@ -179,7 +179,7 @@ $('lang').onclick=e=>{
  const delta=current.getBoundingClientRect().top-before;
  if(Math.abs(delta)>.5)scrollBy({top:delta,behavior:'instant'});
 };
-import './navigation.js';
+import './navigation.js?v=2';
 // Use native hash navigation and focus, but skip the long tour in reverse.
 for(const home of all('.brand[href="#home"]'))home.addEventListener('click',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;

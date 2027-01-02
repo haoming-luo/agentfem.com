@@ -1,6 +1,6 @@
 # What's New
 
-One content file per published version. The site generator writes both languages, the latest story at the section root, and its own entries in the sitemap. Do not hand-edit those pages or retarget old evidence to a moving branch.
+One content file per published version. The site generator writes both languages, a permanent archive at the section root with a link to the latest story, and its own entries in the sitemap. Do not hand-edit those pages or retarget old evidence to a moving branch.
 
 1. Copy `0.6.3.mjs` to `X.Y.Z.mjs` here. Set the matching version, release date and exact GitHub `publishedAt` (UTC; generates a 14-day home link, based on browser time), English/Chinese title, subtitle, intro, alt text and at least one story section (video or atlas). Use a single title that names the release's main product benefit.
 2. Place only public assets under `whats-new/X.Y.Z/`. Supply artwork.file and share image. Optional sizes are [filename, pixel width] pairs. Use a transparent 28:25 composition, uncropped on phones. Positions use normalized coordinates on this image, not the social card. Optional focus selects one mobile target. Omit positions without an atlas.

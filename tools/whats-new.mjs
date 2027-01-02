@@ -4,6 +4,7 @@ import {dirname} from 'node:path';
 import assert from 'node:assert/strict';
 import {atlas,artwork,evidence,esc} from './releases/atlas.mjs';
 import {navigation} from './navigation.mjs';
+import {hubPage} from './sections.mjs';
 
 const root=new URL('../',import.meta.url);
 const read=path=>readFileSync(new URL(path,root),'utf8');
@@ -60,8 +61,8 @@ for(const zh of [false,true]){
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${origin+'/'+r.base+r.share}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/site.css?v=nav-7"><link rel="stylesheet" href="/navigation.css"><link rel="stylesheet" href="/whats-new/release.css?v=5">
-<script type="module" src="/navigation.js"></script><script type="module" src="/whats-new/release.js?v=5"></script>
+<link rel="stylesheet" href="/site.css?v=nav-7"><link rel="stylesheet" href="/navigation.css?v=2"><link rel="stylesheet" href="/whats-new/release.css?v=5">
+<script type="module" src="/navigation.js?v=2"></script><script type="module" src="/whats-new/release.js?v=5"></script>
 </head><body>
 <a class="skip" href="#content">${t('Skip to content','跳到正文')}</a>
 ${header(other)}
@@ -92,8 +93,10 @@ ${footer}
    <time datetime="${r.date}">AgentFEM ${version} · ${date(r)}</time></div>`;
   assert(!/\.gif\b|<a\b[^>]*href="(?!#)|\sdownload\b/i.test(html),'Keep release stories self-contained');
   page('/'+base,r,html);
-  if(r===editions[0])page('/whats-new/',r,html);
  }
+ const archive=prefix+'/whats-new/';
+ urls.push(origin+archive);
+ output(archive.slice(1)+'index.html',hubPage('whats-new',zh,undefined,editions));
 }
 const map=read('sitemap.xml').replace(/  <url><loc>https:\/\/agentfem.com\/(?:zh\/)?(?:whats-new|benchmarks\/verification)\/.*\n/g,'');
 output('sitemap.xml',map.replace('</urlset>',urls.map(url=>'  <url><loc>'+url+'</loc></url>\n').join('')+'</urlset>'));

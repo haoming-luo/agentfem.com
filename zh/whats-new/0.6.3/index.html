@@ -11,21 +11,29 @@
 <meta property="og:url" content="https://agentfem.com/zh/whats-new/0.6.3/">
 <meta property="og:image" content="https://agentfem.com/whats-new/0.6.3/Universe.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/site.css?v=nav-7"><link rel="stylesheet" href="/navigation.css"><link rel="stylesheet" href="/whats-new/release.css?v=5">
-<script type="module" src="/navigation.js"></script><script type="module" src="/whats-new/release.js?v=5"></script>
+<link rel="stylesheet" href="/site.css?v=nav-7"><link rel="stylesheet" href="/navigation.css?v=2"><link rel="stylesheet" href="/whats-new/release.css?v=5">
+<script type="module" src="/navigation.js?v=2"></script><script type="module" src="/whats-new/release.js?v=5"></script>
 </head><body>
 <a class="skip" href="#content">跳到正文</a>
 <header>
 <div class="wide bar">
 <a href="/zh/" class="brand">AgentFEM</a>
-<nav id="links">
+<nav id="links" aria-label="主导航" data-enlabel="Main" data-label="主导航">
+<details class="product">
+<summary data-cn="产品" data-en="Product">产品</summary>
+<div class="product-links">
 <a href="/zh/#physics" data-cn="仿真" data-en="Simulation">仿真</a>
 <a href="/zh/#examples" data-cn="设计" data-en="Design">设计</a>
 <a href="/zh/#memory" data-cn="材料" data-en="Materials">材料</a>
+<a href="https://lab.haoming-luo.com/learn/" data-enhref="https://lab.haoming-luo.com/learn/en.html" target="_blank" rel="noopener" data-zhref="https://lab.haoming-luo.com/learn/" data-cn="教程" data-en="Learn">教程</a>
+</div>
+</details>
+<a href="/zh/get-started/" data-enhref="/get-started/" data-zhref="/zh/get-started/" data-cn="快速开始" data-en="Get Started">快速开始</a>
 <a href="/zh/benchmarks/" data-enhref="/benchmarks/" data-zhref="/zh/benchmarks/" data-cn="验证案例" data-en="Benchmarks">验证案例</a>
 <a aria-current="page" href="/zh/whats-new/" data-enhref="/whats-new/" data-zhref="/zh/whats-new/" data-cn="最新动态" data-en="What's New">最新动态</a>
-<a href="https://lab.haoming-luo.com/learn/" data-enhref="https://lab.haoming-luo.com/learn/en.html" target="_blank" rel="noopener" data-zhref="https://lab.haoming-luo.com/learn/" data-cn="教程" data-en="Learn">教程</a>
-<a href="https://haoming-luo.github.io/agentfem/" target="_blank" rel="noopener" data-cn="文档" data-en="Docs">文档</a>
+<a href="/zh/docs/" data-enhref="/docs/" data-zhref="/zh/docs/" data-cn="技术文档" data-en="Docs">技术文档</a>
+<a href="/zh/research/" data-enhref="/research/" data-zhref="/zh/research/" data-cn="前沿研究" data-en="Research">前沿研究</a>
+<a href="/zh/about/" data-enhref="/about/" data-zhref="/zh/about/" data-cn="关于我们" data-en="About">关于我们</a>
 </nav>
 <div class="tools">
 <a id="lang" href="/whats-new/0.6.3/" data-enhref="/zh/" data-zhref="/" hreflang="en" lang="en"><img src="/icons/Globe.svg" alt=""><span data-cn="EN" data-en="中文">EN</span></a>
@@ -125,11 +133,12 @@
    <div class="chapters" hidden><button data-start="0">一阶振动</button><button data-start="4">二阶振动</button><button data-start="8">薄板扭转</button></div>
   </section><div class="wide provenance"><p>本版参考了 Cast3M 多年积累的公开基准算例。</p>
    <time datetime="2026-12-31">AgentFEM 0.6.3 · 2026年12月31日</time></div></main>
-<footer><div class="wide"><a href="/zh/" class="brand">AgentFEM</a><nav>
-<a href="https://lab.haoming-luo.com/material-memory/" target="_blank" rel="noopener" data-cn="材料实验室" data-en="Materials Lab">材料实验室</a>
-<a href="https://lab.haoming-luo.com/gallery/" data-enhref="https://lab.haoming-luo.com/gallery/en.html" target="_blank" rel="noopener" data-zhref="https://lab.haoming-luo.com/gallery/" data-cn="浏览案例库" data-en="Examples">浏览案例库</a>
-<a href="https://lab.haoming-luo.com/open-science/" target="_blank" rel="noopener" data-cn="数据与模型" data-en="Data &amp; Models">数据与模型</a>
-<a href="https://lab.haoming-luo.com/ai-finite-element/" target="_blank" rel="noopener" data-cn="AI 与有限元" data-en="AI &amp; FEA">AI 与有限元</a>
+<footer><div class="wide"><a href="/zh/" class="brand">AgentFEM</a><nav aria-label="资源" data-enlabel="Resources" data-label="资源">
+<a href="/zh/get-started/" data-enhref="/get-started/" data-zhref="/zh/get-started/" data-cn="快速开始" data-en="Get Started">快速开始</a>
+<a href="/zh/benchmarks/" data-enhref="/benchmarks/" data-zhref="/zh/benchmarks/" data-cn="验证案例" data-en="Benchmarks">验证案例</a>
+<a href="/zh/docs/" data-enhref="/docs/" data-zhref="/zh/docs/" data-cn="技术文档" data-en="Documentation">技术文档</a>
+<a href="/zh/research/" data-enhref="/research/" data-zhref="/zh/research/" data-cn="前沿研究" data-en="Research">前沿研究</a>
+<a aria-current="page" href="/zh/whats-new/" data-enhref="/whats-new/" data-zhref="/zh/whats-new/" data-cn="最新动态" data-en="What's New">最新动态</a>
 <a href="/zh/about/" data-enhref="/about/" data-zhref="/zh/about/" data-cn="关于我们" data-en="About">关于我们</a>
 <a href="https://github.com/haoming-luo/agentfem/discussions" target="_blank" rel="noopener" data-cn="社区" data-en="Community">社区</a>
 <a href="https://github.com/haoming-luo/agentfem" target="_blank" rel="noopener">GitHub</a>

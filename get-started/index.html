@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Started — AgentFEM</title>
+<meta name="description" content="Use an AI agent to install AgentFEM on Windows x64, macOS or Linux and run your first cantilever simulation.">
+<link rel="canonical" href="https://agentfem.com/get-started/">
+<link rel="alternate" hreflang="en" href="https://agentfem.com/get-started/">
+<link rel="alternate" hreflang="zh-Hans" href="https://agentfem.com/zh/get-started/">
+<link rel="alternate" hreflang="x-default" href="https://agentfem.com/get-started/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AgentFEM">
+<meta property="og:title" content="Get Started — AgentFEM"><meta property="og:description" content="Use an AI agent to install AgentFEM on Windows x64, macOS or Linux and run your first cantilever simulation.">
+<meta property="og:url" content="https://agentfem.com/get-started/"><meta property="og:image" content="https://agentfem.com/share-en.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Get Started — AgentFEM","url":"https://agentfem.com/get-started/","inLanguage":"en","description":"Use an AI agent to install AgentFEM on Windows x64, macOS or Linux and run your first cantilever simulation.","isPartOf":{"@id":"https://agentfem.com/#website","@type":"WebSite","name":"AgentFEM","url":"https://agentfem.com/"}}</script>
+
+<link rel="stylesheet" href="/site.css?v=nav-8"><link rel="stylesheet" href="/navigation.css?v=2">
+<link rel="stylesheet" href="/sections.css">
+<script type="module" src="/navigation.js?v=2"></script>
+<script type="module" src="/sections.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+<div class="wide bar">
+<a href="/" class="brand">AgentFEM</a>
+<nav id="links" aria-label="Main" data-label="主导航">
+<details class="product">
+<summary data-cn="产品">Product</summary>
+<div class="product-links">
+<a href="/#physics" data-cn="仿真">Simulation</a>
+<a href="/#examples" data-cn="设计">Design</a>
+<a href="/#memory" data-cn="材料">Materials</a>
+<a href="https://lab.haoming-luo.com/learn/en.html" target="_blank" rel="noopener" data-zhref="https://lab.haoming-luo.com/learn/" data-cn="教程">Learn</a>
+</div>
+</details>
+<a aria-current="page" href="/get-started/" data-zhref="/zh/get-started/" data-cn="快速开始">Get Started</a>
+<a href="/benchmarks/" data-zhref="/zh/benchmarks/" data-cn="验证案例">Benchmarks</a>
+<a href="/whats-new/" data-zhref="/zh/whats-new/" data-cn="最新动态">What's New</a>
+<a href="/docs/" data-zhref="/zh/docs/" data-cn="技术文档">Docs</a>
+<a href="/research/" data-zhref="/zh/research/" data-cn="前沿研究">Research</a>
+<a href="/about/" data-zhref="/zh/about/" data-cn="关于我们">About</a>
+</nav>
+<div class="tools">
+<a id="lang" href="/zh/get-started/" data-zhref="/" hreflang="zh-Hans" lang="zh-Hans"><img src="/icons/Globe.svg" alt=""><span data-cn="EN">中文</span></a>
+<a class="git" href="https://github.com/haoming-luo/agentfem" target="_blank" rel="noopener">GitHub <img src="/icons/ArrowUpRight.svg" alt=""></a>
+<button id="hamburger" aria-expanded="false" aria-controls="links" aria-label="Menu" data-label="菜单"><img src="/icons/Menu.svg" alt=""></button>
+</div></div></header>
+<main id="content" class="hub get-started">
+<div class="wide">
+ <section class="feature">
+  <div><p class="eyeline">AgentFEM</p>
+   <h1>Get Started</h1>
+   <p class="lead">Paste the prompt into an AI agent with terminal access. It will install AgentFEM and check that it’s ready to use.</p>
+   <div class="actions">
+    <button class="solid" data-copy="prompt" hidden><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>Copy install prompt</button>
+
+   </div>
+   <details class="prompt"><summary>Read the prompt</summary><pre id="prompt" tabindex="0">Follow https://haoming-luo.github.io/agentfem/agentfem.json to install AgentFEM.
+Use an existing environment if it’s compatible. For a fresh install on Windows x64, use native Conda.
+Run agentfem doctor --json. Report the AgentFEM version, the environment path and whether the solver is ready. Do not create a project or run a simulation.</pre></details>
+  </div>
+  <figure class="beam">
+  <svg viewBox="0 0 600 330" role="img" aria-label="Cantilever with the left edge fixed and a downward load on the right.">
+   <defs>
+    <linearGradient id="mesh"><stop stop-color="#5475ff"/><stop offset=".36" stop-color="#27b0ff"/><stop offset=".6" stop-color="#73fffb"/><stop offset=".82" stop-color="#fff1c8"/><stop offset="1" stop-color="#ff9957"/></linearGradient>
+    <linearGradient id="shade" x1="0" x2="0" y2="1"><stop stop-color="#e5fdff" stop-opacity=".38"/><stop offset=".44" stop-color="#0d3458" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9L9 0" stroke="#829cbd"/></pattern>
+   </defs>
+   <path d="M51 58H531V126H51" fill="none" stroke="#acc6e6" stroke-opacity=".52" stroke-dasharray="5 6"/>
+   <path d="M32 29h19v126H32z" fill="url(#hatch)"/>
+   <path id="outline" d="M51,58 61.73,58.12 72.44,58.46 83.14,59.02 93.81,59.8 104.47,60.79 115.11,61.98 125.73,63.37 136.34,64.95 146.92,66.73 157.48,68.68 168.02,70.81 178.54,73.11 189.04,75.58 199.53,78.21 209.99,80.99 220.44,83.93 230.86,87.01 241.27,90.23 251.66,93.58 262.03,97.06 272.39,100.67 282.73,104.4 293.05,108.25 303.35,112.2 313.64,116.26 323.92,120.42 334.18,124.67 344.42,129.02 354.65,133.45 364.87,137.96 375.08,142.55 385.27,147.21 395.44,151.94 405.61,156.73 415.76,161.58 425.9,166.49 436.03,171.44 446.14,176.43 456.25,181.47 466.34,186.54 476.42,191.64 486.49,196.77 496.55,201.92 506.6,207.09 516.64,212.27 526.66,217.45 536.68,222.65 546.69,227.83 L515.31,288.17 505.32,282.98 495.34,277.81 485.36,272.65 475.4,267.51 465.45,262.39 455.51,257.3 445.58,252.25 435.66,247.23 425.75,242.25 415.86,237.32 405.97,232.44 396.1,227.61 386.24,222.84 376.39,218.14 366.56,213.5 356.73,208.94 346.92,204.45 337.13,200.04 327.35,195.72 317.58,191.49 307.82,187.36 298.08,183.32 288.36,179.38 278.65,175.55 268.95,171.83 259.27,168.23 249.61,164.75 239.97,161.39 230.34,158.15 220.73,155.05 211.14,152.08 201.56,149.26 192.01,146.57 182.47,144.04 172.96,141.65 163.46,139.42 153.98,137.35 144.52,135.43 135.08,133.69 125.66,132.11 116.27,130.71 106.89,129.48 97.53,128.43 88.19,127.56 78.86,126.89 69.56,126.4 60.27,126.1 51,126Z" fill="url(#mesh)" stroke="url(#mesh)" stroke-width="2"/>
+   <path id="surface" d="M51,58 61.73,58.12 72.44,58.46 83.14,59.02 93.81,59.8 104.47,60.79 115.11,61.98 125.73,63.37 136.34,64.95 146.92,66.73 157.48,68.68 168.02,70.81 178.54,73.11 189.04,75.58 199.53,78.21 209.99,80.99 220.44,83.93 230.86,87.01 241.27,90.23 251.66,93.58 262.03,97.06 272.39,100.67 282.73,104.4 293.05,108.25 303.35,112.2 313.64,116.26 323.92,120.42 334.18,124.67 344.42,129.02 354.65,133.45 364.87,137.96 375.08,142.55 385.27,147.21 395.44,151.94 405.61,156.73 415.76,161.58 425.9,166.49 436.03,171.44 446.14,176.43 456.25,181.47 466.34,186.54 476.42,191.64 486.49,196.77 496.55,201.92 506.6,207.09 516.64,212.27 526.66,217.45 536.68,222.65 546.69,227.83 L515.31,288.17 505.32,282.98 495.34,277.81 485.36,272.65 475.4,267.51 465.45,262.39 455.51,257.3 445.58,252.25 435.66,247.23 425.75,242.25 415.86,237.32 405.97,232.44 396.1,227.61 386.24,222.84 376.39,218.14 366.56,213.5 356.73,208.94 346.92,204.45 337.13,200.04 327.35,195.72 317.58,191.49 307.82,187.36 298.08,183.32 288.36,179.38 278.65,175.55 268.95,171.83 259.27,168.23 249.61,164.75 239.97,161.39 230.34,158.15 220.73,155.05 211.14,152.08 201.56,149.26 192.01,146.57 182.47,144.04 172.96,141.65 163.46,139.42 153.98,137.35 144.52,135.43 135.08,133.69 125.66,132.11 116.27,130.71 106.89,129.48 97.53,128.43 88.19,127.56 78.86,126.89 69.56,126.4 60.27,126.1 51,126Z" fill="url(#shade)"/>
+   <path id="grid" d="M61.73,58.12L60.27,126.1M72.44,58.46L69.56,126.4M83.14,59.02L78.86,126.89M93.81,59.8L88.19,127.56M104.47,60.79L97.53,128.43M115.11,61.98L106.89,129.48M125.73,63.37L116.27,130.71M136.34,64.95L125.66,132.11M146.92,66.73L135.08,133.69M157.48,68.68L144.52,135.43M168.02,70.81L153.98,137.35M178.54,73.11L163.46,139.42M189.04,75.58L172.96,141.65M199.53,78.21L182.47,144.04M209.99,80.99L192.01,146.57M220.44,83.93L201.56,149.26M230.86,87.01L211.14,152.08M241.27,90.23L220.73,155.05M251.66,93.58L230.34,158.15M262.03,97.06L239.97,161.39M272.39,100.67L249.61,164.75M282.73,104.4L259.27,168.23M293.05,108.25L268.95,171.83M303.35,112.2L278.65,175.55M313.64,116.26L288.36,179.38M323.92,120.42L298.08,183.32M334.18,124.67L307.82,187.36M344.42,129.02L317.58,191.49M354.65,133.45L327.35,195.72M364.87,137.96L337.13,200.04M375.08,142.55L346.92,204.45M385.27,147.21L356.73,208.94M395.44,151.94L366.56,213.5M405.61,156.73L376.39,218.14M415.76,161.58L386.24,222.84M425.9,166.49L396.1,227.61M436.03,171.44L405.97,232.44M446.14,176.43L415.86,237.32M456.25,181.47L425.75,242.25M466.34,186.54L435.66,247.23M476.42,191.64L445.58,252.25M486.49,196.77L455.51,257.3M496.55,201.92L465.45,262.39M506.6,207.09L475.4,267.51M516.64,212.27L485.36,272.65M526.66,217.45L495.34,277.81M536.68,222.65L505.32,282.98M51,66.5 61.55,66.61 72.08,66.95 82.6,67.5 93.11,68.27 103.6,69.24 114.08,70.42 124.55,71.79 135,73.35 145.44,75.1 155.86,77.02 166.27,79.13 176.66,81.4 187.03,83.84 197.4,86.44 207.74,89.19 218.08,92.09 228.4,95.14 238.7,98.33 249,101.65 259.27,105.1 269.54,108.68 279.79,112.38 290.04,116.19 300.27,120.12 310.48,124.15 320.69,128.28 330.88,132.51 341.07,136.83 351.24,141.23 361.4,145.72 371.56,150.29 381.7,154.93 391.83,159.64 401.96,164.41 412.07,169.24 422.17,174.13 432.27,179.06 442.36,184.04 452.44,189.07 462.5,194.13 472.57,199.22 482.62,204.34 492.66,209.48 502.7,214.64 512.73,219.81 522.75,225 532.76,230.19 542.76,235.38M51,75 61.36,75.11 71.72,75.44 82.07,75.99 92.41,76.74 102.74,77.7 113.06,78.85 123.37,80.2 133.67,81.74 143.96,83.47 154.24,85.37 164.51,87.44 174.77,89.69 185.02,92.1 195.26,94.67 205.5,97.39 215.72,100.26 225.93,103.28 236.14,106.43 246.33,109.72 256.52,113.15 266.69,116.69 276.86,120.36 287.02,124.14 297.18,128.04 307.32,132.04 317.46,136.14 327.59,140.34 337.71,144.64 347.83,149.02 357.94,153.48 368.04,158.02 378.13,162.64 388.22,167.33 398.3,172.08 408.38,176.9 418.45,181.77 428.51,186.69 438.57,191.65 448.62,196.66 458.67,201.71 468.71,206.79 478.75,211.9 488.78,217.04 498.8,222.19 508.82,227.36 518.83,232.54 528.84,237.73 538.84,242.92M51,83.5 61.18,83.61 71.36,83.93 81.53,84.47 91.7,85.21 101.87,86.15 112.03,87.29 122.18,88.62 132.33,90.14 142.48,91.84 152.62,93.71 162.76,95.76 172.89,97.98 183.01,100.36 193.13,102.89 203.25,105.59 213.36,108.43 223.47,111.41 233.57,114.54 243.67,117.8 253.76,121.19 263.85,124.7 273.93,128.34 284.01,132.09 294.09,135.96 304.16,139.93 314.23,144 324.29,148.18 334.36,152.44 344.41,156.8 354.47,161.24 364.52,165.76 374.57,170.36 384.61,175.03 394.65,179.76 404.69,184.55 414.72,189.41 424.76,194.31 434.79,199.27 444.81,204.26 454.83,209.3 464.86,214.37 474.87,219.47 484.89,224.6 494.9,229.75 504.91,234.91 514.92,240.09 524.92,245.27 534.92,250.46M51,92 61,92.11 71,92.43 81,92.95 91,93.68 101,94.61 111,95.73 121,97.04 131,98.53 141,100.21 151,102.06 161,104.08 171,106.27 181,108.62 191,111.12 201,113.78 211,116.59 221,119.55 231,122.64 241,125.87 251,129.23 261,132.71 271,136.32 281,140.04 291,143.88 301,147.82 311,151.87 321,156.01 331,160.25 341,164.59 351,169 361,173.5 371,178.07 381,182.72 391,187.43 401,192.21 411,197.05 421,201.94 431,206.88 441,211.86 451,216.88 461,221.94 471,227.04 481,232.16 491,237.3 501,242.46 511,247.63 521,252.81 531,258M51,100.5 60.82,100.61 70.64,100.92 80.47,101.44 90.3,102.15 100.13,103.06 109.97,104.17 119.82,105.46 129.67,106.93 139.52,108.58 149.38,110.4 159.24,112.39 169.11,114.55 178.99,116.87 188.87,119.35 198.75,121.98 208.64,124.76 218.53,127.68 228.43,130.74 238.33,133.94 248.24,137.27 258.15,140.72 268.07,144.29 277.99,147.99 287.91,151.79 297.84,155.71 307.77,159.73 317.71,163.85 327.64,168.06 337.59,172.37 347.53,176.76 357.48,181.24 367.43,185.79 377.39,190.42 387.35,195.11 397.31,199.87 407.28,204.69 417.24,209.56 427.21,214.49 437.19,219.46 447.17,224.47 457.14,229.52 467.13,234.6 477.11,239.72 487.1,244.85 497.09,250.01 507.08,255.18 517.08,260.36 527.08,265.54M51,109 60.64,109.1 70.28,109.41 79.93,109.92 89.59,110.62 99.26,111.52 108.94,112.6 118.63,113.87 128.33,115.32 138.04,116.95 147.76,118.75 157.49,120.71 167.23,122.84 176.98,125.13 186.74,127.58 196.5,130.18 206.28,132.92 216.07,135.81 225.86,138.84 235.67,142.01 245.48,145.31 255.31,148.73 265.14,152.27 274.98,155.94 284.82,159.71 294.68,163.6 304.54,167.59 314.41,171.68 324.29,175.87 334.17,180.15 344.06,184.52 353.96,188.97 363.87,193.51 373.78,198.11 383.7,202.79 393.62,207.53 403.55,212.33 413.49,217.19 423.43,222.1 433.38,227.05 443.33,232.06 453.29,237.1 463.25,242.17 473.22,247.27 483.2,252.4 493.18,257.55 503.17,262.72 513.16,267.9 523.16,273.08M51,117.5 60.45,117.6 69.92,117.9 79.4,118.4 88.89,119.09 98.4,119.97 107.92,121.04 117.45,122.29 127,123.72 136.56,125.32 146.14,127.09 155.73,129.03 165.34,131.13 174.97,133.39 184.6,135.81 194.26,138.38 203.92,141.09 213.6,143.95 223.3,146.95 233,150.08 242.73,153.35 252.46,156.74 262.21,160.25 271.96,163.88 281.73,167.63 291.52,171.49 301.31,175.45 311.12,179.52 320.93,183.68 330.76,187.94 340.6,192.28 350.44,196.71 360.3,201.22 370.17,205.81 380.04,210.46 389.93,215.18 399.83,219.97 409.73,224.81 419.64,229.71 429.56,234.65 439.5,239.64 449.43,244.67 459.38,249.74 469.34,254.83 479.3,259.96 489.27,265.1 499.25,270.26 509.24,275.44 519.24,280.62" fill="none" stroke="#071d3c" stroke-opacity=".6" stroke-width="1.1"/>
+   <path d="M51 29V155" stroke="#d4edff" stroke-width="3"/>
+   <path id="arrow" d="M546.69,113.83000000000001V216.83m-10,-12l10,12 10,-12" fill="none" stroke="#ffc58e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="gauge">
+   <div class="loads" role="group" aria-label="End load" hidden>
+    <button data-load="1" aria-pressed="true">1 MPa</button>
+    <button data-load="0.5" aria-pressed="false">0.5 MPa</button>
+   </div>
+   <output aria-live="polite" aria-atomic="true"><span>Max. absolute displacement component</span>≈ <b>0.4274</b> mm</output>
+  </div>
+  <figcaption>Cantilever · Reference values, deformation exaggerated</figcaption>
+ </figure>
+ </section>
+ <section class="split" id="first-project">
+  <h2>Your First Simulation</h2>
+  <div>
+   <p>Once installed, ask the same agent to simulate the beam above.</p>
+   <p id="simulation" tabindex="-1">Run the built-in AgentFEM cantilever example in a new folder and show me how the beam bends under load.</p>
+   <button class="small-copy" data-copy="simulation" hidden>Copy simulation prompt</button>
+  </div>
+ </section><p class="status" role="status"></p>
+ <div class="next"><a href="/docs/">Documentation <span aria-hidden="true">→</span></a><a href="/benchmarks/">Benchmarks <span aria-hidden="true">→</span></a></div>
+</div></main>
+<footer><div class="wide"><a href="/" class="brand">AgentFEM</a><nav aria-label="Resources" data-label="资源">
+<a aria-current="page" href="/get-started/" data-zhref="/zh/get-started/" data-cn="快速开始">Get Started</a>
+<a href="/benchmarks/" data-zhref="/zh/benchmarks/" data-cn="验证案例">Benchmarks</a>
+<a href="/docs/" data-zhref="/zh/docs/" data-cn="技术文档">Documentation</a>
+<a href="/research/" data-zhref="/zh/research/" data-cn="前沿研究">Research</a>
+<a href="/whats-new/" data-zhref="/zh/whats-new/" data-cn="最新动态">What's New</a>
+<a href="/about/" data-zhref="/zh/about/" data-cn="关于我们">About</a>
+<a href="https://github.com/haoming-luo/agentfem/discussions" target="_blank" rel="noopener" data-cn="社区">Community</a>
+<a href="https://github.com/haoming-luo/agentfem" target="_blank" rel="noopener">GitHub</a>
+</nav></div>
+</footer>
+</body></html>

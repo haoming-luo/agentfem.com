@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation — AgentFEM</title>
+<meta name="description" content="AgentFEM guides for finite element modeling, heat transfer, checking simulation results, MCP integration and preparing training data.">
+<link rel="canonical" href="https://agentfem.com/docs/">
+<link rel="alternate" hreflang="en" href="https://agentfem.com/docs/">
+<link rel="alternate" hreflang="zh-Hans" href="https://agentfem.com/zh/docs/">
+<link rel="alternate" hreflang="x-default" href="https://agentfem.com/docs/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AgentFEM">
+<meta property="og:title" content="Documentation — AgentFEM"><meta property="og:description" content="AgentFEM guides for finite element modeling, heat transfer, checking simulation results, MCP integration and preparing training data.">
+<meta property="og:url" content="https://agentfem.com/docs/"><meta property="og:image" content="https://agentfem.com/share-en.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Documentation — AgentFEM","url":"https://agentfem.com/docs/","inLanguage":"en","description":"AgentFEM guides for finite element modeling, heat transfer, checking simulation results, MCP integration and preparing training data.","isPartOf":{"@id":"https://agentfem.com/#website","@type":"WebSite","name":"AgentFEM","url":"https://agentfem.com/"}}</script>
+
+<link rel="stylesheet" href="/site.css?v=nav-8"><link rel="stylesheet" href="/navigation.css?v=2">
+<link rel="stylesheet" href="/sections.css">
+<script type="module" src="/navigation.js?v=2"></script>
+<script type="module" src="/sections.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+<div class="wide bar">
+<a href="/" class="brand">AgentFEM</a>
+<nav id="links" aria-label="Main" data-label="主导航">
+<details class="product">
+<summary data-cn="产品">Product</summary>
+<div class="product-links">
+<a href="/#physics" data-cn="仿真">Simulation</a>
+<a href="/#examples" data-cn="设计">Design</a>
+<a href="/#memory" data-cn="材料">Materials</a>
+<a href="https://lab.haoming-luo.com/learn/en.html" target="_blank" rel="noopener" data-zhref="https://lab.haoming-luo.com/learn/" data-cn="教程">Learn</a>
+</div>
+</details>
+<a href="/get-started/" data-zhref="/zh/get-started/" data-cn="快速开始">Get Started</a>
+<a href="/benchmarks/" data-zhref="/zh/benchmarks/" data-cn="验证案例">Benchmarks</a>
+<a href="/whats-new/" data-zhref="/zh/whats-new/" data-cn="最新动态">What's New</a>
+<a aria-current="page" href="/docs/" data-zhref="/zh/docs/" data-cn="技术文档">Docs</a>
+<a href="/research/" data-zhref="/zh/research/" data-cn="前沿研究">Research</a>
+<a href="/about/" data-zhref="/zh/about/" data-cn="关于我们">About</a>
+</nav>
+<div class="tools">
+<a id="lang" href="/zh/docs/" data-zhref="/" hreflang="zh-Hans" lang="zh-Hans"><img src="/icons/Globe.svg" alt=""><span data-cn="EN">中文</span></a>
+<a class="git" href="https://github.com/haoming-luo/agentfem" target="_blank" rel="noopener">GitHub <img src="/icons/ArrowUpRight.svg" alt=""></a>
+<button id="hamburger" aria-expanded="false" aria-controls="links" aria-label="Menu" data-label="菜单"><img src="/icons/Menu.svg" alt=""></button>
+</div></div></header>
+<main id="content" class="hub docs">
+<div class="wide">
+ <section class="intro">
+  <p class="eyeline">AgentFEM</p><h1>Documentation</h1>
+  <div class="actions"><a href="https://haoming-luo.github.io/agentfem/" target="_blank" rel="noopener">Full reference<span aria-hidden="true">↗</span></a><a href="https://haoming-luo.github.io/agentfem/agentfem.json" target="_blank" rel="noopener">Installation manifest<span aria-hidden="true">↗</span></a></div>
+ </section>
+ <section class="split index-list">
+  <div><h2>Guides by Task</h2>
+   <label class="find" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" aria-label="Filter guides" placeholder="Filter guides"></label>
+  </div>
+  <div class="topics"><a href="https://haoming-luo.github.io/agentfem/get_started/#first-project" target="_blank" rel="noopener" data-search="beam 悬臂梁">
+    <div><h3>Run a Cantilever Test</h3><p>Run the cantilever example and view the deformed beam.</p></div><span aria-hidden="true">↗</span></a>
+<a href="https://haoming-luo.github.io/agentfem/guide/case_writing/" target="_blank" rel="noopener" data-search="case.py FEM FEA 建模">
+    <div><h3>Write a Finite Element Model</h3><p>Define the material, supports and loads in case.py. Specify what to measure and where.</p></div><span aria-hidden="true">↗</span></a>
+<a href="https://haoming-luo.github.io/agentfem/guide/transient_heat_workflow/" target="_blank" rel="noopener" data-search="heat thermal 温度">
+    <div><h3>Simulate Transient Heat Transfer</h3><p>Track the temperature at the center of a cooling solid and compare the solution with an analytical reference.</p></div><span aria-hidden="true">↗</span></a>
+<a href="https://haoming-luo.github.io/agentfem/workflow_usability/" target="_blank" rel="noopener" data-search="compare 校验">
+    <div><h3>Compare Two Runs</h3><p>Inspect saved results, choose a quantity to compare and set a tolerance for the difference.</p></div><span aria-hidden="true">↗</span></a>
+<a href="https://haoming-luo.github.io/agentfem/agents/mcp/" target="_blank" rel="noopener" data-search="MCP Codex Claude AI">
+    <div><h3>Connect an AI Agent</h3><p>Set up MCP for Codex or Claude and choose which project directory the agent can access.</p></div><span aria-hidden="true">↗</span></a>
+<a href="https://haoming-luo.github.io/agentfem/guide/simulation_to_learning/" target="_blank" rel="noopener" data-search="dataset 机器学习">
+    <div><h3>Build a Training Dataset</h3><p>Vary model parameters, filter runs by acceptance criteria and load the data into NumPy or PyTorch.</p></div><span aria-hidden="true">↗</span></a>
+   <p role="status" hidden>No matching guides. Try a shorter term or open the full reference above.</p>
+  </div>
+ </section>
+ <div class="next"><a href="/get-started/">Get Started <span aria-hidden="true">→</span></a><a href="/research/">Research <span aria-hidden="true">→</span></a></div>
+</div></main>
+<footer><div class="wide"><a href="/" class="brand">AgentFEM</a><nav aria-label="Resources" data-label="资源">
+<a href="/get-started/" data-zhref="/zh/get-started/" data-cn="快速开始">Get Started</a>
+<a href="/benchmarks/" data-zhref="/zh/benchmarks/" data-cn="验证案例">Benchmarks</a>
+<a aria-current="page" href="/docs/" data-zhref="/zh/docs/" data-cn="技术文档">Documentation</a>
+<a href="/research/" data-zhref="/zh/research/" data-cn="前沿研究">Research</a>
+<a href="/whats-new/" data-zhref="/zh/whats-new/" data-cn="最新动态">What's New</a>
+<a href="/about/" data-zhref="/zh/about/" data-cn="关于我们">About</a>
+<a href="https://github.com/haoming-luo/agentfem/discussions" target="_blank" rel="noopener" data-cn="社区">Community</a>
+<a href="https://github.com/haoming-luo/agentfem" target="_blank" rel="noopener">GitHub</a>
+</nav></div>
+</footer>
+</body></html>

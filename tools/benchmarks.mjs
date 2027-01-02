@@ -134,9 +134,10 @@ ${r.source_verified_commit?entry(tr('Download tested on','下载包复算版本'
 <link rel="alternate" hreflang="zh-Hans" href="https://agentfem.com/zh/benchmarks/">
 <link rel="alternate" hreflang="x-default" href="https://agentfem.com/benchmarks/">
 <title>${title} — AgentFEM</title>
+<meta name="description" content="${tr('Compare AgentFEM simulations with reference results from Cast3M, PSCOH and analytical solutions. Download selected projects.','将 AgentFEM 计算结果与 Cast3M、PSCOH 计算记录和解析解对照。查看验证方法，下载可复算的工程文件。')}">
 <link rel="stylesheet" href="/benchmarks/library.css?v=7">
-<link rel="stylesheet" href="/navigation.css">
-<script type="module" src="/navigation.js"></script></head>
+<link rel="stylesheet" href="/navigation.css?v=2">
+<script type="module" src="/navigation.js?v=2"></script></head>
 <body>${header(other)}
 <main><section><div>${homeLink}<h1>${title}</h1>
 

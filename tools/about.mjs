@@ -47,9 +47,9 @@ export function aboutPage(zh,home){
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(graph)}</script>
 <link rel="stylesheet" href="/site.css?v=nav-8">
-<link rel="stylesheet" href="/navigation.css">
+<link rel="stylesheet" href="/navigation.css?v=2">
 <link rel="stylesheet" href="/about/about.css">
-<script type="module" src="/navigation.js"></script>
+<script type="module" src="/navigation.js?v=2"></script>
 <script type="module" src="/about/about.js"></script>
 </head><body>
 <a class="skip" href="#content">${t('Skip to content','跳到正文')}</a>
@@ -79,7 +79,7 @@ ${header(t('/zh/about/','/about/'))}
 <div>
 <p>${t('With AgentFEM, AI agents can build and run finite element models, and the simulation results can in turn help train AI. From world models to embodied intelligence, we believe AgentFEM has a place in the coming age of physical AI.',
  '在 AgentFEM 中，AI 可以参与有限元建模与计算，仿真结果又可以用来训练 AI。无论是世界模型还是具身智能，AgentFEM 都将在未来的物理 AI 时代占有一席之地。')}</p>
-<div class="paths">${link(lab,t('AgentFEM Lab','仿真实验室'))}<a href="${local}benchmarks/">${t('Benchmarks','验证案例')}</a></div>
+<div class="paths"><a href="${local}research/">${t('Research','前沿研究')}</a>${link(lab,t('AgentFEM Lab','仿真实验室'))}<a href="${local}benchmarks/">${t('Benchmarks','验证案例')}</a></div>
 </div></section>
 <section class="chapter" id="haoming-luo">
 <h2 class="name">${t('Haoming Luo <span lang="zh-Hans">罗昊鸣</span>','罗昊鸣 <span lang="en">Haoming Luo</span>')}</h2>

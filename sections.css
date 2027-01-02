@@ -1,0 +1,104 @@
+/* Secondary pages share the home palette, with denser reading sizes. */
+.hub{
+ --rule:#b5d6ff28;
+ background:radial-gradient(ellipse 67% 510px at 77% 266px,#11325580,transparent),
+ linear-gradient(180deg,#080e18 0,#06090e 820px);
+ padding-top:var(--head);
+}
+.hub .wide{width:min(87%,1260px)}
+.hub .feature,.hub .split{display:grid;grid-template-columns:44% minmax(0,1fr);align-items:center;gap:6%}
+.hub .feature{padding:clamp(68px,8vw,130px) 0}
+.hub.whats-new .feature{padding-block:clamp(28px,3vw,64px)}
+.hub .feature>div,.hub .split>div{min-width:0}
+.hub .intro{padding:clamp(64px,7vw,112px) 0}
+.hub h1,.hub .big{margin:0 0 0 -.04em;padding:0 0 .06em;line-height:1.13;font-size:clamp(46px,5.55vw,90px);letter-spacing:-.046em;max-width:none}
+.hub.docs h1{font-size:clamp(40px,5.55vw,90px)}
+.hub .big{font-size:clamp(38px,4.45vw,73px);text-wrap:nowrap}
+.hub .eyeline{font-size:clamp(16px,1.4vw,20px);font-weight:550;color:var(--sky);letter-spacing:.005em;margin:0 0 17px;padding:0;background:none}
+.hub .lead,.hub .split p{font-size:clamp(17px,1.32vw,21px);line-height:1.62;letter-spacing:-.012em;color:#bccee0;text-wrap:pretty}
+.hub .lead{margin-top:20px;max-width:43ch}
+.hub .deck{font-size:clamp(21px,1.9vw,30px);font-weight:500;line-height:1.3;letter-spacing:-.018em;margin-top:8px}
+.hub .actions{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;margin-top:24px}
+.hub a,.hub button,.hub summary{font-size:16px;font-weight:500;min-height:44px;cursor:pointer}
+.hub a,.hub summary{color:var(--accent)}
+.hub a:hover,.hub summary:hover{color:white}
+.hub .solid{color:#06101d;background:#f4f8ff;padding:12px 23px;border-radius:28px;line-height:1.5}
+.hub .solid:hover{color:#06101d;background:#bcecff}
+.hub .solid:active{transform:scale(.98)}
+.hub summary{display:flex;align-items:center;gap:10px;list-style:none}
+.hub summary::-webkit-details-marker{display:none}
+.hub summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.hub details[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.hub summary:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.hub .prompt{margin-top:8px}
+.hub .prompt summary{font-size:14px;color:#a0b3ca;width:fit-content}
+.hub pre,.hub #simulation{font:inherit;font-size:16px;line-height:1.7;color:#def3ff;overflow-wrap:anywhere;white-space:pre-wrap;user-select:all}
+.hub #simulation{color:var(--ice);font-size:clamp(19px,1.5vw,23px);line-height:1.55;text-wrap:pretty}
+.hub pre{padding:18px 20px;background:#06101c;border:1px solid var(--rule);border-radius:13px;margin:0;user-select:all}
+.hub .status:not(:empty){position:fixed;bottom:10%;left:50%;transform:translateX(-50%);max-width:92%;width:max-content;padding:12px 19px;background:#143154;border:1px solid #90c6eb50;border-radius:22px;font-size:15px;box-shadow:0 12px 50px #0009;z-index:2}
+
+.hub figure{position:relative}
+.hub .bracket,.artwork img{width:100%;height:auto;display:block}
+.hub .bracket{margin-top:-8%}
+.hub figcaption{font-size:14px;color:#9fb5d0;text-align:center;margin-top:18px;text-wrap:balance}
+.beam svg{display:block;width:100%;filter:drop-shadow(0 0 22px #247add48)}
+.beam .gauge{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;width:94%;margin:0 auto}
+.beam .loads{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:28px;background:#040911aa}
+.beam .loads button{padding:0 15px;min-height:44px;border-radius:24px;color:#bdcde0;font-size:15px;line-height:1;white-space:nowrap}
+.beam .loads button:hover{color:white}
+.beam .loads button[aria-pressed=true]{background:#193857;color:#a4ecff}
+.beam output{text-align:right;color:#ffd2ac;font-size:19px;font-variant-numeric:tabular-nums}
+.beam output span{display:block;color:var(--pale);font-size:13px}
+.beam .loads[hidden]+output{margin:auto;text-align:center}
+@media(max-width:1120px){
+ .beam .gauge{width:100%}
+ .beam .loads button{padding:0 11px;font-size:14px}
+ .beam output span{font-size:12px}
+}
+@media(max-width:455px){
+ .beam .gauge{justify-content:center;column-gap:20px}
+ .beam output{text-align:center}
+}
+.hub .split{border-top:1px solid var(--rule);padding-block:clamp(42px,5vw,74px);grid-template-columns:35% minmax(0,1fr);align-items:start;gap:0 8%}
+.hub .split h2{max-width:none;font-size:clamp(28px,2.5vw,42px);line-height:1.18;letter-spacing:-.025em}
+.hub .split p+p{margin-top:18px}
+.hub .small-copy{margin-top:10px;color:var(--accent);font-size:15px}
+.hub .small-copy:hover{color:white}
+.hub .find{display:flex;align-items:center;gap:10px;max-width:310px;padding:0 18px;border-radius:28px;border:1px solid #92bcec50;margin-top:26px;color:var(--pale)}
+.hub .find:focus-within{border-color:var(--sky)}
+.hub .find input{border:0;outline:0;background:none;min-width:0;width:100%;height:46px;color:var(--ice);font-size:16px}
+.hub .find input::placeholder{color:#aebed1}
+.hub .index-list a:has(div){display:flex;justify-content:space-between;align-items:start;gap:24px;padding-block:28px;border-bottom:1px solid var(--rule)}
+.hub .index-list a:has(div):first-of-type{padding-top:0}
+.hub .index-list h3{font-size:clamp(20px,1.7vw,27px);letter-spacing:-.01em;font-weight:550;line-height:1.3;margin:0;color:var(--ice)}
+.hub .index-list a:hover h3{color:var(--sky)}
+.hub .index-list :is(time,small){font-size:14px;color:#94aac4;font-weight:400}
+.hub .index-list small{margin-left:6px;white-space:nowrap}
+.hub .index-list time{display:block;margin-bottom:7px}
+.hub .index-list p{font-size:17px;font-weight:400;margin-top:7px}
+.hub .index-list a>span{font-size:20px}
+.hub .next{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding:35px 0;gap:12px}
+.hub .more-lab{margin:0 0 32px;justify-content:flex-end}
+.hub~footer::before{display:none}
+.hub~footer{background:linear-gradient(180deg,transparent,#091627)}
+
+@media(max-width:800px){
+ .hub .wide{width:89%}
+ .hub .feature,.hub .split{display:block}
+ .hub .feature,.hub .intro,.hub.whats-new .feature{padding:54px 0 40px}
+ .hub .feature figure{margin:28px auto 0;max-width:505px}
+ .hub .artwork{display:block;max-width:430px;margin:12px auto 0}
+ .hub .bracket{margin-top:0}
+ .hub .split h2{margin-bottom:20px}
+ .hub .index-list>div:first-child{margin-bottom:28px}
+ .hub .find{max-width:none}
+ .hub .big,.hub.docs h1{font-size:clamp(34px,10vw,60px)}
+ .hub .actions{gap:6px 19px;margin-top:18px}
+ .hub .eyeline{margin-bottom:10px}
+ .hub .lead{margin-top:12px}
+ .hub .next{padding-block:22px;flex-wrap:wrap}
+ .hub .next a,.hub .actions :is(a,button){font-size:15px}
+ .hub .solid{padding:11px 18px}
+ .hub .index-list a:has(div){padding-block:22px}
+ .hub figcaption{font-size:13px}
+}
